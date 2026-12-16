@@ -23,7 +23,7 @@ const facilities = [
 ];
 
 const placePhotos: HungPhoto[] = [
-  { src: pool, alt: "The dog pool beside the lawn, with a paw print painted on the pool deck", name: "The pool" },
+  { src: pool, alt: "The dog pool beside the lawn, with a paw print painted on the pool deck", name: "Pool + Park" },
   { src: sideLawn, alt: "A side lawn lined with plants, lanterns and tall coconut palms", name: "Main lawn" },
   { src: playYard, alt: "The covered play yard with an agility ramp and a painted mural", name: "Play yard" },
   { src: kennel, alt: "The bright kennel hall with a skylight and rows of individual suites", name: "Kennel hall" },
