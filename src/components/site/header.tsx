@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PawPrint } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -56,6 +56,16 @@ export function Header() {
   // Is the island floating over a dark band (hero photo, navy sections)? Sets its text colour.
   const [onDark, setOnDark] = useState(true);
   const [open, setOpen] = useState(false);
+  // A short grace period before closing, so brushing the edge doesn't flick it open and shut.
+  const closeTimer = useRef<number | undefined>(undefined);
+  const openNow = () => {
+    window.clearTimeout(closeTimer.current);
+    setOpen(true);
+  };
+  const closeSoon = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setOpen(false), 140);
+  };
   const [section, setSection] = useState<string | null>(null);
 
   useEffect(() => {
@@ -82,6 +92,7 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      window.clearTimeout(closeTimer.current);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -89,7 +100,7 @@ export function Header() {
 
   const expanded = overHero || open;
   const label = !overHero && section ? sectionLabels[section] : null;
-  const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 380, damping: 32, mass: 0.9 };
+  const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 340, damping: 34, mass: 0.85 };
   const fade = reduce ? { duration: 0 } : { duration: 0.22 };
 
   return (
@@ -98,11 +109,11 @@ export function Header() {
         layout
         transition={spring}
         aria-label="Main"
-        onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
-        onPointerLeave={() => setOpen(false)}
-        onFocus={() => setOpen(true)}
+        onPointerEnter={(e) => e.pointerType === "mouse" && openNow()}
+        onPointerLeave={closeSoon}
+        onFocus={openNow}
         onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
+          if (!e.currentTarget.contains(e.relatedTarget as Node)) closeSoon();
         }}
         style={{ borderRadius: 999 }}
         className={cn(
@@ -125,9 +136,9 @@ export function Header() {
             {label && !open ? (
               <motion.span
                 key={label}
-                initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
                 transition={fade}
                 className="flex items-center gap-2 text-[14.5px] font-medium whitespace-nowrap"
               >
@@ -140,9 +151,9 @@ export function Header() {
             ) : (
               <motion.span
                 key="name"
-                initial={{ opacity: 0, filter: "blur(6px)" }}
-                animate={{ opacity: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, filter: "blur(6px)" }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 transition={fade}
                 className="font-display text-[18px] leading-none font-semibold whitespace-nowrap"
               >
@@ -152,13 +163,15 @@ export function Header() {
           </AnimatePresence>
         </motion.a>
 
-        <AnimatePresence initial={false}>
+        {/* popLayout: the links step out of the layout the moment the island closes, so the
+            shrink starts at once instead of waiting for their fade. */}
+        <AnimatePresence initial={false} mode="popLayout">
           {expanded && (
             <motion.ul
               key="links"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1, transition: { duration: 0.25, delay: reduce ? 0 : 0.1 } }}
-              exit={{ opacity: 0, transition: { duration: 0.1 } }}
+              exit={{ opacity: 0, transition: { duration: 0.08 } }}
               className="mx-auto hidden items-center gap-1 lg:flex"
             >
               {links.map((l) => (
