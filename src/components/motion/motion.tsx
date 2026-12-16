@@ -15,7 +15,7 @@ const $$ = <T extends Element = HTMLElement>(sel: string) => gsap.utils.toArray<
  *
  *   data-hero-in="n"   hero entrance, in order n, after the loader
  *   data-hero-title    hero h1, split into masked words
- *   data-hero-photo    hero photo frame: clip reveal on load, frames itself on scroll
+ *   data-hero-photo    hero photo frame: full-bleed on load, frames itself on scroll
  *   data-split         heading: lines rise out of a mask on enter
  *   data-light         paragraph: words light up as it scrolls through
  *   data-clip          photo frame: wipes up from the bottom, photo settles from 1.3x
@@ -55,15 +55,6 @@ export function Motion() {
           (a, b) => Number(a.dataset.heroIn) - Number(b.dataset.heroIn),
         );
         const intro = gsap.timeline({ paused: true });
-        if (heroPhoto) {
-          intro.fromTo(
-            heroPhoto,
-            { opacity: 1, clipPath: "inset(12% 10% 12% 10% round 28px)" },
-            { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.5, ease: "expo.inOut" },
-            0,
-          );
-          intro.fromTo(heroPhoto.querySelector("img"), { scale: 1.35 }, { scale: 1, duration: 1.8, ease: "expo.out" }, 0);
-        }
         if (heroTitle) {
           gsap.set(heroTitle, { opacity: 1 });
           const split = SplitText.create(heroTitle, { type: "lines,words", mask: "lines" });
@@ -75,19 +66,30 @@ export function Motion() {
           { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: "power3.out" },
           0.35,
         );
-        const play = () => intro.play();
-        if (window.__rplReady) play();
-        else window.addEventListener(READY_EVENT, play, { once: true });
-
-        /* ---------- Hero scroll-out: the photo frames itself and zooms ---------- */
+        /* ---------- Hero scroll-out: the photo frames itself and zooms ----------
+           The photo is full-bleed from the first frame (no opening animation, by the owner's
+           call); the explicit start keeps it full-bleed whenever the page sits at the top. */
         if (heroPhoto) {
           const img = heroPhoto.querySelector("img");
           gsap
-            .timeline({ scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: true } })
-            .to(heroPhoto, { clipPath: desktop ? "inset(7% 5% 14% 5% round 28px)" : "inset(5% 4% 14% 4% round 20px)", ease: "none" }, 0)
-            .to(img, { scale: 1.18, ease: "none" }, 0)
-            .to("#top .wrap", { yPercent: -18, opacity: 0, ease: "none" }, 0);
+            .timeline({ scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: 0.4 } })
+            .fromTo(
+              heroPhoto,
+              { clipPath: "inset(0% 0% 0% 0% round 0px)" },
+              {
+                clipPath: desktop ? "inset(7% 5% 14% 5% round 28px)" : "inset(5% 4% 14% 4% round 20px)",
+                ease: "none",
+                immediateRender: false,
+              },
+              0,
+            )
+            .fromTo(img, { scale: 1 }, { scale: 1.18, ease: "none", immediateRender: false }, 0)
+            .fromTo("#top .wrap", { yPercent: 0, opacity: 1 }, { yPercent: -18, opacity: 0, ease: "none", immediateRender: false }, 0);
         }
+
+        const play = () => intro.play();
+        if (window.__rplReady) play();
+        else window.addEventListener(READY_EVENT, play, { once: true });
 
         /* ---------- Headings: lines rise out of a mask ---------- */
         $$("[data-split]").forEach((el) => {

@@ -294,27 +294,15 @@ html.m [data-hero-in],
 html.m [data-hero-title] {
   opacity: 0;
 }
-html.m [data-hero-photo] {
-  clip-path: inset(12% 10% 12% 10% round 28px);
-}
 html.m:not(.m-live) [data-hero-in],
 html.m:not(.m-live) [data-hero-title] {
   animation: m-failsafe-show 0.6s 2.5s forwards;
-}
-html.m:not(.m-live) [data-hero-photo] {
-  animation: m-failsafe-clip 0.6s 2.5s forwards;
 }
 @keyframes m-failsafe-show {
   to {
     opacity: 1;
   }
 }
-@keyframes m-failsafe-clip {
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
 /* SplitText line masks hide words before they rise; give descenders (g, p, y) and
    italic overhangs room so the mask never trims them. Negative margins keep the layout. */
 [data-hero-title] > div,
