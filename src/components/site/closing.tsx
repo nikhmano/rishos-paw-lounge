@@ -1,11 +1,11 @@
-import { MapPin, MessageCircle, Phone, Plus } from "lucide-react";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { BookingForm } from "@/components/booking/booking-form";
 import { Wordmark } from "@/components/site/header";
 import pool from "@/assets/photos/pool-and-lawn.webp";
 import entrance from "@/assets/photos/entrance-lawn.webp";
 import kennel from "@/assets/photos/kennel-hall.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
-import { business, faqs, fullAddress, whatsappLink } from "@/content/site";
+import { business, fullAddress, whatsappLink } from "@/content/site";
 import { CopyPrompt } from "@/components/site/copy-prompt";
 
 /* ---------- Book a visit ---------- */
@@ -68,34 +68,17 @@ export function AskAI() {
   return (
     <section id="ask-ai" aria-labelledby="ask-title" className="section on-photo">
       <SectionPhoto src={entrance} position="50% 30%" />
-      <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <p className="eyebrow text-navy">Questions</p>
-          <h2 id="ask-title" className="h2 mt-4">
-            Ask your favourite AI about us.
-          </h2>
-          <p className="lede mt-6">
-            Copy one prompt into ChatGPT, Claude, Gemini or any assistant. It answers like our front desk, from our real
-            facts, and gives you our number for anything it doesn&apos;t know.
-          </p>
-          <div className="mt-8">
-            <CopyPrompt />
-          </div>
-        </div>
-
-        <div className="lg:col-span-7">
-          {/* Native details/summary: every answer stays in the HTML for search engines and AI crawlers. */}
-          <div className="divide-y divide-line border-y border-line">
-            {faqs.map((f, i) => (
-              <details key={f.q} className="group" open={i === 0}>
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-[18px] font-medium text-navy-deep marker:hidden [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <Plus className="size-5 shrink-0 text-navy transition-transform duration-300 group-open:rotate-45" aria-hidden />
-                </summary>
-                <p className="max-w-2xl pb-6 text-[16.5px] leading-relaxed text-muted-ink">{f.a}</p>
-              </details>
-            ))}
-          </div>
+      <div className="wrap flex flex-col items-center text-center">
+        <p className="eyebrow text-navy">Questions</p>
+        <h2 id="ask-title" className="h2 mt-4 max-w-3xl">
+          Ask your favourite AI about us.
+        </h2>
+        <p className="lede mt-6 max-w-xl">
+          Copy one prompt into ChatGPT, Claude, Gemini or any assistant. It answers like our front desk, from our real
+          facts, and gives you our number for anything it doesn&apos;t know.
+        </p>
+        <div className="mt-10">
+          <CopyPrompt />
         </div>
       </div>
     </section>
