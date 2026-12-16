@@ -856,3 +856,7 @@ html.m:not(.m-live) [data-hero-title] {
     transition: none;
   }
 }
+/* Safety: the checklist paper gets faint ruled lines */
+.checklist {
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgb(28 44 107 / 0.04) 31px 32px);
+}

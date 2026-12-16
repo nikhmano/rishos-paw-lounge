@@ -8,7 +8,7 @@ import pool from "@/assets/photos/pool-and-lawn.webp";
 import playYard from "@/assets/photos/play-yard-mural.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
 import { PhotoLine, type HungPhoto } from "@/components/site/photo-line";
-import { business, reviews, safety } from "@/content/site";
+import { business, reviews } from "@/content/site";
 
 /* ---------- The place ---------- */
 
@@ -162,66 +162,79 @@ export function People() {
   );
 }
 
-/* ---------- Safety ---------- */
-
-export function Safety() {
-  return (
-    <section id="safety" aria-labelledby="safety-title" className="section on-photo">
-      <SectionPhoto src={sideLawn} />
-      <div className="wrap">
-        <div className="max-w-3xl">
-          <p className="eyebrow text-navy">Safety</p>
-          <h2 id="safety-title" className="h2 mt-4">
-            Six promises. Check every one at your visit.
-          </h2>
-        </div>
-        <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {safety.map((s, i) => (
-            <li key={s.title} className="border-t-2 border-navy pt-6">
-              <span className="font-display text-[15px] font-semibold text-navy/60">0{i + 1}</span>
-              <h3 className="mt-2 text-[24px] leading-tight font-medium text-navy-deep">{s.title}</h3>
-              <p className="mt-3 text-[16px] leading-relaxed text-muted-ink">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
 
 /* ---------- Reviews ---------- */
 
+const REVIEW_TONES = ["bg-cream text-navy-deep", "bg-navy text-white", "bg-sun text-navy-deep"] as const;
+
 export function Reviews() {
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="section on-photo">
+    <section id="reviews" aria-labelledby="reviews-title" className="section on-photo lg:py-[clamp(3.5rem,9vh,8rem)]!">
       <SectionPhoto src={sideLawn} position="50% 70%" />
-      <div className="wrap">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="eyebrow text-navy">Reviews</p>
-            <h2 id="reviews-title" className="h2 mt-4">
-              Rated {business.rating.value.toFixed(1)} on Google by {business.rating.count} pet parents.
-            </h2>
+      <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+        {/* The score */}
+        <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+          <p className="eyebrow text-navy">Reviews</p>
+          <h2 id="reviews-title" className="sr-only">
+            Rated {business.rating.value.toFixed(1)} on Google by {business.rating.count} pet parents.
+          </h2>
+          <p aria-hidden className="mt-2 font-display text-[clamp(7rem,13vw,11rem)] leading-[0.85] font-medium tracking-tight text-navy-deep">
+            {business.rating.value.toFixed(1)}
+          </p>
+          <div className="mt-3 flex gap-1 text-sun-deep" aria-hidden>
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} className="size-7 fill-current" />
+            ))}
           </div>
-          <a href={business.googleReviewsUrl} target="_blank" rel="noopener" className="btn btn-ghost self-start text-navy md:self-auto">
+          <p aria-hidden className="mt-5 max-w-xs font-display text-[clamp(1.4rem,2vw,1.75rem)] leading-snug text-navy-deep">
+            on Google, from {business.rating.count} pet parents.
+          </p>
+          <a href={business.googleReviewsUrl} target="_blank" rel="noopener" className="btn btn-navy mt-8">
             Read them all on Google <ArrowUpRight className="size-4" aria-hidden />
           </a>
         </div>
 
-        <ul className="mt-12 columns-1 gap-4 md:columns-2 lg:columns-3">
-          {reviews.map((r) => (
-            <li key={r.name} className="mb-4 break-inside-avoid rounded-2xl bg-paper p-7 ring-1 ring-line">
-              <div className="flex gap-0.5 text-sun-deep" aria-label="5 out of 5 stars">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="size-4 fill-current" aria-hidden />
-                ))}
-              </div>
-              <blockquote className="mt-4 text-[17px] leading-relaxed text-ink">{r.text}</blockquote>
-              <p className="mt-5 text-[14px] text-muted-ink">
-                <span className="font-semibold text-ink">{r.name}</span> · {r.pets}
-              </p>
-            </li>
-          ))}
+        {/* The wall */}
+        <ul className="columns-1 gap-4 sm:columns-2 lg:col-span-8">
+          {reviews.map((r, i) => {
+            const tone = REVIEW_TONES[[0, 1, 2, 1, 2, 0][i % 6]];
+            const dark = tone.includes("bg-navy");
+            return (
+              <li
+                key={r.name}
+                className={`group relative mb-4 break-inside-avoid overflow-hidden rounded-[22px] p-6 shadow-[0_20px_40px_-26px_rgb(18_28_74/0.5)] ring-1 ring-navy/10 transition-transform duration-500 ease-[cubic-bezier(0.3,0.7,0.2,1)] hover:-translate-y-1 ${tone}`}
+              >
+                <span
+                  aria-hidden
+                  className={`pointer-events-none absolute -top-6 right-4 font-display text-[130px] leading-none select-none ${
+                    dark ? "text-white/10" : "text-navy/10"
+                  }`}
+                >
+                  &ldquo;
+                </span>
+                <div className={`flex gap-0.5 ${dark ? "text-sun" : "text-sun-deep"} ${tone.includes("bg-sun") ? "text-navy-deep!" : ""}`} aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }).map((_, k) => (
+                    <Star key={k} className="size-4 fill-current" aria-hidden />
+                  ))}
+                </div>
+                <blockquote className="relative mt-3 font-display text-[17.5px] leading-snug">{r.text}</blockquote>
+                <div className="mt-5 flex items-center gap-3">
+                  <span
+                    aria-hidden
+                    className={`flex size-10 items-center justify-center rounded-full font-display text-[17px] font-semibold ${
+                      dark ? "bg-sun text-navy-deep" : "bg-navy text-sun"
+                    }`}
+                  >
+                    {r.name.charAt(0)}
+                  </span>
+                  <p className="text-[14px] leading-tight">
+                    <span className="block font-semibold">{r.name}</span>
+                    <span className={dark ? "text-white/65" : "opacity-65"}>{r.pets}</span>
+                  </p>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
-import { People, Reviews, Safety, ThePlace } from "@/components/site/sections";
+import { People, Reviews, ThePlace } from "@/components/site/sections";
+import { Safety } from "@/components/site/safety";
 import { Services } from "@/components/site/services";
 import { WhySwitch } from "@/components/site/why-switch";
 import { DayTimeline } from "@/components/site/day-timeline";
@@ -30,7 +31,6 @@ export default function Home() {
         <People />
         <Safety />
         <Reviews />
-        <Marquee tone="sun" />
         <BookVisit />
         <AskAI />
         <FindUs />
