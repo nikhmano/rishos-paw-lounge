@@ -877,3 +877,10 @@ html.m:not(.m-live) [data-hero-title] {
   background-clip: text;
   color: transparent;
 }
+/* A strike drawn through the middle of the lowercase letters (the font's own sits too low
+   and reads as an underline at small sizes). Follows the text onto a second line. */
+.strike-mid {
+  background: linear-gradient(currentColor, currentColor) 0 58% / 100% 1.5px no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

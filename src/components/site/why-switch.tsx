@@ -172,9 +172,9 @@ export function WhySwitch() {
                     <Check className="size-[18px]" strokeWidth={3} aria-hidden />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[13px] text-white/55 line-through decoration-white/40">
+                    <span className="block text-[13px] leading-[1.5] text-white/55">
                       <span className="sr-only">Instead of: </span>
-                      {home}
+                      <span className="strike-mid">{home}</span>
                     </span>
                     <span className="mt-0.5 block text-[16.5px] leading-snug font-medium text-white sm:text-[18px]">
                       {here}
