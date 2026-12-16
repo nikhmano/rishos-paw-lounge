@@ -562,3 +562,22 @@ html.m:not(.m-live) [data-hero-title] {
     animation: none;
   }
 }
+
+/* Fairy lights on the photo line: a soft glow that breathes on its own clock. */
+.fairy-light {
+  box-shadow: 0 0 6px 2px rgb(246 193 29 / 0.55);
+  animation: fairy 2.4s ease-in-out infinite;
+}
+.fairy-light.bg-white {
+  box-shadow: 0 0 6px 2px rgb(255 255 255 / 0.8), 0 0 0 1px rgb(18 28 74 / 0.12);
+}
+@keyframes fairy {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fairy-light {
+    animation: none;
+  }
+}

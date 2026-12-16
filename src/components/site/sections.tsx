@@ -8,6 +8,7 @@ import vet from "@/assets/photos/vet-dr-poornima.webp";
 import pool from "@/assets/photos/pool-and-lawn.webp";
 import playYard from "@/assets/photos/play-yard-mural.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
+import { PhotoLine, type HungPhoto } from "@/components/site/photo-line";
 import { business, reviews, safety, services } from "@/content/site";
 
 /* ---------- The place ---------- */
@@ -21,21 +22,31 @@ const facilities = [
   ["Vet on site", "Dr Poornima is here day and night."],
 ];
 
+const placePhotos: HungPhoto[] = [
+  { src: pool, alt: "The dog pool beside the lawn, with a paw print painted on the pool deck", name: "The pool" },
+  { src: sideLawn, alt: "A side lawn lined with plants, lanterns and tall coconut palms", name: "Main lawn" },
+  { src: playYard, alt: "The covered play yard with an agility ramp and a painted mural", name: "Play yard" },
+  { src: kennel, alt: "The bright kennel hall with a skylight and rows of individual suites", name: "Kennel hall" },
+  { src: entrance, alt: "The entrance walkway with green turf, white picket fences and a red tiled roof", name: "The way in" },
+];
+
 export function ThePlace() {
   return (
     <section id="the-place" aria-labelledby="place-title" className="section on-photo">
       <SectionPhoto src={pool} position="30% 40%" />
-      <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <p className="eyebrow text-navy">The place</p>
-          <h2 id="place-title" className="h2 mt-4">
-            Close to the city, surrounded by farms.
-          </h2>
-          <p className="lede mt-6">
-            Risho&apos;s sits on farmland in Doddabele, off Kengeri, with palms on every side and fresh air your dog
-            will notice before you do.
-          </p>
-          <dl className="mt-10 divide-y divide-line border-y border-line">
+      <div className="wrap">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-navy">The place</p>
+            <h2 id="place-title" className="h2 mt-4">
+              Close to the city, surrounded by farms.
+            </h2>
+            <p className="lede mt-6">
+              Risho&apos;s sits on farmland in Doddabele, off Kengeri, with palms on every side and fresh air your dog
+              will notice before you do.
+            </p>
+          </div>
+          <dl className="divide-y divide-line border-y border-line lg:col-span-7">
             {facilities.map(([name, body]) => (
               <div key={name} className="grid grid-cols-[9.5rem_1fr] gap-4 py-4 sm:grid-cols-[11rem_1fr]">
                 <dt className="font-display text-[18px] font-medium text-navy-deep">{name}</dt>
@@ -45,36 +56,14 @@ export function ThePlace() {
           </dl>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7">
-          <div className="photo-frame row-span-2 aspect-[3/4] h-full">
-            <Image
-              src={entrance}
-              alt="The entrance walkway with green turf, white picket fences and a red tiled roof"
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 28vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="photo-frame aspect-square">
-            <Image
-              src={sideLawn}
-              alt="A side lawn lined with plants, lanterns and tall coconut palms"
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 28vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="photo-frame aspect-square">
-            <Image
-              src={kennel}
-              alt="The bright kennel hall with a skylight and rows of individual suites"
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 28vw, 50vw"
-              className="object-cover"
-            />
+        {/* Desktop: one line of five. Smaller screens: two lines, three then two. */}
+        <div className="mt-16 hidden lg:block">
+          <PhotoLine photos={placePhotos} sizes="230px" />
+        </div>
+        <div className="mt-14 space-y-12 lg:hidden">
+          <PhotoLine photos={placePhotos.slice(0, 3)} sizes="(min-width: 640px) 30vw, 33vw" />
+          <div className="mx-auto max-w-[66%]">
+            <PhotoLine photos={placePhotos.slice(3)} sizes="(min-width: 640px) 30vw, 33vw" />
           </div>
         </div>
       </div>
