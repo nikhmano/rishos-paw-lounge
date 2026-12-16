@@ -1,6 +1,7 @@
 import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
-import { NotACage, People, Reviews, Safety, Services, ThePlace } from "@/components/site/sections";
+import { People, Reviews, Safety, Services, ThePlace } from "@/components/site/sections";
+import { WhySwitch } from "@/components/site/why-switch";
 import { DayTimeline } from "@/components/site/day-timeline";
 import { AskAI, BookVisit, FindUs, Footer } from "@/components/site/closing";
 import { MobileBar } from "@/components/site/mobile-bar";
@@ -22,7 +23,7 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <NotACage />
+        <WhySwitch />
         <Marquee />
         <ThePlace />
         <Services />

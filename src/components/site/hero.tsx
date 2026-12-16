@@ -28,7 +28,7 @@ export function Hero() {
         />
         {/* Shade: dark at the foot for the headline, a little at the top for the nav. */}
         <div
-          className="absolute inset-0 bg-[linear-gradient(to_top,rgb(18_28_74/0.92)_0%,rgb(18_28_74/0.55)_38%,rgb(18_28_74/0)_62%),linear-gradient(to_bottom,rgb(18_28_74/0.45)_0%,rgb(18_28_74/0)_18%)] lg:bg-[linear-gradient(to_top,rgb(18_28_74/0.9)_0%,rgb(18_28_74/0.35)_45%,rgb(18_28_74/0)_65%),linear-gradient(to_right,rgb(18_28_74/0.55)_0%,rgb(18_28_74/0)_55%),linear-gradient(to_bottom,rgb(18_28_74/0.45)_0%,rgb(18_28_74/0)_18%)]"
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgb(8_10_14/0.92)_0%,rgb(8_10_14/0.55)_38%,rgb(8_10_14/0)_62%),linear-gradient(to_bottom,rgb(8_10_14/0.45)_0%,rgb(8_10_14/0)_18%)] lg:bg-[linear-gradient(to_top,rgb(8_10_14/0.9)_0%,rgb(8_10_14/0.35)_45%,rgb(8_10_14/0)_65%),linear-gradient(to_right,rgb(8_10_14/0.55)_0%,rgb(8_10_14/0)_55%),linear-gradient(to_bottom,rgb(8_10_14/0.45)_0%,rgb(8_10_14/0)_18%)]"
           aria-hidden
         />
       </div>

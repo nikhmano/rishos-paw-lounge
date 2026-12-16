@@ -1,75 +1,11 @@
 import Image from "next/image";
-import { ArrowUpRight, Check, Minus, Star } from "lucide-react";
-import playYard from "@/assets/photos/play-yard-mural.webp";
+import { ArrowUpRight, Star } from "lucide-react";
 import entrance from "@/assets/photos/entrance-lawn.webp";
 import sideLawn from "@/assets/photos/side-lawn-palms.webp";
 import kennel from "@/assets/photos/kennel-hall.webp";
 import founder from "@/assets/photos/owner-with-frenchie.webp";
 import vet from "@/assets/photos/vet-dr-poornima.webp";
 import { business, reviews, safety, services } from "@/content/site";
-
-/* ---------- Not a cage ---------- */
-
-const compare = [
-  ["Eight hours by the door, waiting", "Lawn, pool and play yard from morning till dinner"],
-  ["Two quick walks around the block", "People with them all day, not a camera"],
-  ["Bored, so the sofa pays for it", "Tired and happy by the time you collect them"],
-  ["You worry all day at work", "Photos on your WhatsApp every day"],
-];
-
-export function NotACage() {
-  return (
-    <section id="why" aria-labelledby="why-title" className="section">
-      <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <p className="eyebrow text-navy">Why pet parents switch</p>
-          <h2 id="why-title" data-split className="h2 mt-4">
-            Your flat is small. Our lawn isn&apos;t.
-          </h2>
-          <p className="lede mt-6">
-            Apartment dogs make do with a lift, a corridor and two short walks. Here they get grass under their
-            paws, a pool on hot afternoons and other dogs to play with. We&apos;re a short drive from{" "}
-            {business.nearbySocieties.slice(0, -1).join(", ")} and {business.nearbySocieties.at(-1)}.
-          </p>
-          <div data-clip className="photo-frame mt-10 aspect-[16/10]">
-            <Image
-              src={playYard}
-              alt="The covered play yard with an agility ramp and a mural that reads Play. Run. Wag. Repeat."
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 38vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-
-        <div className="lg:col-span-7 lg:pt-14">
-          <div data-rise className="overflow-hidden rounded-2xl bg-paper ring-1 ring-line">
-            <div className="grid grid-cols-2 border-b border-line text-[13px] font-semibold uppercase tracking-[0.12em]">
-              <div className="px-5 py-4 text-muted-ink sm:px-7">A day home alone</div>
-              <div className="bg-navy px-5 py-4 text-sun sm:px-7">A day at Risho&apos;s</div>
-            </div>
-            {compare.map(([home, here]) => (
-              <div key={home} className="grid grid-cols-2 border-b border-line last:border-0">
-                <div className="flex gap-3 px-5 py-6 text-[15.5px] leading-snug text-muted-ink sm:px-7 sm:text-[17px]">
-                  <Minus className="mt-1 size-4 shrink-0 opacity-60" aria-hidden />
-                  {home}
-                </div>
-                <div className="flex gap-3 bg-navy/[0.04] px-5 py-6 text-[15.5px] leading-snug font-medium text-ink sm:px-7 sm:text-[17px]">
-                  <Check className="mt-1 size-4 shrink-0 text-navy" strokeWidth={3} aria-hidden />
-                  {here}
-                </div>
-              </div>
-            ))}
-          </div>
-          <a href="#book" data-magnetic className="btn btn-navy mt-8">
-            Book a free visit
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ---------- The place ---------- */
 
