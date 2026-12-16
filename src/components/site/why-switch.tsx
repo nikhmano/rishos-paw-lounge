@@ -61,36 +61,38 @@ export function WhySwitch() {
       items.forEach((row) => {
         gsap.set(row.querySelector("[data-bg]"), { scaleX: 0 });
         gsap.set(row.querySelector("[data-home]"), { yPercent: 0, opacity: 1 });
+        gsap.set(row.querySelector("[data-strike]"), { scaleX: 0 });
         gsap.set(row.querySelector("[data-here]"), { yPercent: 105, opacity: 0 });
       });
       setOn("home");
       sync();
 
+      // Each row: a line scratches through the home-alone text, a beat, then the row turns navy
+      // and the Risho's line comes up.
       const flips = items.map((row) =>
         gsap
           .timeline({ paused: true, onUpdate: sync })
-          .to(row.querySelector("[data-bg]"), { scaleX: 1, ease: "power3.inOut", duration: 1 }, 0)
-          .to(row.querySelector("[data-home]"), { yPercent: -105, opacity: 0, ease: "power3.in", duration: 0.5 }, 0.1)
-          .to(row.querySelector("[data-here]"), { yPercent: 0, opacity: 1, ease: "power3.out", duration: 0.6 }, 0.45),
+          .to(row.querySelector("[data-strike]"), { scaleX: 1, ease: "power2.inOut", duration: 0.45 }, 0)
+          .to(row.querySelector("[data-bg]"), { scaleX: 1, ease: "power3.inOut", duration: 0.7 }, 0.7)
+          .to(row.querySelector("[data-home]"), { yPercent: -105, opacity: 0, ease: "power3.in", duration: 0.35 }, 0.75)
+          .to(row.querySelector("[data-here]"), { yPercent: 0, opacity: 1, ease: "power3.out", duration: 0.5 }, 1),
       );
+      let queued: gsap.core.Tween[] = [];
 
       go.current = (side) => {
+        // The toggle moves first (its CSS slide is 0.3 s); the rows start once it has landed.
         setOn(side);
-        const to = side === "here" ? 1 : 0;
-        flips.forEach((t, i) => {
-          if (still) {
-            t.progress(to);
-            return;
-          }
-          gsap.to(t, {
-            progress: to,
-            duration: 0.8,
-            delay: (side === "here" ? i : flips.length - 1 - i) * 0.08,
-            ease: "power2.inOut",
-            overwrite: true,
-          });
-        });
-        sync();
+        queued.forEach((c) => c.kill());
+        if (still) {
+          flips.forEach((t) => t.progress(side === "here" ? 1 : 0));
+          sync();
+          return;
+        }
+        queued = flips.map((t, i) =>
+          side === "here"
+            ? gsap.delayedCall(0.35 + i * 0.18, () => void t.timeScale(1).play())
+            : gsap.delayedCall(0.35 + (flips.length - 1 - i) * 0.1, () => void t.timeScale(1.6).reverse()),
+        );
       };
     },
     { scope: root },
@@ -153,7 +155,13 @@ export function WhySwitch() {
                 >
                   <span className="font-display text-[15px] text-muted-ink/70 tabular-nums">0{i + 1}</span>
                   <Minus className="size-4 shrink-0 text-muted-ink/60" />
-                  <span className="text-[16.5px] leading-snug text-muted-ink sm:text-[18px]">{home}</span>
+                  <span className="relative text-[16.5px] leading-snug text-muted-ink sm:text-[18px]">
+                    {home}
+                    <span
+                      data-strike
+                      className="absolute top-1/2 right-[-4px] left-[-4px] -mt-px h-[2px] origin-left rounded-full bg-navy-deep"
+                    />
+                  </span>
                   <span className="ml-auto hidden text-[12px] font-semibold tracking-[0.14em] text-muted-ink/70 uppercase sm:block">
                     Home alone
                   </span>
