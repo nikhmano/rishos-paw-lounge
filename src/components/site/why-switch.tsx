@@ -44,17 +44,17 @@ export function WhySwitch() {
       const tallies = q<HTMLElement>("[data-tally]");
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      // Count the rows that have flipped, and point both toggles at the side most rows show.
-      const sync = () => {
-        const done = items.filter((row) => Number(gsap.getProperty(row.querySelector("[data-bg]"), "scaleX")) > 0.6).length;
-        tallies.forEach((t) => (t.textContent = String(done)));
-        const on: Side = done >= rows.length / 2 ? "here" : "home";
+      // The toggle answers the click at once; the count follows the rows as they flip.
+      const setOn = (on: Side) =>
         tracks.forEach((t) => {
           t.dataset.on = on;
           t.querySelectorAll<HTMLButtonElement>("[data-side]").forEach((b) =>
             b.setAttribute("aria-pressed", String(b.dataset.side === on)),
           );
         });
+      const sync = () => {
+        const done = items.filter((row) => Number(gsap.getProperty(row.querySelector("[data-bg]"), "scaleX")) > 0.6).length;
+        tallies.forEach((t) => (t.textContent = String(done)));
       };
 
       // Every row starts on its home-alone face.
@@ -63,6 +63,7 @@ export function WhySwitch() {
         gsap.set(row.querySelector("[data-home]"), { yPercent: 0, opacity: 1 });
         gsap.set(row.querySelector("[data-here]"), { yPercent: 105, opacity: 0 });
       });
+      setOn("home");
       sync();
 
       const flips = items.map((row) =>
@@ -74,6 +75,7 @@ export function WhySwitch() {
       );
 
       go.current = (side) => {
+        setOn(side);
         const to = side === "here" ? 1 : 0;
         flips.forEach((t, i) => {
           if (still) {
@@ -83,7 +85,7 @@ export function WhySwitch() {
           gsap.to(t, {
             progress: to,
             duration: 0.8,
-            delay: (side === "here" ? i : flips.length - 1 - i) * 0.12,
+            delay: (side === "here" ? i : flips.length - 1 - i) * 0.08,
             ease: "power2.inOut",
             overwrite: true,
           });
@@ -218,7 +220,7 @@ function Toggle({
             variant === "wide"
               ? "w-[146px] group-data-[on=here]:translate-x-[146px]"
               : "w-[116px] group-data-[on=here]:translate-x-[116px]"
-          } transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]`}
+          } transition-transform duration-300 ease-[cubic-bezier(0.3,0.7,0.2,1)]`}
         />
         {(
           [
