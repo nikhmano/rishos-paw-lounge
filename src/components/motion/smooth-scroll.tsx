@@ -24,8 +24,9 @@ export function SmoothScroll() {
     if (reduce || coarse) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // A light, quick glide: fast flicks keep up with the wheel instead of trailing behind it.
+      lerp: 0.14,
+      wheelMultiplier: 1,
       smoothWheel: true,
     });
     window.__lenis = lenis;

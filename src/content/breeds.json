@@ -1,0 +1,3285 @@
+[
+ {
+  "slug": "beagle",
+  "species": "dogs",
+  "name": "Beagle",
+  "tagline": "Ancestral trackers with hearts of gold",
+  "size": "Medium",
+  "lifespan": "12–15 years",
+  "photoAlt": "A tricolour Beagle in a red collar, lying down",
+  "head": {
+   "x": 0.5,
+   "y": 0.24,
+   "width": 0.68
+  },
+  "guide": {
+   "about": "Beagles, an ancient breed from England, were developed as scent hounds for tracking small game like rabbits due to their exceptional sense of smell. They have around 220 million scent receptors, making them highly effective for roles in tracking and detection. Known for their stubborn, independent nature, Beagles can be difficult to train, especially when distracted by scents. Partial deafness can occur, though it’s not common. Their strong olfactory abilities and determination are key traits of the breed.",
+   "coat": "Short",
+   "traits": [
+    {
+     "label": "Energetic",
+     "score": 4
+    },
+    {
+     "label": "Social",
+     "score": 4
+    },
+    {
+     "label": "Aggression",
+     "score": 2
+    },
+    {
+     "label": "Bark",
+     "score": 5
+    },
+    {
+     "label": "Intelligence",
+     "score": 4
+    }
+   ],
+   "growth": {
+    "male": [
+     [
+      "20–28 cm",
+      "3–6 kg"
+     ],
+     [
+      "28–35 cm",
+      "6–9 kg"
+     ],
+     [
+      "33–38 cm",
+      "9–11 kg"
+     ],
+     [
+      "36–41 cm",
+      "10–11 kg"
+     ],
+     [
+      "36–41 cm",
+      "10–11 kg"
+     ]
+    ],
+    "female": [
+     [
+      "20–27 cm",
+      "3–5 kg"
+     ],
+     [
+      "27–34 cm",
+      "5–8 kg"
+     ],
+     [
+      "32–37 cm",
+      "8–10 kg"
+     ],
+     [
+      "33–38 cm",
+      "9–10 kg"
+     ],
+     [
+      "33–38 cm",
+      "9–10 kg"
+     ]
+    ]
+   },
+   "climate": {
+    "heat": 24,
+    "cold": -1
+   },
+   "diet": {
+    "nutrients": [
+     {
+      "label": "Carbohydrates",
+      "range": "30–50%",
+      "max": 50
+     },
+     {
+      "label": "Protein",
+      "range": "20–30%",
+      "max": 30
+     },
+     {
+      "label": "Fats",
+      "range": "8–16%",
+      "max": 16
+     },
+     {
+      "label": "Vitamins & minerals",
+      "range": "6–8%",
+      "max": 8
+     },
+     {
+      "label": "Fibre",
+      "range": "2–4%",
+      "max": 4
+     }
+    ],
+    "kcal": "625–750",
+    "meal": "Beagles need a balanced diet with high-quality protein, whole grains, fruits, and vegetables. Healthy fats support skin and coat health. Puppies should eat 3–4 times a day, while adults can have 2 meals.",
+    "avoid": "Most commercial dog food contains fillers like grains and soy which can be difficult for them to digest and may cause allergies. Choose dog food that is made with whole, natural ingredients and free from unnecessary additives.",
+    "lookFor": [
+     "Chicken & fish based foods",
+     "Grain-free food"
+    ],
+    "homeCooked": {
+     "intro": "For a Beagle, an organic home-cooked meal should include high-quality protein (like chicken or fish), healthy fats (such as olive oil), complex carbs (like sweet potatoes), and vegetables (like carrots). Avoid harmful ingredients like onions and garlic, and consult your vet to ensure the diet meets all nutritional needs.",
+     "steps": [
+      "Preparing home-cooked meals may be time-consuming and nutritionally incomplete, so consider adding dog food toppers or supplements to make up for the lack of nutrients.",
+      "Beagles need Omega-3 and Omega-6 fatty acids to support healthy skin, a shiny coat, and joint health. These essential fats also help reduce inflammation and boost overall immune function."
+     ]
+    },
+    "foods": [
+     {
+      "name": "Apple",
+      "note": "Provides vitamins and fibre; remove the seeds and core before feeding."
+     },
+     {
+      "name": "Carrots",
+      "note": "Crunchy and rich in vitamins; supports dental health and is low in calories."
+     },
+     {
+      "name": "Blueberries",
+      "note": "Antioxidant-rich berries that support brain health and vision."
+     },
+     {
+      "name": "Sweet potato",
+      "note": "Nutrient-dense with fibre, helping digestion and providing essential vitamins."
+     }
+    ]
+   },
+   "activity": {
+    "intro": "Beagles require 30–60 minutes of exercise daily, including walks and playtime, to stay fit and healthy. Their training should be consistent and use positive reinforcement, as they are intelligent but can be independent. Regular mental stimulation and socialisation are important to keep them engaged and well-behaved.",
+    "mental": "Beagles benefit from 15–30 minutes of mental exercise daily. Activities like puzzle toys, training sessions, and scent games stimulate their minds and keep them engaged. Mental exercise helps prevent boredom and promotes overall well-being.",
+    "physical": "Beagles require 30–60 minutes of exercise daily. This can include brisk walks, playtime in a secure area, and interactive activities. Regular exercise helps manage their energy, maintain a healthy weight, and prevent behavioural issues.",
+    "training": "Training for Beagles is essential for developing good behaviour and ensuring they follow commands. It helps manage their independent and sometimes stubborn nature, enhances their social skills, and prevents behavioural issues."
+   },
+   "vet": {
+    "stages": [
+     {
+      "title": "Puppyhood",
+      "ages": "0–1 year",
+      "frequency": "Every 3–4 weeks until 16 weeks, then every 6–12 months.",
+      "focus": "Vaccinations, parasite control, neutering, and behaviour guidance."
+     },
+     {
+      "title": "Adulthood",
+      "ages": "1–6 years",
+      "frequency": "Annual check-ups.",
+      "focus": "Vaccine boosters, dental care, diet, exercise, and weight management."
+     },
+     {
+      "title": "Mature adulthood",
+      "ages": "7–9 years",
+      "frequency": "Annual or bi-annual visits.",
+      "focus": "Senior screenings, joint health, vision and hearing checks, and diet adjustments."
+     },
+     {
+      "title": "Senior years",
+      "ages": "10+ years",
+      "frequency": "Bi-annual visits or more.",
+      "focus": "Comprehensive exams, pain management, cancer screening, quality of life, and senior nutrition."
+     }
+    ],
+    "vaccinations": [
+     {
+      "dose": "First",
+      "timing": "6–8 weeks"
+     },
+     {
+      "dose": "Second",
+      "timing": "10–12 weeks"
+     },
+     {
+      "dose": "Third",
+      "timing": "14–16 weeks"
+     },
+     {
+      "dose": "Regular",
+      "timing": "Once a year"
+     }
+    ]
+   },
+   "care": [
+    {
+     "topic": "grooming",
+     "title": "Grooming",
+     "body": "Beagle grooming is simple due to their short coat, but they shed moderately year-round. Brush them 2–3 times a week to control shedding, bathe them every 2–3 months, and clean their ears weekly to prevent infections. Nails should be trimmed monthly."
+    },
+    {
+     "topic": "bathing",
+     "title": "Brushing & bathing",
+     "body": "Beagles should be brushed weekly to manage shedding and keep their coat healthy. They need a bath every 6–8 weeks or as needed to stay clean. Regular brushing and occasional bathing help maintain their coat and skin health."
+    },
+    {
+     "topic": "ears",
+     "title": "Ear cleaning",
+     "body": "Beagles’ ears should be checked weekly for dirt and debris. Clean them as needed with a vet-approved ear cleaner to prevent infections. Regular ear checks help maintain ear health and avoid potential issues."
+    },
+    {
+     "topic": "nails",
+     "title": "Nail clipping & paw care",
+     "body": "Beagles’ nails should be clipped every 3–4 weeks to prevent overgrowth and discomfort. Regularly check their paws for debris or injury, and keep their paw pads clean and moisturised to ensure comfort and health."
+    },
+    {
+     "topic": "dental",
+     "title": "Dental care",
+     "body": "Beagles should have their teeth brushed 2–3 times a week to prevent plaque buildup and dental issues. Regular dental check-ups with a vet are also recommended to ensure overall oral health."
+    },
+    {
+     "topic": "period",
+     "title": "Period care",
+     "body": "During her period, use doggy diapers, provide comfort, and monitor her health. Keep her calm with extra attention and gentle care to ensure she feels secure."
+    }
+   ],
+   "health": {
+    "conditions": [
+     {
+      "name": "Cancer (lymphoma)",
+      "description": "A common cancer in Beagles that affects the lymphatic system.",
+      "symptoms": "Swollen lymph nodes, weight loss, loss of appetite, and lethargy.",
+      "prevention": "Regular vet check-ups for early detection can help, though the disease itself isn’t preventable. Early treatment can improve outcomes."
+     },
+     {
+      "name": "Ear infections",
+      "description": "Beagles are prone to ear infections due to their floppy ears, which can trap moisture and debris.",
+      "symptoms": "Itching, redness, odour, and discharge from the ears.",
+      "prevention": "Regular ear cleaning, keeping ears dry, and routine vet check-ups can help prevent infections."
+     },
+     {
+      "name": "Hypothyroidism",
+      "description": "An underactive thyroid gland that can lead to various health issues, including skin problems and weight gain.",
+      "symptoms": "Lethargy, weight gain, hair loss, and skin infections.",
+      "prevention": "Regular veterinary check-ups can help catch this early; treatment usually involves hormone replacement therapy."
+     },
+     {
+      "name": "Obesity",
+      "description": "Excess weight can lead to various health problems, including joint issues and diabetes.",
+      "symptoms": "Weight gain, difficulty moving, and excessive panting.",
+      "prevention": "Provide a balanced diet, monitor food intake, and ensure regular exercise to maintain a healthy weight."
+     }
+    ],
+    "outlook": "Beagles are generally robust and healthy, with a strong constitution and a low incidence of serious health issues, making them lively and enduring companions."
+   },
+   "faq": [
+    {
+     "q": "How much exercise does a Beagle need?",
+     "a": "30–60 minutes of exercise a day, such as brisk walks and playtime in a secure area, plus 15–30 minutes of mental exercise like scent games."
+    },
+    {
+     "q": "Do Beagles shed a lot?",
+     "a": "They shed moderately year-round. Brushing 2–3 times a week keeps it under control."
+    },
+    {
+     "q": "Are Beagles easy to train?",
+     "a": "They can be difficult to train — they are intelligent but independent, and easily distracted by scents. Consistent, positive-reinforcement training works best."
+    },
+    {
+     "q": "How long do Beagles live?",
+     "a": "Typically 12–15 years."
+    },
+    {
+     "q": "Do Beagles have any common health issues?",
+     "a": "Lymphoma, ear infections, hypothyroidism and obesity. Overall they are robust, with a low incidence of serious health issues."
+    },
+    {
+     "q": "What kind of diet is best for a Beagle?",
+     "a": "High-quality protein, whole grains, fruits and vegetables, with healthy fats. Puppies eat 3–4 times a day; adults can have 2 meals."
+    },
+    {
+     "q": "How much grooming does a Beagle need?",
+     "a": "Their short coat is simple to groom: brushing each week, weekly ear checks, nail clipping every 3–4 weeks, and teeth brushing 2–3 times a week."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "german-shepherd",
+  "species": "dogs",
+  "name": "German Shepherd",
+  "tagline": "From noble herdsmen to courageous protectors",
+  "size": "Large",
+  "lifespan": "9–13 years",
+  "aliases": [
+   "Alsatian",
+   "GSD"
+  ],
+  "photoAlt": "A black-and-tan German Shepherd lying down",
+  "head": {
+   "x": 0.37,
+   "y": 0.26,
+   "width": 0.55
+  },
+  "guide": {
+   "about": "German Shepherds originated in Germany in the late 19th century, developed for their versatility as herding and police dogs. Known for their intelligence, loyalty, and protective nature, they can become aggressive if not properly socialised. Due to their high energy and need for regular exercise, they are not well-suited for apartment living and thrive best in environments with ample space.",
+   "coat": "Long & wavy",
+   "traits": [
+    {
+     "label": "Energetic",
+     "score": 5
+    },
+    {
+     "label": "Social",
+     "score": 4
+    },
+    {
+     "label": "Aggression",
+     "score": 5
+    },
+    {
+     "label": "Bark",
+     "score": 3
+    },
+    {
+     "label": "Intelligence",
+     "score": 5
+    }
+   ],
+   "growth": {
+    "male": [
+     [
+      "25–35 cm",
+      "6–10 kg"
+     ],
+     [
+      "35–55 cm",
+      "15–30 kg"
+     ],
+     [
+      "55–65 cm",
+      "30–40 kg"
+     ],
+     [
+      "60–65 cm",
+      "30–40 kg"
+     ],
+     [
+      "60–65 cm",
+      "30–40 kg"
+     ]
+    ],
+    "female": [
+     [
+      "25–33 cm",
+      "5–9 kg"
+     ],
+     [
+      "33–50 cm",
+      "12–25 kg"
+     ],
+     [
+      "50–60 cm",
+      "25–35 kg"
+     ],
+     [
+      "55–60 cm",
+      "25–35 kg"
+     ],
+     [
+      "55–60 cm",
+      "25–35 kg"
+     ]
+    ]
+   },
+   "climate": {
+    "heat": 27,
+    "cold": -6
+   },
+   "diet": {
+    "nutrients": [
+     {
+      "label": "Carbohydrates",
+      "range": "30–50%",
+      "max": 50
+     },
+     {
+      "label": "Protein",
+      "range": "30–40%",
+      "max": 40
+     },
+     {
+      "label": "Fats",
+      "range": "8–16%",
+      "max": 16
+     },
+     {
+      "label": "Vitamins & minerals",
+      "range": "6–8%",
+      "max": 8
+     },
+     {
+      "label": "Fibre",
+      "range": "2–4%",
+      "max": 4
+     }
+    ],
+    "kcal": "1,200–2,000",
+    "meal": "German Shepherds need a balanced diet to support their active lifestyle and strong physique. They should be fed two meals a day, with a focus on high-quality protein to maintain muscle mass. However, an excessive amount of protein without adequate physical exercise can stress their kidneys, potentially leading to kidney issues. Regular exercise is essential to help process the protein efficiently and ensure overall health. Maintaining a balanced diet and consistent activity level is key for their well-being.",
+    "avoid": "Most commercial dog food contains fillers like grains and soy which can be difficult for them to digest and may cause allergies. Choose dog food that is made with whole, natural ingredients and free from unnecessary additives.",
+    "lookFor": [
+     "Chicken & fish based foods",
+     "Grain-free food"
+    ],
+    "homeCooked": {
+     "intro": "Organic home-cooked meals for German Shepherds should include lean proteins, whole grains, and vegetables, avoiding salt and additives. Ensure a balanced diet with protein, fats, carbohydrates, and essential nutrients. Adjust portions based on the dog’s needs and consult a vet for proper balance.",
+     "steps": [
+      "Preparing home-cooked meals may be time-consuming and nutritionally incomplete, so consider adding dog food toppers or supplements to make up for the lack of nutrients.",
+      "German Shepherds need Omega-3 and Omega-6 fatty acids to support healthy skin, a shiny coat, and joint health. These essential fats also help reduce inflammation and boost overall immune function."
+     ]
+    },
+    "foods": [
+     {
+      "name": "Bananas",
+      "note": "High in potassium and fibre, bananas are easy to digest and provide a natural energy boost."
+     },
+     {
+      "name": "Carrots",
+      "note": "Rich in beta-carotene, they support vision and digestion, making them a crunchy, low-calorie treat."
+     },
+     {
+      "name": "Pumpkin",
+      "note": "Great for digestive health, pumpkin is loaded with fibre and can help regulate bowel movements."
+     },
+     {
+      "name": "Spinach",
+      "note": "Packed with iron, vitamins, and antioxidants, spinach supports overall health and immune function."
+     }
+    ]
+   },
+   "activity": {
+    "intro": "German Shepherds need 1–2 hours of daily exercise, including walks, running, and play, to stay healthy and fit. They are intelligent and benefit from consistent training with positive reinforcement to keep them mentally engaged and well-behaved.",
+    "mental": "German Shepherds need 30–60 minutes of mental exercise daily to stay sharp and engaged. This can include puzzle toys, obedience training, and activities like scent work or agility, which challenge their intelligence and prevent boredom-related behaviours.",
+    "physical": "German Shepherds require 1–2 hours of physical exercise daily to stay healthy and prevent boredom. This can include brisk walks, running, and activities like fetch or agility training, which help maintain their energy levels and physical fitness.",
+    "training": "Training for German Shepherds is essential due to their intelligence and strong work drive. Consistent, positive reinforcement helps them learn commands, manage their energy, and ensure they are well-behaved and obedient. Proper training enhances their socialisation and reduces behavioural issues."
+   },
+   "vet": {
+    "stages": [
+     {
+      "title": "Puppyhood",
+      "ages": "0–1 year",
+      "frequency": "Every 3–4 weeks until 16 weeks, then every 6–12 months.",
+      "focus": "Vaccinations, parasite control, neutering, and behaviour guidance."
+     },
+     {
+      "title": "Adulthood",
+      "ages": "1–6 years",
+      "frequency": "Annual check-ups.",
+      "focus": "Vaccine boosters, dental care, diet, exercise, and weight management."
+     },
+     {
+      "title": "Mature adulthood",
+      "ages": "7–9 years",
+      "frequency": "Annual or bi-annual visits.",
+      "focus": "Senior screenings, joint health, vision and hearing checks, and diet adjustments."
+     },
+     {
+      "title": "Senior years",
+      "ages": "10+ years",
+      "frequency": "Bi-annual visits or more.",
+      "focus": "Comprehensive exams, pain management, cancer screening, quality of life, and senior nutrition."
+     }
+    ],
+    "vaccinations": [
+     {
+      "dose": "First",
+      "timing": "6–8 weeks"
+     },
+     {
+      "dose": "Second",
+      "timing": "10–12 weeks"
+     },
+     {
+      "dose": "Third",
+      "timing": "14–16 weeks"
+     },
+     {
+      "dose": "Regular",
+      "timing": "Once a year"
+     }
+    ]
+   },
+   "care": [
+    {
+     "topic": "grooming",
+     "title": "Grooming",
+     "body": "German Shepherds have a double coat that sheds year-round, with heavier shedding in the summer. They should be groomed every 2–3 weeks during summer to manage shedding and keep their coat healthy. In winter, grooming can be reduced to every 4–6 weeks to maintain coat oils and prevent matting. Regular brushing is essential to keep their coat smooth and clean."
+    },
+    {
+     "topic": "bathing",
+     "title": "Brushing & bathing",
+     "body": "German Shepherds need brushing 2–3 times a week to manage shedding and keep their coat healthy. Bathe them every 6–8 weeks or as needed to maintain cleanliness. Regular brushing and occasional bathing help manage their double coat and reduce shedding."
+    },
+    {
+     "topic": "ears",
+     "title": "Ear cleaning",
+     "body": "German Shepherds should have their ears checked weekly for dirt or wax buildup. Clean them with a vet-approved ear cleaner if needed. Regular ear checks help prevent infections and maintain ear health."
+    },
+    {
+     "topic": "nails",
+     "title": "Nail clipping & paw care",
+     "body": "German Shepherds need their nails trimmed every 3–4 weeks to prevent discomfort and overgrowth. Regularly check their paws for debris or injuries, and ensure their paw pads are clean and healthy. This routine keeps their feet comfortable and in good condition."
+    },
+    {
+     "topic": "dental",
+     "title": "Dental care",
+     "body": "German Shepherds need regular dental care to maintain oral health. Brush their teeth 2–3 times a week with a vet-approved toothpaste and provide dental chews to help reduce tartar buildup. Regular dental check-ups with the vet are also important to address any issues early."
+    },
+    {
+     "topic": "period",
+     "title": "Period care",
+     "body": "During her period, use doggy diapers, provide comfort, and monitor her health. Keep her calm with extra attention and gentle care to ensure she feels secure."
+    }
+   ],
+   "health": {
+    "conditions": [
+     {
+      "name": "Degenerative myelopathy",
+      "description": "A progressive disease of the spinal cord that leads to loss of coordination and mobility.",
+      "symptoms": "Difficulty walking, loss of balance, and weakness in the hind legs.",
+      "prevention": "Regular vet check-ups, and if your dog shows early signs, consult a vet for management strategies."
+     },
+     {
+      "name": "Gastric dilatation-volvulus (bloat)",
+      "description": "A life-threatening condition where the stomach fills with gas and twists on itself.",
+      "symptoms": "Swelling of the abdomen, restlessness, excessive drooling, and attempts to vomit.",
+      "prevention": "Feed smaller, more frequent meals, avoid vigorous exercise immediately after eating, and consider preventative surgery if recommended by your vet."
+     },
+     {
+      "name": "Elbow dysplasia",
+      "description": null,
+      "symptoms": null,
+      "prevention": "Similar to hip dysplasia, choose a responsible breeder and ensure your dog maintains a healthy weight."
+     },
+     {
+      "name": "Hip dysplasia",
+      "description": "A genetic condition where the hip joint doesn’t fit properly into the hip socket.",
+      "symptoms": "Lameness, difficulty in rising, and decreased activity.",
+      "prevention": "Choose a reputable breeder who tests for hip dysplasia, maintain a healthy weight, and provide joint supplements as advised by your vet."
+     }
+    ],
+    "outlook": "German Shepherds are typically strong and resilient dogs, known for their good health and adaptability when given proper care and exercise."
+   },
+   "faq": [
+    {
+     "q": "How much exercise does a German Shepherd need?",
+     "a": "1–2 hours of physical exercise a day — walks, running, fetch or agility — plus 30–60 minutes of mental exercise such as puzzle toys, obedience training or scent work."
+    },
+    {
+     "q": "Do German Shepherds shed a lot?",
+     "a": "Yes. Their double coat sheds year-round, and more heavily in summer. Brushing 2–3 times a week keeps it under control."
+    },
+    {
+     "q": "Are German Shepherds easy to train?",
+     "a": "They are intelligent with a strong work drive, and respond well to consistent, positive-reinforcement training. Proper training also improves their socialisation."
+    },
+    {
+     "q": "How long do German Shepherds live?",
+     "a": "Typically 9–13 years."
+    },
+    {
+     "q": "Do German Shepherds have any common health issues?",
+     "a": "Conditions to watch for include degenerative myelopathy, bloat (GDV), and elbow and hip dysplasia. Regular vet check-ups help catch problems early."
+    },
+    {
+     "q": "What kind of diet is best for a German Shepherd?",
+     "a": "A balanced diet built around high-quality protein, split into two meals a day. Choose food made with whole, natural ingredients rather than fillers like grains and soy."
+    },
+    {
+     "q": "Can German Shepherds live in apartments?",
+     "a": "They are not well-suited to apartment living. With their high energy and need for regular exercise, they do best with ample space."
+    },
+    {
+     "q": "How much grooming does a German Shepherd need?",
+     "a": "Brushing 2–3 times a week, a bath every 6–8 weeks, and a full groom every 2–3 weeks in summer or every 4–6 weeks in winter."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "golden-retriever",
+  "species": "dogs",
+  "name": "Golden Retriever",
+  "tagline": "Timeless companions from a noble lineage",
+  "size": "Medium",
+  "lifespan": "10–12 years",
+  "photoAlt": "A cream-coated Golden Retriever lying down, tongue out",
+  "head": {
+   "x": 0.41,
+   "y": 0.27,
+   "width": 0.6
+  },
+  "guide": {
+   "about": "Golden Retrievers were developed in 19th-century Scotland by crossing Yellow Retrievers with Tweed Water Spaniels, Bloodhounds, Irish Setters, and other Retrievers to create a versatile hunting dog. Known for their intelligence and friendly temperament, they have also become excellent therapy dogs. Their gentle and empathetic nature makes them ideal for providing emotional support in hospitals, schools, and nursing homes, helping to alleviate stress and promote well-being.",
+   "coat": "Long & wavy",
+   "traits": [
+    {
+     "label": "Energetic",
+     "score": 4
+    },
+    {
+     "label": "Social",
+     "score": 5
+    },
+    {
+     "label": "Aggression",
+     "score": 1
+    },
+    {
+     "label": "Bark",
+     "score": 3
+    },
+    {
+     "label": "Intelligence",
+     "score": 5
+    }
+   ],
+   "growth": {
+    "male": [
+     [
+      "23–38 cm",
+      "5–13 kg"
+     ],
+     [
+      "38–51 cm",
+      "13–27 kg"
+     ],
+     [
+      "51–58 cm",
+      "25–32 kg"
+     ],
+     [
+      "58–61 cm",
+      "30–34 kg"
+     ],
+     [
+      "58–61 cm",
+      "30–34 kg"
+     ]
+    ],
+    "female": [
+     [
+      "23–36 cm",
+      "4–12 kg"
+     ],
+     [
+      "36–48 cm",
+      "11–23 kg"
+     ],
+     [
+      "48–56 cm",
+      "22–30 kg"
+     ],
+     [
+      "55–57 cm",
+      "25–32 kg"
+     ],
+     [
+      "55–57 cm",
+      "25–32 kg"
+     ]
+    ]
+   },
+   "climate": {
+    "heat": 27,
+    "cold": -6
+   },
+   "diet": {
+    "nutrients": [
+     {
+      "label": "Carbohydrates",
+      "range": "30–50%",
+      "max": 50
+     },
+     {
+      "label": "Protein",
+      "range": "18–30%",
+      "max": 30
+     },
+     {
+      "label": "Fats",
+      "range": "8–15%",
+      "max": 15
+     },
+     {
+      "label": "Vitamins & minerals",
+      "range": "6–8%",
+      "max": 8
+     },
+     {
+      "label": "Fibre",
+      "range": "2–4%",
+      "max": 4
+     }
+    ],
+    "kcal": "2,100–2,800",
+    "meal": "Golden Retrievers require a balanced diet to support their overall health and energy levels. They should be fed two meals a day, focusing on high-quality, easily digestible food. Golden Retrievers are prone to digestive issues and have a genetically sensitive stomach, which can lead to problems like upset stomachs or food intolerances. To manage these issues, use a consistent diet, avoid abrupt food changes, and choose food designed for sensitive stomachs if needed. Regular feeding schedules and appropriate portion control help maintain their digestive health.",
+    "avoid": "Most commercial dog food contains fillers like grains and soy which can be difficult for them to digest and may cause allergies. Choose dog food that is made with whole, natural ingredients and free from unnecessary additives.",
+    "lookFor": [
+     "Chicken & fish based foods",
+     "Grain-free food"
+    ],
+    "homeCooked": {
+     "intro": "Organic home-cooked meals for Golden Retrievers offer high-quality, fresh ingredients without additives or preservatives. They provide a balanced diet tailored to your dog’s needs, ensuring optimal health and a shiny coat.",
+     "steps": [
+      "Preparing home-cooked meals may be time-consuming and nutritionally incomplete, so consider adding dog food toppers or supplements to make up for the lack of nutrients.",
+      "Golden Retrievers need Omega-3 and Omega-6 fatty acids to support healthy skin, a shiny coat, and joint health. These essential fats also help reduce inflammation and boost overall immune function."
+     ]
+    },
+    "foods": [
+     {
+      "name": "Blueberries",
+      "note": "Antioxidant-rich berries that support brain health and vision."
+     },
+     {
+      "name": "Carrots",
+      "note": "Provide vitamins A and C, fibre for digestion, and help keep teeth clean. They are low in calories and support overall health."
+     },
+     {
+      "name": "Coconut oil",
+      "note": "Can benefit digestion, energy, and skin health."
+     },
+     {
+      "name": "Sweet potato",
+      "note": "Provides fibre, vitamins A and C, and antioxidants, aiding digestion and supporting overall health."
+     }
+    ]
+   },
+   "activity": {
+    "intro": "Golden Retrievers are athletic and require high-intensity exercise, such as swimming and running, to stay healthy and happy. They need daily vigorous activities to meet their physical and mental needs. Training is essential, as they are intelligent and eager to please, responding well to positive reinforcement. Regular exercise and training help maintain their well-being and prevent behavioural issues.",
+    "mental": "Golden Retrievers need regular mental exercise to stay sharp and prevent boredom. Activities like puzzle toys, obedience training, and interactive games for 15–30 minutes a day help keep their minds engaged and reduce destructive behaviour.",
+    "physical": "Golden Retrievers are active dogs that need 1 to 2 hours of daily exercise, including walks, runs, or playtime. Regular activity helps maintain their weight, muscle strength, and mental well-being. Swimming or hiking also suits their energy and athleticism.",
+    "training": "Golden Retrievers are eager to please and highly trainable, making regular training essential. It helps them learn good behaviour, improves social skills, and strengthens their bond with the owner. Consistent training from a young age ensures a well-behaved, happy companion."
+   },
+   "vet": {
+    "stages": [
+     {
+      "title": "Puppyhood",
+      "ages": "0–1 year",
+      "frequency": "Every 3–4 weeks until 16 weeks, then every 6–12 months.",
+      "focus": "Vaccinations, parasite control, neutering, and behaviour guidance."
+     },
+     {
+      "title": "Adulthood",
+      "ages": "1–6 years",
+      "frequency": "Annual check-ups.",
+      "focus": "Vaccine boosters, dental care, diet, exercise, and weight management."
+     },
+     {
+      "title": "Mature adulthood",
+      "ages": "7–9 years",
+      "frequency": "Annual or bi-annual visits.",
+      "focus": "Senior screenings, joint health, vision and hearing checks, and diet adjustments."
+     },
+     {
+      "title": "Senior years",
+      "ages": "10+ years",
+      "frequency": "Bi-annual visits or more.",
+      "focus": "Comprehensive exams, pain management, cancer screening, quality of life, and senior nutrition."
+     }
+    ],
+    "vaccinations": [
+     {
+      "dose": "First",
+      "timing": "6–8 weeks"
+     },
+     {
+      "dose": "Second",
+      "timing": "10–12 weeks"
+     },
+     {
+      "dose": "Third",
+      "timing": "14–16 weeks"
+     },
+     {
+      "dose": "Regular",
+      "timing": "Once a year"
+     }
+    ]
+   },
+   "care": [
+    {
+     "topic": "grooming",
+     "title": "Grooming",
+     "body": "Golden Retrievers have a dense, water-repellent coat that requires regular grooming to prevent matting and shedding. They should be groomed every 2–3 weeks during the summer to handle increased shedding. In winter, grooming can be done every 4–6 weeks to maintain coat health without stripping natural oils."
+    },
+    {
+     "topic": "bathing",
+     "title": "Brushing & bathing",
+     "body": "Golden Retrievers have a thick double coat that requires regular brushing, ideally 3–5 times a week, to prevent matting and reduce shedding. Bathing should be done once every 4–6 weeks to keep their coat clean and free from dirt, but over-bathing can strip natural oils, so balance is key."
+    },
+    {
+     "topic": "ears",
+     "title": "Ear cleaning",
+     "body": "Golden Retrievers are prone to ear infections due to their floppy ears. Clean their ears weekly with a vet-recommended solution to remove wax and moisture, preventing infections and discomfort."
+    },
+    {
+     "topic": "nails",
+     "title": "Nail clipping & paw care",
+     "body": "Golden Retrievers need their nails clipped every 3–4 weeks to prevent overgrowth and discomfort. Regularly check their paws for cuts, debris, or irritation, and clean them as needed, especially after outdoor activities."
+    },
+    {
+     "topic": "dental",
+     "title": "Dental care",
+     "body": "Golden Retrievers need regular dental care to prevent plaque buildup, gum disease, and bad breath. Brushing their teeth 2–3 times a week is ideal, along with providing dental chews and regular vet check-ups for cleanings."
+    },
+    {
+     "topic": "period",
+     "title": "Period care",
+     "body": "During her period, use doggy diapers, provide comfort, and monitor her health. Keep her calm with extra attention and gentle care to ensure she feels secure."
+    }
+   ],
+   "health": {
+    "conditions": [
+     {
+      "name": "Cancer",
+      "description": "A cancer that affects blood vessels, commonly found in the spleen, heart, or liver.",
+      "symptoms": "Sudden lethargy, weakness, pale gums, abdominal swelling, or collapse.",
+      "prevention": "There is no specific prevention, but regular vet visits and monitoring for unusual symptoms can lead to early detection, which improves treatment outcomes."
+     },
+     {
+      "name": "Allergies",
+      "description": "Allergies in Golden Retrievers are often triggered by food, environmental factors, or fleas.",
+      "symptoms": "Itching, red skin, and digestive issues.",
+      "prevention": "Avoid allergens, maintain a clean environment, and use hypoallergenic products. Regular vet visits can help diagnose and treat allergy-related issues effectively."
+     },
+     {
+      "name": "Hip dysplasia",
+      "description": "A genetic condition where the hip joint doesn’t fit properly, causing pain and mobility issues.",
+      "symptoms": "Lameness and difficulty moving.",
+      "prevention": "Managing weight and providing joint supplements."
+     },
+     {
+      "name": "Elbow dysplasia",
+      "description": "A developmental condition affecting the elbow joint, causing pain and arthritis.",
+      "symptoms": "Limping, difficulty rising, and swelling in the joint.",
+      "prevention": "Ensure proper nutrition and moderate exercise, and avoid high-impact activities in puppies."
+     }
+    ],
+    "outlook": "Golden Retrievers are generally healthy with a friendly nature. Regular vet check-ups, a balanced diet, and exercise are key to maintaining their well-being and managing common health issues."
+   },
+   "faq": [
+    {
+     "q": "What is the Golden Retriever’s personality like?",
+     "a": "Intelligent, friendly, gentle and empathetic — which is why they also make excellent therapy dogs."
+    },
+    {
+     "q": "How much grooming does a Golden Retriever require?",
+     "a": "Brushing 3–5 times a week, a bath every 4–6 weeks, and a full groom every 2–3 weeks in summer or every 4–6 weeks in winter."
+    },
+    {
+     "q": "What health problems are Golden Retrievers prone to?",
+     "a": "Cancer, allergies, and hip and elbow dysplasia. Regular vet check-ups help with early detection."
+    },
+    {
+     "q": "How long do Golden Retrievers live?",
+     "a": "Typically 10–12 years."
+    },
+    {
+     "q": "Do Golden Retrievers need a lot of exercise?",
+     "a": "Yes — 1–2 hours a day of walks, runs or play, plus 15–30 minutes of mental exercise. Swimming and hiking suit them well."
+    },
+    {
+     "q": "Are Golden Retrievers easy to train?",
+     "a": "Yes. They are eager to please and highly trainable, and respond well to positive reinforcement, ideally starting young."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "indian-pariah",
+  "species": "dogs",
+  "name": "Indian Pariah",
+  "tagline": "Nature’s own guardians with a legacy of survival",
+  "size": "Medium",
+  "lifespan": "12–15 years",
+  "aliases": [
+   "Indie dog",
+   "Desi dog"
+  ],
+  "photoAlt": "A brown-and-white puppy sitting",
+  "head": {
+   "x": 0.53,
+   "y": 0.25,
+   "width": 0.7
+  },
+  "guide": {
+   "about": "The Indian Pariah is an ancient breed native to the Indian subcontinent, with a lineage that dates back thousands of years. They were historically used as working dogs for hunting and guarding, adapting well to the diverse environments of India. Known for their intelligence and alert nature, Indian Pariahs are quick learners and highly observant, making them excellent watchdogs. Their adaptability and keen senses have enabled them to thrive in various roles, from guarding homes to assisting in search and rescue operations.",
+   "coat": "Short",
+   "traits": [
+    {
+     "label": "Energetic",
+     "score": 5
+    },
+    {
+     "label": "Social",
+     "score": 5
+    },
+    {
+     "label": "Aggression",
+     "score": 2
+    },
+    {
+     "label": "Bark",
+     "score": 3
+    },
+    {
+     "label": "Intelligence",
+     "score": 5
+    }
+   ],
+   "growth": {
+    "male": [
+     [
+      "20–30 cm",
+      "3–6 kg"
+     ],
+     [
+      "30–40 cm",
+      "6–12 kg"
+     ],
+     [
+      "40–50 cm",
+      "12–18 kg"
+     ],
+     [
+      "45–55 cm",
+      "15–25 kg"
+     ],
+     [
+      "45–55 cm",
+      "15–25 kg"
+     ]
+    ],
+    "female": [
+     [
+      "20–28 cm",
+      "3–5 kg"
+     ],
+     [
+      "28–38 cm",
+      "5–10 kg"
+     ],
+     [
+      "38–48 cm",
+      "10–15 kg"
+     ],
+     [
+      "40–50 cm",
+      "12–20 kg"
+     ],
+     [
+      "40–50 cm",
+      "12–20 kg"
+     ]
+    ]
+   },
+   "climate": {
+    "heat": 35,
+    "cold": 10
+   },
+   "diet": {
+    "nutrients": [
+     {
+      "label": "Carbohydrates",
+      "range": "30–50%",
+      "max": 50
+     },
+     {
+      "label": "Protein",
+      "range": "18–25%",
+      "max": 25
+     },
+     {
+      "label": "Fats",
+      "range": "8–16%",
+      "max": 16
+     },
+     {
+      "label": "Vitamins & minerals",
+      "range": "6–8%",
+      "max": 8
+     },
+     {
+      "label": "Fibre",
+      "range": "2–4%",
+      "max": 4
+     }
+    ],
+    "kcal": "800–1,200",
+    "meal": "Indian Pariahs should be fed a balanced diet with high-quality protein (like chicken or fish), whole grains (such as rice or oats), and vegetables (like carrots or peas). They should have 2 meals a day, with portions adjusted based on their size, activity level, and health needs to ensure they stay healthy and energetic.",
+    "avoid": "Most commercial dog food contains fillers like grains and soy which can be difficult for them to digest and may cause allergies. Choose dog food that is made with whole, natural ingredients and free from unnecessary additives.",
+    "lookFor": [
+     "Chicken & fish based foods",
+     "Grain-free food"
+    ],
+    "homeCooked": {
+     "intro": "Organic home-cooked meals for Indian Pariahs should include lean proteins, whole grains, and vegetables. Avoid salt and additives. Ensure a balanced diet with proper protein, fats, carbohydrates, and essential nutrients. Adjust portions based on the dog’s size and activity level, and consult a vet for optimal nutrition.",
+     "steps": [
+      "Preparing home-cooked meals may be time-consuming and nutritionally incomplete, so consider adding dog food toppers or supplements to make up for the lack of nutrients.",
+      "Indian Pariahs need Omega-3 and Omega-6 fatty acids to support healthy skin, a shiny coat, and joint health. These essential fats also help reduce inflammation and boost overall immune function."
+     ]
+    },
+    "foods": [
+     {
+      "name": "Apples",
+      "note": "Provide vitamins and fibre; remove the seeds and core before feeding."
+     },
+     {
+      "name": "Carrots",
+      "note": "Rich in beta-carotene, they support vision and digestion, making them a crunchy, low-calorie treat."
+     },
+     {
+      "name": "Green beans",
+      "note": "Low in calories and high in fibre, aiding digestion and keeping them full."
+     },
+     {
+      "name": "Pumpkin",
+      "note": "Great for digestive health, pumpkin is loaded with fibre and can help regulate bowel movements."
+     }
+    ]
+   },
+   "activity": {
+    "intro": "Indian Pariahs need about 1 hour of daily exercise, including walks, running, and playtime, to stay fit and healthy. They are intelligent and respond well to consistent, positive-reinforcement training, making them quick learners and well-behaved companions.",
+    "mental": "Indian Pariahs need around 20–30 minutes of mental exercise daily to stay sharp and stimulated. Activities like puzzle toys, obedience training, and problem-solving games help challenge their intelligence and prevent boredom-related behaviours.",
+    "physical": "Indian Pariahs need about 45 minutes to 1 hour of daily physical exercise, which can include walks, running, and interactive play. Regular exercise keeps them fit, prevents boredom, and supports their natural agility and energy levels.",
+    "training": "Training for Indian Pariahs is important for harnessing their intelligence and energy. Consistent, positive reinforcement helps them learn commands, build good behaviour, and integrate well into family life. Proper training ensures they are well-adjusted, obedient, and well-socialised."
+   },
+   "vet": {
+    "stages": [
+     {
+      "title": "Puppyhood",
+      "ages": "0–1 year",
+      "frequency": "Every 3–4 weeks until 16 weeks, then every 6–12 months.",
+      "focus": "Vaccinations, parasite control, neutering, and behaviour guidance."
+     },
+     {
+      "title": "Adulthood",
+      "ages": "1–6 years",
+      "frequency": "Annual check-ups.",
+      "focus": "Vaccine boosters, dental care, diet, exercise, and weight management."
+     },
+     {
+      "title": "Mature adulthood",
+      "ages": "7–9 years",
+      "frequency": "Annual or bi-annual visits.",
+      "focus": "Senior screenings, joint health, vision and hearing checks, and diet adjustments."
+     },
+     {
+      "title": "Senior years",
+      "ages": "10+ years",
+      "frequency": "Bi-annual visits or more.",
+      "focus": "Comprehensive exams, pain management, cancer screening, quality of life, and senior nutrition."
+     }
+    ],
+    "vaccinations": [
+     {
+      "dose": "First",
+      "timing": "6–8 weeks"
+     },
+     {
+      "dose": "Second",
+      "timing": "10–12 weeks"
+     },
+     {
+      "dose": "Third",
+      "timing": "14–16 weeks"
+     },
+     {
+      "dose": "Regular",
+      "timing": "Once a year"
+     }
+    ]
+   },
+   "care": [
+    {
+     "topic": "grooming",
+     "title": "Grooming",
+     "body": "Indian Pariahs have a low-maintenance coat. Brush once a week, bathe as needed (every 6–8 weeks), and check ears regularly. Trim nails every 3–4 weeks. This simple routine keeps them clean and healthy."
+    },
+    {
+     "topic": "bathing",
+     "title": "Brushing & bathing",
+     "body": "Indian Pariah dogs have a short, low-maintenance coat, but regular grooming is still important. Brushing should be done daily or every alternate day to remove loose fur and dirt, and promote healthy skin. Bathing can be less frequent, around once a month or as needed, to keep their coat clean without stripping natural oils. This routine helps maintain their coat’s health and overall hygiene."
+    },
+    {
+     "topic": "ears",
+     "title": "Ear cleaning",
+     "body": "Indian Pariah dogs should have their ears checked regularly, about once a week, for dirt or wax buildup. Clean them as needed with a vet-approved ear cleaner to maintain ear health and prevent infections."
+    },
+    {
+     "topic": "nails",
+     "title": "Nail clipping & paw care",
+     "body": "Indian Pariah dogs should have their nails trimmed every 3–4 weeks to avoid discomfort. Regularly check their paws for debris and ensure the paw pads are clean and healthy. This routine helps maintain their overall paw health."
+    },
+    {
+     "topic": "dental",
+     "title": "Dental care",
+     "body": "Indian Pariah dogs should have their teeth brushed 2–3 times a week with a vet-approved toothpaste. Regular dental chews can help reduce tartar buildup. Routine vet check-ups will also help ensure their oral health is maintained."
+    },
+    {
+     "topic": "period",
+     "title": "Period care",
+     "body": "During her period, use doggy diapers, provide comfort, and monitor her health. Keep her calm with extra attention and gentle care to ensure she feels secure."
+    }
+   ],
+   "health": {
+    "conditions": [
+     {
+      "name": "Skin parasites",
+      "description": "External parasites such as mites, ticks and fleas that can cause skin irritation, itching, and secondary infections.",
+      "symptoms": "Itching, redness, hair loss, and visible parasites.",
+      "prevention": "Use regular flea and tick prevention treatments and check your dog for parasites, especially after outdoor activities."
+     },
+     {
+      "name": "Ear infections",
+      "description": "Infections in the ear canal, often due to moisture or foreign objects.",
+      "symptoms": "Scratching at the ears, shaking the head, redness, and discharge.",
+      "prevention": "Keep ears clean and dry, and check regularly for signs of infection or foreign objects."
+     },
+     {
+      "name": "Skin cancer",
+      "description": "A type of skin cancer that can spread to other parts of the body.",
+      "symptoms": "Lumps or growths on the skin, inflammation, and itching.",
+      "prevention": "Early detection through regular vet check-ups and prompt treatment if detected."
+     },
+     {
+      "name": "Hip dysplasia",
+      "description": "A genetic condition where the hip joint doesn’t fit properly, leading to arthritis.",
+      "symptoms": "Limping, difficulty getting up, and decreased activity.",
+      "prevention": "Maintain a healthy weight, provide appropriate exercise, and choose dogs from health-tested breeding lines."
+     }
+    ],
+    "outlook": "Indian Pariah dogs are generally healthy and hardy, with a strong constitution and a low incidence of major health issues due to their natural adaptability."
+   },
+   "faq": [
+    {
+     "q": "How much exercise does an Indian Pariah need?",
+     "a": "About 45 minutes to 1 hour of physical exercise a day — walks, running and play — plus 20–30 minutes of mental exercise."
+    },
+    {
+     "q": "Are Indian Pariahs easy to train?",
+     "a": "Yes. They are intelligent, observant and quick to learn, and respond well to consistent, positive-reinforcement training."
+    },
+    {
+     "q": "How long do Indian Pariahs live?",
+     "a": "Typically 12–15 years."
+    },
+    {
+     "q": "Do Indian Pariahs have any common health issues?",
+     "a": "They are generally healthy and hardy. Conditions to watch for include skin parasites, ear infections, skin cancer and hip dysplasia."
+    },
+    {
+     "q": "What kind of diet is best for an Indian Pariah?",
+     "a": "High-quality protein like chicken or fish, whole grains such as rice or oats, and vegetables, fed as 2 meals a day with portions matched to their size and activity."
+    },
+    {
+     "q": "How much grooming does an Indian Pariah need?",
+     "a": "Their short coat is low-maintenance: regular brushing, occasional baths, weekly ear checks, nail trims every 3–4 weeks, and teeth brushing 2–3 times a week."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "labrador-retriever",
+  "species": "dogs",
+  "name": "Labrador Retriever",
+  "tagline": "From fishermen’s helpers to family favourites",
+  "size": "Medium",
+  "lifespan": "10–12 years",
+  "aliases": [
+   "Lab"
+  ],
+  "photoAlt": "A chocolate Labrador Retriever lying down",
+  "head": {
+   "x": 0.39,
+   "y": 0.25,
+   "width": 0.64
+  },
+  "guide": {
+   "about": "Labrador Retrievers, originally from Newfoundland and developed in 19th-century Britain, were bred for their retrieving skills to assist fishermen. Their intelligence, friendliness, and eagerness to please have made them popular as family pets and therapy dogs. They are particularly effective in providing emotional support and comfort in settings like hospitals, nursing homes, and schools, helping to reduce stress and enhance well-being.",
+   "coat": "Short",
+   "traits": [
+    {
+     "label": "Energetic",
+     "score": 5
+    },
+    {
+     "label": "Social",
+     "score": 5
+    },
+    {
+     "label": "Aggression",
+     "score": 1
+    },
+    {
+     "label": "Bark",
+     "score": 3
+    },
+    {
+     "label": "Intelligence",
+     "score": 5
+    }
+   ],
+   "growth": {
+    "male": [
+     [
+      "25–40 cm",
+      "5–12 kg"
+     ],
+     [
+      "40–50 cm",
+      "12–25 kg"
+     ],
+     [
+      "50–55 cm",
+      "25–30 kg"
+     ],
+     [
+      "55–62 cm",
+      "29–36 kg"
+     ],
+     [
+      "55–62 cm",
+      "29–36 kg"
+     ]
+    ],
+    "female": [
+     [
+      "25–38 cm",
+      "5–10 kg"
+     ],
+     [
+      "38–48 cm",
+      "10–22 kg"
+     ],
+     [
+      "48–55 cm",
+      "22–30 kg"
+     ],
+     [
+      "54–60 cm",
+      "25–32 kg"
+     ],
+     [
+      "54–60 cm",
+      "25–32 kg"
+     ]
+    ]
+   },
+   "climate": {
+    "heat": 27,
+    "cold": -6
+   },
+   "diet": {
+    "nutrients": [
+     {
+      "label": "Carbohydrates",
+      "range": "30–50%",
+      "max": 50
+     },
+     {
+      "label": "Protein",
+      "range": "20–30%",
+      "max": 30
+     },
+     {
+      "label": "Fats",
+      "range": "8–16%",
+      "max": 16
+     },
+     {
+      "label": "Vitamins & minerals",
+      "range": "6–8%",
+      "max": 8
+     },
+     {
+      "label": "Fibre",
+      "range": "2–4%",
+      "max": 4
+     }
+    ],
+    "kcal": "1,000–1,500",
+    "meal": "Labradors need a balanced diet to support their active lifestyle and maintain a healthy weight. They should be fed two meals a day, with a focus on high-quality, easily digestible food. Labradors are prone to digestive issues and have a genetically sensitive stomach, which can lead to problems like upset stomachs or food intolerances. To manage these issues, provide a consistent diet, avoid sudden changes in food, and opt for food formulated for sensitive stomachs if needed. Regular feeding schedules and appropriate portion control are essential for their digestive health.",
+    "avoid": "Most commercial dog food contains fillers like grains and soy which can be difficult for them to digest and may cause allergies. Choose dog food that is made with whole, natural ingredients and free from unnecessary additives.",
+    "lookFor": [
+     "Chicken & fish based foods",
+     "Grain-free food"
+    ],
+    "homeCooked": {
+     "intro": "Organic home-cooked meals for Labradors should include high-quality proteins (chicken, beef, or fish), healthy carbs (brown rice or sweet potatoes), and vegetables (carrots or peas) for fibre. Use healthy fats like olive oil. Avoid salt and artificial ingredients.",
+     "steps": [
+      "Preparing home-cooked meals may be time-consuming and nutritionally incomplete, so consider adding dog food toppers or supplements to make up for the lack of nutrients.",
+      "Labradors need Omega-3 and Omega-6 fatty acids to support healthy skin, a shiny coat, and joint health. These essential fats also help reduce inflammation and boost overall immune function."
+     ]
+    },
+    "foods": [
+     {
+      "name": "Apple",
+      "note": "Provides fibre and vitamins; ensure the seeds and core are removed."
+     },
+     {
+      "name": "Carrots",
+      "note": "Crunchy and rich in vitamins; supports dental health and is low in calories."
+     },
+     {
+      "name": "Green beans",
+      "note": "Low in calories and high in fibre, aiding digestion and keeping them full."
+     },
+     {
+      "name": "Sweet potato",
+      "note": "Nutrient-dense with fibre, helping digestion and providing essential vitamins."
+     }
+    ]
+   },
+   "activity": {
+    "intro": "Labradors are an athletic breed with high exercise needs, thriving on high-intensity activities like swimming and running. They require daily vigorous exercise to stay healthy and mentally stimulated. Their intelligence and eagerness to please make them highly trainable with positive reinforcement. Regular exercise and consistent training are key to their well-being.",
+    "mental": "Labradors benefit from about 15 to 30 minutes of mental exercise daily. Activities like puzzle toys, training sessions, and interactive games keep their minds sharp and help prevent boredom. Regular mental stimulation is key for their overall well-being.",
+    "physical": "Labradors need 1 to 2 hours of physical exercise daily. Activities can include walks, playtime, and running. Regular exercise helps maintain their health, manage their weight, and prevent boredom.",
+    "training": "Training is essential for Labradors to ensure good behaviour and strong obedience. It helps manage their high energy, prevents behavioural issues, and strengthens the bond between you and your dog. Consistent, positive reinforcement training also keeps them mentally stimulated and well-adjusted."
+   },
+   "vet": {
+    "stages": [
+     {
+      "title": "Puppyhood",
+      "ages": "0–1 year",
+      "frequency": "Every 3–4 weeks until 16 weeks, then every 6–12 months.",
+      "focus": "Vaccinations, parasite control, neutering, and behaviour guidance."
+     },
+     {
+      "title": "Adulthood",
+      "ages": "1–6 years",
+      "frequency": "Annual check-ups.",
+      "focus": "Vaccine boosters, dental care, diet, exercise, and weight management."
+     },
+     {
+      "title": "Mature adulthood",
+      "ages": "7–9 years",
+      "frequency": "Annual or bi-annual visits.",
+      "focus": "Senior screenings, joint health, vision and hearing checks, and diet adjustments."
+     },
+     {
+      "title": "Senior years",
+      "ages": "10+ years",
+      "frequency": "Bi-annual visits or more.",
+      "focus": "Comprehensive exams, pain management, cancer screening, quality of life, and senior nutrition."
+     }
+    ],
+    "vaccinations": [
+     {
+      "dose": "First",
+      "timing": "6–8 weeks"
+     },
+     {
+      "dose": "Second",
+      "timing": "10–12 weeks"
+     },
+     {
+      "dose": "Third",
+      "timing": "14–16 weeks"
+     },
+     {
+      "dose": "Regular",
+      "timing": "Once a year"
+     }
+    ]
+   },
+   "care": [
+    {
+     "topic": "grooming",
+     "title": "Grooming",
+     "body": "Labradors require regular grooming to keep their coat healthy. Brush them weekly to manage shedding and reduce mats. Bathe them every 6 to 8 weeks, or as needed, to keep their coat clean. Regular brushing and occasional baths help maintain their appearance and overall hygiene."
+    },
+    {
+     "topic": "bathing",
+     "title": "Brushing & bathing",
+     "body": "Labradors should be brushed weekly to manage shedding and keep their coat smooth. They typically need a bath every 6 to 8 weeks, or as needed, to maintain cleanliness and remove odours. Regular brushing and occasional bathing help keep their coat healthy and reduce shedding."
+    },
+    {
+     "topic": "ears",
+     "title": "Ear cleaning",
+     "body": "Labradors should have their ears checked and cleaned about once a week to prevent infections and wax buildup. Use a vet-recommended ear cleaner and cotton balls to gently clean the outer ear. Regular checks help maintain ear health."
+    },
+    {
+     "topic": "dental",
+     "title": "Dental care",
+     "body": "Labradors need regular dental care, including brushing their teeth 2 to 3 times a week to prevent plaque buildup and dental disease. Additionally, provide dental chews and schedule annual vet check-ups to maintain oral health."
+    },
+    {
+     "topic": "period",
+     "title": "Period care",
+     "body": "During her period, use doggy diapers, provide comfort, and monitor her health. Keep her calm with extra attention and gentle care to ensure she feels secure."
+    }
+   ],
+   "health": {
+    "conditions": [
+     {
+      "name": "Ear infections",
+      "description": "Labradors’ floppy ears can trap moisture and debris, leading to infections.",
+      "symptoms": "Scratching at the ears, redness, and discharge.",
+      "prevention": "Prevent infections by regularly cleaning ears and keeping them dry, and address any signs of irritation promptly with veterinary care."
+     },
+     {
+      "name": "Cancer (lymphoma)",
+      "description": "A common cancer in dogs, affecting the lymphatic system and lymph nodes.",
+      "symptoms": "Swollen lymph nodes, lethargy, weight loss, and lack of appetite.",
+      "prevention": "While it can’t be fully prevented, regular veterinary check-ups can help in early detection, allowing for more effective treatment options."
+     },
+     {
+      "name": "Obesity",
+      "description": "Obesity is a common issue in Labradors, often due to overfeeding and lack of exercise.",
+      "symptoms": "Weight gain, difficulty moving, and excessive panting.",
+      "prevention": "A balanced diet, regular exercise, and portion control can help manage and prevent obesity."
+     },
+     {
+      "name": "Hip dysplasia",
+      "description": "A genetic condition where the hip joint doesn’t fit into the hip socket properly, leading to arthritis and pain.",
+      "symptoms": "Limping, difficulty rising, reluctance to exercise, and a “bunny hopping” gait.",
+      "prevention": "Keeping your Labrador at a healthy weight and providing joint supplements may help."
+     }
+    ],
+    "outlook": "Labradors are typically strong and resilient dogs, known for their good health and adaptability, making them energetic and loyal companions."
+   },
+   "faq": [
+    {
+     "q": "How much exercise does a Labrador need?",
+     "a": "1–2 hours of physical exercise a day — walks, playtime, running or swimming — plus 15–30 minutes of mental exercise."
+    },
+    {
+     "q": "Do Labradors shed a lot?",
+     "a": "They shed, and weekly brushing manages it and keeps their coat smooth."
+    },
+    {
+     "q": "Are Labradors easy to train?",
+     "a": "Yes. Their intelligence and eagerness to please make them highly trainable with positive reinforcement."
+    },
+    {
+     "q": "How long do Labradors live?",
+     "a": "Typically 10–12 years."
+    },
+    {
+     "q": "Do Labradors have any common health issues?",
+     "a": "Ear infections, lymphoma, obesity and hip dysplasia. Regular vet check-ups help with early detection."
+    },
+    {
+     "q": "What kind of diet is best for a Labrador?",
+     "a": "High-quality, easily digestible food in two meals a day. They can have sensitive stomachs, so keep their diet consistent and avoid sudden changes."
+    },
+    {
+     "q": "How much grooming does a Labrador need?",
+     "a": "Weekly brushing, a bath every 6–8 weeks or as needed, weekly ear checks, and teeth brushing 2–3 times a week."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pomeranian",
+  "species": "dogs",
+  "name": "Pomeranian",
+  "tagline": "A regal history, wrapped in fluffy charm",
+  "size": "Small",
+  "lifespan": "12–16 years",
+  "aliases": [
+   "Pom"
+  ],
+  "photoAlt": "A fluffy orange Pomeranian lying down",
+  "head": {
+   "x": 0.38,
+   "y": 0.32,
+   "width": 0.69
+  },
+  "guide": {
+   "about": "The Pomeranian, a small and lively breed, has its roots in the Pomerania region of northern Europe. Descending from larger Spitz-type dogs, Pomeranians were popularised by European nobility, notably Queen Victoria, who brought them into the spotlight in the 19th century. Known for their distinctive fluffy coats and playful nature, Pomeranians were originally used as herding dogs but are now cherished as affectionate companions.",
+   "coat": "Double coat",
+   "traits": [
+    {
+     "label": "Energetic",
+     "score": 4
+    },
+    {
+     "label": "Social",
+     "score": 4
+    },
+    {
+     "label": "Aggression",
+     "score": 4
+    },
+    {
+     "label": "Bark",
+     "score": 3
+    },
+    {
+     "label": "Intelligence",
+     "score": 4
+    }
+   ],
+   "growth": {
+    "male": [
+     [
+      "7–13 cm",
+      "0.4–1 kg"
+     ],
+     [
+      "12–18 cm",
+      "1–2 kg"
+     ],
+     [
+      "15–18 cm",
+      "2–3 kg"
+     ],
+     [
+      "15–18 cm",
+      "2–3 kg"
+     ],
+     [
+      "15–18 cm",
+      "2–3 kg"
+     ]
+    ],
+    "female": [
+     [
+      "7–13 cm",
+      "0.4–1 kg"
+     ],
+     [
+      "12–18 cm",
+      "1–2 kg"
+     ],
+     [
+      "15–18 cm",
+      "2–3 kg"
+     ],
+     [
+      "15–18 cm",
+      "2–3 kg"
+     ],
+     [
+      "15–18 cm",
+      "2–3 kg"
+     ]
+    ]
+   },
+   "climate": {
+    "heat": 24,
+    "cold": -6
+   },
+   "diet": {
+    "nutrients": [
+     {
+      "label": "Carbohydrates",
+      "range": "40–50%",
+      "max": 50
+     },
+     {
+      "label": "Protein",
+      "range": "25–30%",
+      "max": 30
+     },
+     {
+      "label": "Fats",
+      "range": "10–16%",
+      "max": 16
+     },
+     {
+      "label": "Vitamins & minerals",
+      "range": "6–8%",
+      "max": 8
+     },
+     {
+      "label": "Fibre",
+      "range": "2–4%",
+      "max": 4
+     }
+    ],
+    "kcal": "300–400",
+    "meal": "Pomeranians need a diet rich in protein, whole grains, vegetables, and healthy fats. Opt for high-quality protein sources, like chicken or fish. Whole grains provide energy, while veggies and fruits offer vitamins and minerals. Healthy fats support skin and coat health. Puppies should eat 3–4 times a day, while adults can have 2 meals. Consult your vet for specific dietary needs.",
+    "avoid": "Most commercial dog food contains fillers like grains and soy which can be difficult for them to digest and may cause allergies. Choose dog food that is made with whole, natural ingredients and free from unnecessary additives.",
+    "lookFor": [
+     "Chicken & fish based foods",
+     "Grain-free food"
+    ],
+    "homeCooked": {
+     "intro": "Organic home-cooked food can be healthy for Pomeranians. Prioritise organic ingredients, consult your vet, and ensure balanced meals. Avoid toxic foods, and add supplements where needed.",
+     "steps": [
+      "Preparing home-cooked meals may be time-consuming and nutritionally incomplete, so consider adding dog food toppers or supplements to make up for the lack of nutrients.",
+      "Pomeranians need Omega-3 and Omega-6 fatty acids to support healthy skin, a shiny coat, and joint health. These essential fats also help reduce inflammation and boost overall immune function."
+     ]
+    },
+    "foods": [
+     {
+      "name": "Apple",
+      "note": "A great source of fibre, vitamins, and antioxidants for a healthy digestive system."
+     },
+     {
+      "name": "Carrots",
+      "note": "Rich in fibre and beta-carotene for healthy vision and immune function."
+     },
+     {
+      "name": "Spinach",
+      "note": "Packed with vitamins, minerals, and antioxidants for overall health."
+     },
+     {
+      "name": "Blueberries",
+      "note": "Antioxidant-rich berries that support brain health and vision."
+     }
+    ]
+   },
+   "activity": {
+    "intro": "Pomeranians, despite their small size, need regular exercise and mental stimulation. A daily walk or playtime session can help them stay healthy and happy. Training should be positive and rewarding, focusing on obedience commands and socialisation. Remember, Pomeranians are sensitive dogs, so avoid harsh or punitive training methods.",
+    "mental": "Pomeranians benefit from about 15 to 20 minutes of mental exercise daily. Activities like puzzle toys, training sessions, and interactive games keep their minds sharp and prevent boredom. Regular mental stimulation is key to their overall well-being.",
+    "physical": "Pomeranians need about 20 to 30 minutes of exercise daily. This can include walks, playtime, and interactive toys. Regular activity helps keep them healthy, happy, and fit.",
+    "training": "Training for Pomeranians is crucial for good behaviour and a well-adjusted temperament. Consistent, positive reinforcement helps them learn commands, social skills, and proper behaviours."
+   },
+   "vet": {
+    "stages": [
+     {
+      "title": "Puppyhood",
+      "ages": "0–1 year",
+      "frequency": "Every 3–4 weeks until 16 weeks, then every 6–12 months.",
+      "focus": "Vaccinations, parasite control, neutering, and behaviour guidance."
+     },
+     {
+      "title": "Adulthood",
+      "ages": "1–6 years",
+      "frequency": "Annual check-ups.",
+      "focus": "Vaccine boosters, dental care, diet, exercise, and weight management."
+     },
+     {
+      "title": "Mature adulthood",
+      "ages": "7–9 years",
+      "frequency": "Annual or bi-annual visits.",
+      "focus": "Senior screenings, joint health, vision and hearing checks, and diet adjustments."
+     },
+     {
+      "title": "Senior years",
+      "ages": "10+ years",
+      "frequency": "Bi-annual visits or more.",
+      "focus": "Comprehensive exams, pain management, cancer screening, quality of life, and senior nutrition."
+     }
+    ],
+    "vaccinations": [
+     {
+      "dose": "First",
+      "timing": "6–8 weeks"
+     },
+     {
+      "dose": "Second",
+      "timing": "10–12 weeks"
+     },
+     {
+      "dose": "Third",
+      "timing": "14–16 weeks"
+     },
+     {
+      "dose": "Regular",
+      "timing": "Once a year"
+     }
+    ]
+   },
+   "care": [
+    {
+     "topic": "grooming",
+     "title": "Grooming",
+     "body": "Pomeranians have a thick double coat that requires regular grooming to prevent tangling and shedding. They should be groomed every 2–3 weeks in summer to manage shedding and keep their coat light. In winter, grooming can be done every 4–6 weeks to maintain their coat’s health and natural oils. Regular brushing helps keep their fur smooth and reduces matting."
+    },
+    {
+     "topic": "bathing",
+     "title": "Brushing & bathing",
+     "body": "Pomeranians should be brushed several times a week, ideally once a day, to prevent mats and tangles. They typically need a bath every 4 to 6 weeks to keep their coat clean and healthy. Regular brushing and bathing help maintain their fluffy appearance and overall coat condition."
+    },
+    {
+     "topic": "ears",
+     "title": "Ear cleaning",
+     "body": "Pomeranians need their ears checked and cleaned about once a week to prevent infections and wax buildup. Use a vet-recommended ear cleaner and cotton balls to gently clean the outer part of the ear. Regular checks help maintain ear health and prevent potential issues."
+    },
+    {
+     "topic": "nails",
+     "title": "Nail clipping & paw care",
+     "body": "Pomeranians should have their nails clipped every 3 to 4 weeks to prevent overgrowth and discomfort. Check their paws regularly for debris and potential injuries, and keep the paw pads clean and moisturised as needed. Regular nail clipping and paw care ensure comfort and mobility."
+    },
+    {
+     "topic": "dental",
+     "title": "Dental care",
+     "body": "Pomeranians need their teeth brushed several times a week to prevent plaque and tartar buildup. Regular dental care helps avoid dental issues and maintains overall health. Additionally, providing dental chews and scheduling annual vet check-ups can support their dental hygiene."
+    },
+    {
+     "topic": "period",
+     "title": "Period care",
+     "body": "During her period, use doggy diapers, provide comfort, and monitor her health. Keep her calm with extra attention and gentle care to ensure she feels secure."
+    }
+   ],
+   "health": {
+    "conditions": [
+     {
+      "name": "Collapsed trachea",
+      "description": "A common condition where the trachea becomes flattened, making it difficult for the dog to breathe.",
+      "symptoms": "Wheezing, coughing, gagging, and difficulty breathing.",
+      "prevention": "Avoid excessive weight gain and use a harness instead of a collar to prevent strain on the neck."
+     },
+     {
+      "name": "Dental disease",
+      "description": "Dental problems, such as periodontal disease and tooth decay, are common in small breeds like Pomeranians.",
+      "symptoms": "Bad breath, excessive drooling, difficulty eating, and swelling of the gums.",
+      "prevention": "Brush your Pomeranian’s teeth regularly and provide dental chews."
+     },
+     {
+      "name": "Luxating patella",
+      "description": "A condition where the kneecap slips out of place, causing pain and lameness.",
+      "symptoms": "Limping, skipping, or avoiding weight-bearing on the affected leg.",
+      "prevention": "Avoid excessive jumping and sudden changes in direction."
+     },
+     {
+      "name": "Hypoglycaemia",
+      "description": "Low blood sugar levels that can occur in small dog breeds like Pomeranians.",
+      "symptoms": "Weakness, lethargy, trembling, and seizures.",
+      "prevention": "Feed small, frequent meals of high-quality food and monitor for signs of low blood sugar."
+     }
+    ],
+    "outlook": "Pomeranians are vibrant and lively dogs with a generally good health profile, thanks to their robust nature and active lifestyle."
+   },
+   "faq": [
+    {
+     "q": "How much grooming does a Pomeranian need?",
+     "a": "Brushing several times a week (ideally daily), a bath every 4–6 weeks, and a full groom every 2–3 weeks in summer or every 4–6 weeks in winter."
+    },
+    {
+     "q": "Do Pomeranians shed a lot?",
+     "a": "Their thick double coat needs regular grooming to manage shedding, especially in summer."
+    },
+    {
+     "q": "Are Pomeranians easy to train?",
+     "a": "They respond well to consistent, positive reinforcement. They are sensitive dogs, so avoid harsh or punitive training methods."
+    },
+    {
+     "q": "How long do Pomeranians live?",
+     "a": "Typically 12–16 years."
+    },
+    {
+     "q": "Do Pomeranians have any common health issues?",
+     "a": "Collapsed trachea, dental disease, luxating patella and hypoglycaemia. Overall they have a generally good health profile."
+    },
+    {
+     "q": "What kind of diet is best for a Pomeranian?",
+     "a": "A diet rich in protein, whole grains, vegetables and healthy fats. Puppies eat 3–4 times a day; adults can have 2 meals."
+    },
+    {
+     "q": "How much exercise does a Pomeranian need?",
+     "a": "About 20–30 minutes of exercise a day, such as walks and playtime, plus 15–20 minutes of mental exercise."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "rottweiler",
+  "species": "dogs",
+  "name": "Rottweiler",
+  "tagline": "From Roman guardians to fierce protectors",
+  "size": "Large",
+  "lifespan": "8–10 years",
+  "aliases": [
+   "Rottie"
+  ],
+  "photoAlt": "A young black-and-tan Rottweiler lying down, tongue out",
+  "head": {
+   "x": 0.5,
+   "y": 0.27,
+   "width": 0.7
+  },
+  "guide": {
+   "about": "Rottweilers originated in ancient Rome as herding and guard dogs, later used in Rottweil for cattle herding. They are intelligent, strong, and highly trainable but can show aggression without proper socialisation. Loyal and protective, they require consistent training and plenty of exercise. Due to their high energy, Rottweilers are not ideal for apartment living unless given enough outdoor activity to prevent restlessness.",
+   "coat": "Short",
+   "traits": [
+    {
+     "label": "Energetic",
+     "score": 4
+    },
+    {
+     "label": "Social",
+     "score": 3
+    },
+    {
+     "label": "Aggression",
+     "score": 4
+    },
+    {
+     "label": "Bark",
+     "score": 5
+    },
+    {
+     "label": "Intelligence",
+     "score": 4
+    }
+   ],
+   "growth": {
+    "male": [
+     [
+      "25–35 cm",
+      "10–15 kg"
+     ],
+     [
+      "35–50 cm",
+      "25–35 kg"
+     ],
+     [
+      "50–60 cm",
+      "35–45 kg"
+     ],
+     [
+      "60–68 cm",
+      "40–60 kg"
+     ],
+     [
+      "60–68 cm",
+      "40–60 kg"
+     ]
+    ],
+    "female": [
+     [
+      "25–33 cm",
+      "8–12 kg"
+     ],
+     [
+      "33–50 cm",
+      "20–30 kg"
+     ],
+     [
+      "50–60 cm",
+      "30–40 kg"
+     ],
+     [
+      "55–65 cm",
+      "35–50 kg"
+     ],
+     [
+      "55–65 cm",
+      "35–50 kg"
+     ]
+    ]
+   },
+   "climate": {
+    "heat": 27,
+    "cold": -6
+   },
+   "diet": {
+    "nutrients": [
+     {
+      "label": "Carbohydrates",
+      "range": "30–50%",
+      "max": 50
+     },
+     {
+      "label": "Protein",
+      "range": "30–40%",
+      "max": 40
+     },
+     {
+      "label": "Fats",
+      "range": "8–16%",
+      "max": 16
+     },
+     {
+      "label": "Vitamins & minerals",
+      "range": "6–8%",
+      "max": 8
+     },
+     {
+      "label": "Fibre",
+      "range": "2–4%",
+      "max": 4
+     }
+    ],
+    "kcal": "2,500–3,000",
+    "meal": "Rottweilers require a balanced diet that supports their large, muscular build and high energy levels. Typically, they should be fed two meals a day, with high-quality protein as a key component. However, excessive protein without sufficient physical exercise can put strain on their kidneys, leading to potential kidney issues over time. Regular exercise is essential to help metabolise the protein properly and maintain overall health. A balanced diet with proper portion control and regular activity is crucial for their well-being.",
+    "avoid": "Most commercial dog food contains fillers like grains and soy which can be difficult for them to digest and may cause allergies. Choose dog food that is made with whole, natural ingredients and free from unnecessary additives.",
+    "lookFor": [
+     "Chicken & fish based foods",
+     "Grain-free food"
+    ],
+    "homeCooked": {
+     "intro": "An organic home-cooked meal for a Rottweiler should include high-quality proteins (chicken or beef), healthy fats (fish oil or olive oil), complex carbs (sweet potatoes or brown rice), and vegetables (carrots or green beans). Avoid harmful ingredients like onions and garlic, and adjust portions based on your Rottweiler’s needs.",
+     "steps": [
+      "Preparing home-cooked meals may be time-consuming and nutritionally incomplete, so consider adding dog food toppers or supplements to make up for the lack of nutrients.",
+      "Rottweilers need Omega-3 and Omega-6 fatty acids to support healthy skin, a shiny coat, and joint health. These essential fats also help reduce inflammation and boost overall immune function."
+     ]
+    },
+    "foods": [
+     {
+      "name": "Apple",
+      "note": "Provides vitamins and fibre; remove the seeds and core before feeding."
+     },
+     {
+      "name": "Carrots",
+      "note": "Crunchy and rich in vitamins; supports dental health and is low in calories."
+     },
+     {
+      "name": "Blueberries",
+      "note": "Antioxidant-rich berries that support brain health and vision."
+     },
+     {
+      "name": "Sweet potato",
+      "note": "Nutrient-dense with fibre, helping digestion and providing essential vitamins."
+     }
+    ]
+   },
+   "activity": {
+    "intro": "Rottweilers require substantial exercise and consistent training due to their high energy levels and intelligence. Regular physical activity, such as daily walks, playtime, and mental stimulation, is essential to keep them healthy and well-behaved. Without professional training and sufficient exercise, Rottweilers can become destructive and exhibit aggressive behaviour. Their strong-willed nature makes it crucial to provide them with clear guidance and socialisation to prevent these issues.",
+    "mental": "Mental exercise is crucial for Rottweilers and can be achieved through puzzle toys, obedience training, and scent work. Aim for 15–30 minutes daily of mental stimulation to keep their minds sharp and engaged, which helps prevent boredom and behavioural issues.",
+    "physical": "Rottweilers need at least 1 to 2 hours of physical exercise daily. This can include brisk walks, running, and interactive play. Regular exercise helps manage their energy levels, maintain a healthy weight, and prevent boredom-related behaviours.",
+    "training": "Training for Rottweilers is essential for good behaviour and safety, given their strength and intelligence. Consistent, positive reinforcement helps them learn commands, build obedience, and adapt to various situations, ensuring they are well-behaved and well-adjusted."
+   },
+   "vet": {
+    "stages": [
+     {
+      "title": "Puppyhood",
+      "ages": "0–1 year",
+      "frequency": "Every 3–4 weeks until 16 weeks, then every 6–12 months.",
+      "focus": "Vaccinations, parasite control, neutering, and behaviour guidance."
+     },
+     {
+      "title": "Adulthood",
+      "ages": "1–6 years",
+      "frequency": "Annual check-ups.",
+      "focus": "Vaccine boosters, dental care, diet, exercise, and weight management."
+     },
+     {
+      "title": "Mature adulthood",
+      "ages": "7–9 years",
+      "frequency": "Annual or bi-annual visits.",
+      "focus": "Senior screenings, joint health, vision and hearing checks, and diet adjustments."
+     },
+     {
+      "title": "Senior years",
+      "ages": "10+ years",
+      "frequency": "Bi-annual visits or more.",
+      "focus": "Comprehensive exams, pain management, cancer screening, quality of life, and senior nutrition."
+     }
+    ],
+    "vaccinations": [
+     {
+      "dose": "First",
+      "timing": "6–8 weeks"
+     },
+     {
+      "dose": "Second",
+      "timing": "10–12 weeks"
+     },
+     {
+      "dose": "Third",
+      "timing": "14–16 weeks"
+     },
+     {
+      "dose": "Regular",
+      "timing": "Once a year"
+     }
+    ]
+   },
+   "care": [
+    {
+     "topic": "grooming",
+     "title": "Grooming",
+     "body": "Rottweilers have short, dense coats that are relatively low-maintenance. They should be brushed weekly to reduce shedding and keep their coat healthy. Regular nail trims, ear checks, and dental care are also important to maintain overall hygiene."
+    },
+    {
+     "topic": "bathing",
+     "title": "Brushing & bathing",
+     "body": "Rottweilers should be brushed weekly to manage shedding and keep their coat healthy. They generally need a bath only every 6–8 weeks, or as needed if they get particularly dirty. Regular brushing and occasional baths help maintain their coat and skin health."
+    },
+    {
+     "topic": "ears",
+     "title": "Ear cleaning",
+     "body": "Rottweilers should have their ears checked regularly, ideally once a week, to ensure they are clean and free of infections or excess wax. Clean them as needed, usually when they appear dirty or have a buildup of wax."
+    },
+    {
+     "topic": "nails",
+     "title": "Nail clipping & paw care",
+     "body": "Rottweilers’ nails should be clipped every 3–4 weeks to prevent overgrowth and discomfort. Regularly check their paws for debris, injuries, or signs of irritation, and clean them as needed. Proper nail care and paw maintenance are essential for their overall comfort and mobility."
+    },
+    {
+     "topic": "dental",
+     "title": "Dental care",
+     "body": "Rottweilers should have their teeth brushed 2–3 times a week to prevent plaque buildup and dental issues. Regular dental check-ups with a vet are also recommended to ensure their oral health and address any problems early."
+    },
+    {
+     "topic": "period",
+     "title": "Period care",
+     "body": "During her period, use doggy diapers, provide comfort, and monitor her health. Keep her calm with extra attention and gentle care to ensure she feels secure."
+    }
+   ],
+   "health": {
+    "conditions": [
+     {
+      "name": "Elbow dysplasia",
+      "description": "Similar to hip dysplasia, this genetic condition affects the elbow joint, causing pain and arthritis.",
+      "symptoms": "Front leg lameness and reduced range of motion.",
+      "prevention": "Choose breeders who test for this condition, and manage your dog’s weight."
+     },
+     {
+      "name": "Cardiomyopathy",
+      "description": "A heart condition that affects the heart muscle, leading to heart failure.",
+      "symptoms": "Coughing, difficulty breathing, and lethargy.",
+      "prevention": "Regular vet check-ups can help detect this early; maintaining a healthy weight and diet also helps."
+     },
+     {
+      "name": "Cancer",
+      "description": "Rottweilers are prone to various cancers, such as osteosarcoma and lymphoma.",
+      "symptoms": "Symptoms vary depending on the type, but can include lumps, swelling, or unexplained weight loss.",
+      "prevention": "Early detection through regular vet exams and maintaining overall health can help manage risks."
+     },
+     {
+      "name": "Hip dysplasia",
+      "description": "A genetic condition where the hip joint doesn’t fit properly into the hip socket, leading to arthritis.",
+      "symptoms": "Limping, difficulty standing or climbing stairs, and pain.",
+      "prevention": "Responsible breeding practices and maintaining a healthy weight."
+     }
+    ],
+    "outlook": "Rottweilers are strong and hearty dogs, known for their robust health and endurance when properly cared for and maintained."
+   },
+   "faq": [
+    {
+     "q": "How much exercise does a Rottweiler need?",
+     "a": "At least 1–2 hours of physical exercise a day — brisk walks, running and interactive play — plus 15–30 minutes of mental stimulation."
+    },
+    {
+     "q": "Do Rottweilers shed a lot?",
+     "a": "Their short, dense coat is relatively low-maintenance. Weekly brushing reduces shedding."
+    },
+    {
+     "q": "Are Rottweilers easy to train?",
+     "a": "They are intelligent and highly trainable, but strong-willed. Consistent, positive-reinforcement training and early socialisation are essential."
+    },
+    {
+     "q": "How long do Rottweilers live?",
+     "a": "Typically 8–10 years."
+    },
+    {
+     "q": "Do Rottweilers have any common health issues?",
+     "a": "Elbow and hip dysplasia, cardiomyopathy, and cancers such as osteosarcoma and lymphoma. Regular vet exams help with early detection."
+    },
+    {
+     "q": "What kind of diet is best for a Rottweiler?",
+     "a": "A balanced diet built around high-quality protein, fed as two meals a day with proper portion control — and matched with enough exercise."
+    },
+    {
+     "q": "Can Rottweilers live in apartments?",
+     "a": "They are not ideal for apartment living unless they get enough outdoor activity to prevent restlessness."
+    },
+    {
+     "q": "How much grooming does a Rottweiler need?",
+     "a": "Weekly brushing, a bath every 6–8 weeks or when they get dirty, weekly ear checks, nail clipping every 3–4 weeks, and teeth brushing 2–3 times a week."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "shih-tzu",
+  "species": "dogs",
+  "name": "Shih Tzu",
+  "tagline": "Regal companions from ancient Chinese palaces",
+  "size": "Small",
+  "lifespan": "10–16 years",
+  "aliases": [
+   "Shitzu"
+  ],
+  "photoAlt": "A Shih Tzu with a long, windswept coat",
+  "head": {
+   "x": 0.6,
+   "y": 0.23,
+   "width": 0.6
+  },
+  "guide": {
+   "about": "Shih Tzus, originating from ancient Tibet and bred as companion dogs for Chinese royalty, are known for their charming, affectionate nature and distinctive appearance. They are generally loyal and loving with their families but can be moody and unpredictable with unfamiliar people. This behaviour often stems from their strong territorial instincts and need for socialisation. Proper early training and exposure to different environments can help manage their reactions to new people.",
+   "coat": "Long & silky",
+   "traits": [
+    {
+     "label": "Energetic",
+     "score": 3
+    },
+    {
+     "label": "Social",
+     "score": 5
+    },
+    {
+     "label": "Aggression",
+     "score": 1
+    },
+    {
+     "label": "Bark",
+     "score": 3
+    },
+    {
+     "label": "Intelligence",
+     "score": 3
+    }
+   ],
+   "growth": {
+    "male": [
+     [
+      "10–15 cm",
+      "1–3 kg"
+     ],
+     [
+      "15–20 cm",
+      "3–4 kg"
+     ],
+     [
+      "20–24 cm",
+      "4–6 kg"
+     ],
+     [
+      "23–27 cm",
+      "4–7 kg"
+     ],
+     [
+      "23–27 cm",
+      "4–7 kg"
+     ]
+    ],
+    "female": [
+     [
+      "10–15 cm",
+      "1–3 kg"
+     ],
+     [
+      "15–20 cm",
+      "2–4 kg"
+     ],
+     [
+      "20–24 cm",
+      "4–6 kg"
+     ],
+     [
+      "23–27 cm",
+      "4–7 kg"
+     ],
+     [
+      "23–27 cm",
+      "4–7 kg"
+     ]
+    ]
+   },
+   "climate": {
+    "heat": 24,
+    "cold": 7
+   },
+   "diet": {
+    "nutrients": [
+     {
+      "label": "Carbohydrates",
+      "range": "30–50%",
+      "max": 50
+     },
+     {
+      "label": "Protein",
+      "range": "20–30%",
+      "max": 30
+     },
+     {
+      "label": "Fats",
+      "range": "8–16%",
+      "max": 16
+     },
+     {
+      "label": "Vitamins & minerals",
+      "range": "6–8%",
+      "max": 8
+     },
+     {
+      "label": "Fibre",
+      "range": "2–4%",
+      "max": 4
+     }
+    ],
+    "kcal": "480–600",
+    "meal": "For a Shih Tzu, a balanced meal typically consists of high-quality protein sources, such as chicken or fish, with healthy fats and carbohydrates. Meals should include vegetables like carrots or peas and whole grains like brown rice. Ensure the diet has appropriate vitamins and minerals for overall health. Shih Tzus generally require around 30–40 calories per pound of body weight daily.",
+    "avoid": "Most commercial dog food contains fillers like grains and soy which can be difficult for them to digest and may cause allergies. Choose dog food that is made with whole, natural ingredients and free from unnecessary additives.",
+    "lookFor": [
+     "Chicken & fish based foods",
+     "Grain-free food"
+    ],
+    "homeCooked": {
+     "intro": "To cook for a Shih Tzu, use lean proteins like chicken, turkey, or fish, boiled or grilled without seasoning. Add cooked veggies like carrots and peas, plus whole grains like brown rice. Avoid salt, spices, or oils, and consult your vet for proper portions and balanced nutrition.",
+     "steps": [
+      "Preparing home-cooked meals may be time-consuming and nutritionally incomplete, so consider adding dog food toppers or supplements to make up for the lack of nutrients.",
+      "Shih Tzus need omega-3 and omega-6 fatty acids to maintain healthy skin and a shiny coat. These essential fats also support joint health, reduce inflammation, and boost their immune system, promoting overall well-being."
+     ]
+    },
+    "foods": [
+     {
+      "name": "Green beans",
+      "note": "Rich in vitamins and low in calories, they are great for maintaining a healthy weight."
+     },
+     {
+      "name": "Carrots",
+      "note": "A low-calorie, vitamin-rich treat that supports eye health, aids digestion, and promotes good dental hygiene."
+     },
+     {
+      "name": "Peas",
+      "note": "Provide essential nutrients and are a good source of protein and fibre for overall health."
+     },
+     {
+      "name": "Sweet potato",
+      "note": "Packed with vitamins and fibre, they promote digestive health and immune function."
+     }
+    ]
+   },
+   "activity": {
+    "intro": "Shih Tzus need moderate exercise to stay healthy, including daily walks and playtime to keep them fit. Training is essential for teaching basic commands and good behaviour, as it helps manage their independent nature and fosters a strong bond with their owners. Consistent mental and physical stimulation is key to their well-being.",
+    "mental": "Shih Tzus benefit from mental exercise to keep their minds sharp and engaged. Daily activities such as puzzle toys, training sessions, and interactive games for about 10–15 minutes help stimulate their intellect and prevent boredom.",
+    "physical": "Shih Tzus require moderate physical exercise to maintain their health and energy levels. Aim for 20–30 minutes of activity each day, including short walks and playtime. This helps keep them fit and prevents obesity, while also providing mental stimulation.",
+    "training": "Training is crucial for Shih Tzus to ensure they are well-behaved and responsive. It enhances social skills, fosters a strong bond, and helps manage their independent nature through consistent, positive reinforcement."
+   },
+   "vet": {
+    "stages": [
+     {
+      "title": "Puppyhood",
+      "ages": "0–1 year",
+      "frequency": "Every 3–4 weeks until 16 weeks, then every 6–12 months.",
+      "focus": "Vaccinations, parasite control, neutering, and behaviour guidance."
+     },
+     {
+      "title": "Adulthood",
+      "ages": "1–6 years",
+      "frequency": "Annual check-ups.",
+      "focus": "Vaccine boosters, dental care, diet, exercise, and weight management."
+     },
+     {
+      "title": "Mature adulthood",
+      "ages": "7–9 years",
+      "frequency": "Annual or bi-annual visits.",
+      "focus": "Senior screenings, joint health, vision and hearing checks, and diet adjustments."
+     },
+     {
+      "title": "Senior years",
+      "ages": "10+ years",
+      "frequency": "Bi-annual visits or more.",
+      "focus": "Comprehensive exams, pain management, cancer screening, quality of life, and senior nutrition."
+     }
+    ],
+    "vaccinations": [
+     {
+      "dose": "First",
+      "timing": "6–8 weeks"
+     },
+     {
+      "dose": "Second",
+      "timing": "10–12 weeks"
+     },
+     {
+      "dose": "Third",
+      "timing": "14–16 weeks"
+     },
+     {
+      "dose": "Regular",
+      "timing": "Once a year"
+     }
+    ]
+   },
+   "care": [
+    {
+     "topic": "grooming",
+     "title": "Grooming",
+     "body": "Shih Tzus have a long, luxurious coat that requires regular grooming to prevent tangling and matting. They should be groomed every 2–3 weeks in the summer to manage shedding and keep their coat cool. In the winter, grooming can be done every 4–6 weeks to maintain their coat without over-stripping natural oils. Regular brushing between grooming sessions is also essential to keep their coat healthy."
+    },
+    {
+     "topic": "bathing",
+     "title": "Brushing & bathing",
+     "body": "Brush your Shih Tzu’s coat at least once a day to prevent tangles and mats, and bathe them every 3–4 weeks to keep their fur clean and healthy. Regular brushing and bathing help maintain their coat and overall hygiene."
+    },
+    {
+     "topic": "ears",
+     "title": "Ear cleaning",
+     "body": "Clean your Shih Tzu’s ears weekly to prevent infections and buildup. Use a vet-approved ear cleaner and ensure the ears are dry after cleaning to maintain ear health."
+    },
+    {
+     "topic": "nails",
+     "title": "Nail clipping & paw care",
+     "body": "Trim your Shih Tzu’s nails every 3–4 weeks to prevent overgrowth and discomfort. Regularly check their paws for debris or signs of injury and keep them clean and dry. Ensure the nail beds are free of infections and consult a vet if you notice any issues."
+    },
+    {
+     "topic": "dental",
+     "title": "Dental care",
+     "body": "Brush your Shih Tzu’s teeth 2–3 times a week to prevent plaque buildup and dental issues. Regular dental check-ups are essential to ensure healthy gums and teeth. Dental treats and chews can also help maintain oral hygiene."
+    },
+    {
+     "topic": "period",
+     "title": "Period care",
+     "body": "During her period, use doggy diapers, provide comfort, and monitor her health. Keep her calm with extra attention and gentle care to ensure she feels secure."
+    }
+   ],
+   "health": {
+    "conditions": [
+     {
+      "name": "Eye problems",
+      "description": "Shih Tzus are prone to eye issues due to their prominent eyes and facial structure.",
+      "symptoms": "Redness, squinting, tearing, or discharge.",
+      "prevention": "Regular eye checks, keeping eyes clean, and protecting them from debris."
+     },
+     {
+      "name": "Dental disease",
+      "description": "Dental issues can arise due to their small mouths and dental alignment.",
+      "symptoms": "Bad breath, gum inflammation, and difficulty eating.",
+      "prevention": "Regular brushing, dental chews, and professional cleanings."
+     },
+     {
+      "name": "Skin allergies",
+      "description": "Skin allergies are common due to their sensitive skin and long coat.",
+      "symptoms": "Itching, redness, and rashes.",
+      "prevention": "Regular grooming, hypoallergenic shampoos, and avoiding known allergens."
+     },
+     {
+      "name": "Luxating patella",
+      "description": "A condition where the kneecap slips out of place, causing pain and lameness.",
+      "symptoms": "Limping, skipping, or avoiding weight-bearing on the affected leg.",
+      "prevention": "Avoid excessive jumping and sudden changes in direction."
+     }
+    ],
+    "outlook": "Shih Tzus are generally affectionate and resilient dogs, enjoying good overall health with proper care and attention to their specific needs."
+   },
+   "faq": [
+    {
+     "q": "How much grooming does a Shih Tzu need?",
+     "a": "Daily brushing, a bath every 3–4 weeks, and a full groom every 2–3 weeks in summer or every 4–6 weeks in winter."
+    },
+    {
+     "q": "Do Shih Tzus shed a lot?",
+     "a": "Their long coat is groomed every 2–3 weeks in summer to manage shedding, with daily brushing in between to prevent tangles and mats."
+    },
+    {
+     "q": "Are Shih Tzus easy to train?",
+     "a": "Training helps manage their independent nature. Consistent, positive reinforcement works best, and early training also builds their social skills."
+    },
+    {
+     "q": "How long do Shih Tzus live?",
+     "a": "Typically 10–16 years."
+    },
+    {
+     "q": "Do Shih Tzus have any common health issues?",
+     "a": "Eye problems, dental disease, skin allergies and luxating patella. With proper care they generally enjoy good overall health."
+    },
+    {
+     "q": "What kind of diet is best for a Shih Tzu?",
+     "a": "High-quality protein such as chicken or fish, healthy fats and carbohydrates, vegetables like carrots or peas, and whole grains like brown rice."
+    },
+    {
+     "q": "How much exercise does a Shih Tzu need?",
+     "a": "20–30 minutes of activity a day, such as short walks and playtime, plus about 10–15 minutes of mental exercise."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "siberian-husky",
+  "species": "dogs",
+  "name": "Siberian Husky",
+  "tagline": "The ice-born heroes of Siberia",
+  "size": "Medium",
+  "lifespan": "12–15 years",
+  "photoAlt": "A brown-and-white Siberian Husky lying down",
+  "head": {
+   "x": 0.47,
+   "y": 0.26,
+   "width": 0.59
+  },
+  "guide": {
+   "about": "Huskies are medium-sized, energetic dogs known for their striking appearance and adaptability to cold climates. Originating from the Chukchi people of Siberia over 3,000 years ago, they were bred to pull sleds across icy terrains. Their endurance and speed were crucial for survival in harsh Arctic conditions. Huskies gained fame during the 1925 Serum Run to Nome, where they played a key role in delivering lifesaving medicine. Today, they are valued as both hardworking dogs and loyal pets.",
+   "coat": "Long & thick",
+   "traits": [
+    {
+     "label": "Energetic",
+     "score": 5
+    },
+    {
+     "label": "Social",
+     "score": 4
+    },
+    {
+     "label": "Aggression",
+     "score": 2
+    },
+    {
+     "label": "Bark",
+     "score": 5
+    },
+    {
+     "label": "Intelligence",
+     "score": 4
+    }
+   ],
+   "growth": {
+    "male": [
+     [
+      "25–38 cm",
+      "4–11 kg"
+     ],
+     [
+      "38–51 cm",
+      "11–18 kg"
+     ],
+     [
+      "48–56 cm",
+      "16–23 kg"
+     ],
+     [
+      "53–60 cm",
+      "20–27 kg"
+     ],
+     [
+      "53–60 cm",
+      "20–27 kg"
+     ]
+    ],
+    "female": [
+     [
+      "25–36 cm",
+      "3–9 kg"
+     ],
+     [
+      "36–46 cm",
+      "9–16 kg"
+     ],
+     [
+      "46–53 cm",
+      "13–20 kg"
+     ],
+     [
+      "51–56 cm",
+      "16–23 kg"
+     ],
+     [
+      "51–56 cm",
+      "16–23 kg"
+     ]
+    ]
+   },
+   "climate": {
+    "heat": 30,
+    "cold": -40
+   },
+   "diet": {
+    "nutrients": [
+     {
+      "label": "Carbohydrates",
+      "range": "30–40%",
+      "max": 40
+     },
+     {
+      "label": "Protein",
+      "range": "20–25%",
+      "max": 25
+     },
+     {
+      "label": "Fats",
+      "range": "15–20%",
+      "max": 20
+     },
+     {
+      "label": "Vitamins & minerals",
+      "range": "7–10%",
+      "max": 10
+     },
+     {
+      "label": "Fibre",
+      "range": "2–5%",
+      "max": 5
+     }
+    ],
+    "kcal": "1,000–1,500",
+    "meal": "A Husky’s meal should include lean protein (chicken, fish), healthy fats, and complex carbs like brown rice or sweet potatoes. Vegetables provide essential vitamins and fibre. Huskies thrive on a balanced diet to support their active lifestyle. Feed them 2 meals per day for optimal health and energy.",
+    "avoid": "Most commercial dog food contains fillers like grains and soy which can be difficult for them to digest and may cause allergies. Choose dog food that is made with whole, natural ingredients and free from unnecessary additives.",
+    "lookFor": [
+     "Chicken & fish based foods",
+     "Grain-free food"
+    ],
+    "homeCooked": {
+     "intro": "Huskies are medium breed dogs that require a diet rich in protein to support their active lifestyle and muscle development. Look for food that contains quality animal-based lean protein.",
+     "steps": [
+      "Preparing home-cooked meals may be time-consuming and nutritionally incomplete, so consider adding dog food toppers or supplements to make up for the lack of nutrients.",
+      "Huskies have a thick double coat that requires a diet which includes essential fatty acids to keep them healthy and shiny. Look for food that contains Omega-3 and Omega-6 fatty acids."
+     ]
+    },
+    "foods": [
+     {
+      "name": "Apples",
+      "note": "A healthy low-fat treat, packed with vitamins and fibre to support digestion and overall health. No seeds or core."
+     },
+     {
+      "name": "Carrots",
+      "note": "A low-calorie, vitamin-rich treat that supports eye health, aids digestion, and promotes good dental hygiene."
+     },
+     {
+      "name": "Peanut butter",
+      "note": "Provides protein, healthy fats, and vitamins, and is great for mental stimulation. Just ensure it’s xylitol-free!"
+     },
+     {
+      "name": "Sweet potato",
+      "note": "Provides fibre, vitamins, and energy, supporting digestion and overall health."
+     }
+    ]
+   },
+   "activity": {
+    "intro": "Daily physical activity is essential for Huskies due to their high energy levels. Activities like running, hiking, or playing fetch help keep them fit, mentally stimulated, and happy. Aim for at least 60 minutes of exercise per day to meet their needs and prevent boredom-related behaviours.",
+    "mental": "Huskies benefit from mental exercise to keep them stimulated and prevent boredom. Engage them with interactive toys, puzzle games, and training sessions for about 15–30 minutes daily. Mental challenges help them stay sharp and well-behaved.",
+    "physical": "Huskies need plenty of physical exercise, ideally 1–2 hours daily, to burn off their high energy levels. Activities like running, hiking, or playing fetch help keep them fit and prevent boredom. Regular exercise is key to maintaining their health and happiness.",
+    "training": "Training is essential for Huskies to manage their independent nature and ensure good behaviour. Consistent training helps them learn commands, build a strong bond with their owner, and adapt to a well-structured routine. Proper training enhances their responsiveness and overall happiness."
+   },
+   "vet": {
+    "stages": [
+     {
+      "title": "Puppyhood",
+      "ages": "0–1 year",
+      "frequency": "Every 3–4 weeks until 16 weeks, then every 6–12 months.",
+      "focus": "Vaccinations, parasite control, neutering, and behaviour guidance."
+     },
+     {
+      "title": "Adulthood",
+      "ages": "1–6 years",
+      "frequency": "Annual check-ups.",
+      "focus": "Vaccine boosters, dental care, diet, exercise, and weight management."
+     },
+     {
+      "title": "Mature adulthood",
+      "ages": "7–9 years",
+      "frequency": "Annual or bi-annual visits.",
+      "focus": "Senior screenings, joint health, vision and hearing checks, and diet adjustments."
+     },
+     {
+      "title": "Senior years",
+      "ages": "10+ years",
+      "frequency": "Bi-annual visits or more.",
+      "focus": "Comprehensive exams, pain management, cancer screening, quality of life, and senior nutrition."
+     }
+    ],
+    "vaccinations": [
+     {
+      "dose": "First",
+      "timing": "6–8 weeks"
+     },
+     {
+      "dose": "Second",
+      "timing": "10–12 weeks"
+     },
+     {
+      "dose": "Third",
+      "timing": "14–16 weeks"
+     },
+     {
+      "dose": "Regular",
+      "timing": "Once a year"
+     }
+    ]
+   },
+   "care": [
+    {
+     "topic": "grooming",
+     "title": "Grooming",
+     "body": "Husky grooming involves regular brushing to manage their thick double coat and reduce shedding, ideally 2–3 times a week. Bathing should be done as needed, typically every 6–8 weeks, to keep their coat clean and healthy. Regular grooming helps prevent mats and keeps their fur in top condition."
+    },
+    {
+     "topic": "bathing",
+     "title": "Brushing & bathing",
+     "body": "Huskies should be brushed 2–3 times a week to prevent matting and manage shedding, especially during shedding seasons. Bathing is needed every 2–3 weeks in summer and every 4–6 weeks in winter to keep their coat clean without stripping natural oils. Regular grooming keeps their coat and skin healthy."
+    },
+    {
+     "topic": "ears",
+     "title": "Ear cleaning",
+     "body": "Husky ear cleaning involves checking their ears weekly for dirt, wax, or signs of infection. Clean them as needed with a vet-recommended ear cleaner. Regular checks and cleaning help prevent infections and maintain ear health."
+    },
+    {
+     "topic": "nails",
+     "title": "Nail clipping & paw care",
+     "body": "Husky nail clipping should be done every 3–4 weeks to prevent overgrowth and discomfort. Regularly check their paws for debris or injury, and keep the pads clean and moisturised. Consistent nail and paw care ensures comfort and prevents potential issues."
+    },
+    {
+     "topic": "dental",
+     "title": "Dental care",
+     "body": "Husky dental care involves brushing their teeth 2–3 times a week to prevent plaque buildup and gum disease. Regular dental check-ups with the vet also help maintain oral health and address any issues early."
+    },
+    {
+     "topic": "period",
+     "title": "Period care",
+     "body": "During her period, use doggy diapers, provide comfort, and monitor her health. Keep her calm with extra attention and gentle care to ensure she feels secure."
+    }
+   ],
+   "health": {
+    "conditions": [
+     {
+      "name": "Progressive retinal atrophy (PRA)",
+      "description": "A genetic eye disease that leads to gradual vision loss and eventual blindness.",
+      "symptoms": "Night blindness and dilated pupils.",
+      "prevention": "Regular vet check-ups and responsible breeding practices."
+     },
+     {
+      "name": "Cataracts",
+      "description": "Cataracts cause cloudiness in the lens, leading to impaired vision and potential blindness.",
+      "symptoms": "Cloudy eyes and difficulty seeing.",
+      "prevention": "Early detection and treatment can help, while maintaining overall eye health and regular vet check-ups can aid in prevention."
+     },
+     {
+      "name": "Hypothyroidism",
+      "description": "A condition where the thyroid gland is underactive.",
+      "symptoms": "Weight gain, lethargy, and skin issues.",
+      "prevention": "Regular vet check-ups, early diagnosis, and appropriate thyroid hormone replacement can help manage and prevent complications."
+     },
+     {
+      "name": "Hip dysplasia",
+      "description": "A genetic condition where the hip joint doesn’t fit properly, causing pain and mobility issues.",
+      "symptoms": "Lameness and difficulty moving.",
+      "prevention": "Managing weight and providing joint supplements."
+     }
+    ],
+    "outlook": "Siberian Huskies are generally healthy dogs, but like all breeds, they are prone to certain health issues."
+   },
+   "faq": [
+    {
+     "q": "How much exercise does a Husky need?",
+     "a": "Ideally 1–2 hours of physical exercise a day, and at least 60 minutes — running, hiking or fetch — plus 15–30 minutes of mental exercise with puzzle toys and training."
+    },
+    {
+     "q": "Do Huskies shed a lot?",
+     "a": "Their thick double coat sheds, especially during shedding seasons. Brushing 2–3 times a week manages it and prevents matting."
+    },
+    {
+     "q": "Are Huskies easy to train?",
+     "a": "They have an independent nature, so consistent training matters. It helps them learn commands, bond with their owner and settle into a routine."
+    },
+    {
+     "q": "How long do Huskies live?",
+     "a": "Typically 12–15 years."
+    },
+    {
+     "q": "Do Huskies need a lot of grooming?",
+     "a": "Brushing 2–3 times a week, weekly ear checks, nail clipping every 3–4 weeks, and teeth brushing 2–3 times a week."
+    },
+    {
+     "q": "Are Huskies prone to any health problems?",
+     "a": "They are generally healthy, but can be prone to progressive retinal atrophy, cataracts, hypothyroidism and hip dysplasia."
+    },
+    {
+     "q": "What is the ideal diet for a Husky?",
+     "a": "Lean protein such as chicken or fish, healthy fats, complex carbs like brown rice or sweet potatoes, and vegetables, fed as two meals a day."
+    },
+    {
+     "q": "Can Huskies live in hot climates?",
+     "a": "Huskies are adapted to cold climates. Their heat tolerance is up to about 30°C."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "indie-cat",
+  "species": "cats",
+  "name": "Indie Cat",
+  "tagline": "Street-smart warriors, adaptable and untamed",
+  "size": "Medium",
+  "lifespan": "12–16 years",
+  "aliases": [
+   "Indian cat",
+   "Desi cat"
+  ],
+  "photoAlt": "A close-up of a cream-coloured cat",
+  "head": {
+   "x": 0.52,
+   "y": 0.5,
+   "width": 0.9
+  },
+  "guide": {
+   "about": "Indie cats, also known as Indian domestic cats, have a rich ancestral history as street-smart survivors, naturally adapting to the diverse environments of India. Their lineage stems from wild, free-roaming cats, making them highly resilient and independent. Over generations, they’ve developed strong hunting instincts, sharp intelligence, and remarkable adaptability. Known for their diverse looks and hardy nature, Indie cats thrive on minimal care, often relying on their natural instincts for survival.",
+   "coat": "Short",
+   "traits": [
+    {
+     "label": "Energetic",
+     "score": 4
+    },
+    {
+     "label": "Social",
+     "score": 3
+    },
+    {
+     "label": "Aggression",
+     "score": 4
+    },
+    {
+     "label": "Playful",
+     "score": 4
+    },
+    {
+     "label": "Intelligence",
+     "score": 5
+    }
+   ],
+   "growth": {
+    "male": [
+     [
+      "20–25 cm",
+      "1–2 kg"
+     ],
+     [
+      "25–30 cm",
+      "2–4 kg"
+     ],
+     [
+      "30–35 cm",
+      "4–5 kg"
+     ],
+     [
+      "35–40 cm",
+      "4–6 kg"
+     ],
+     [
+      "35–40 cm",
+      "4–6 kg"
+     ]
+    ],
+    "female": [
+     [
+      "20–25 cm",
+      "1–2 kg"
+     ],
+     [
+      "25–30 cm",
+      "2–4 kg"
+     ],
+     [
+      "30–35 cm",
+      "4–5 kg"
+     ],
+     [
+      "30–35 cm",
+      "4–5 kg"
+     ],
+     [
+      "30–35 cm",
+      "4–5 kg"
+     ]
+    ]
+   },
+   "climate": {
+    "heat": 35,
+    "cold": 10
+   },
+   "diet": {
+    "nutrients": [
+     {
+      "label": "Protein",
+      "range": "30–40%",
+      "max": 40
+     },
+     {
+      "label": "Carbohydrates",
+      "range": "5–10%",
+      "max": 10
+     },
+     {
+      "label": "Fats",
+      "range": "15–20%",
+      "max": 20
+     },
+     {
+      "label": "Vitamins & minerals",
+      "range": "6–8%",
+      "max": 8
+     },
+     {
+      "label": "Fibre",
+      "range": "2–4%",
+      "max": 4
+     }
+    ],
+    "kcal": "200–300",
+    "meal": "Indie cats thrive on a balanced diet of high-quality cat food that includes protein, fats, and essential nutrients. Their diet can consist of both dry kibble and wet food, tailored to their specific needs and preferences. They typically require 2 meals a day, spaced about 12 hours apart, to maintain energy and prevent overeating. Fresh water should always be available.",
+    "avoid": "When choosing commercial food for Indie cats, avoid artificial additives, excessive fillers like corn and soy, low-quality meat by-products, and high levels of sugar and salt. Opt for high-quality proteins, natural ingredients, and wholesome grains for the best health.",
+    "lookFor": [
+     "Chicken & fish based foods",
+     "Dairy-free & soy-free food"
+    ],
+    "homeCooked": {
+     "intro": "Organic home-cooked meals for Indie cats should include high-quality proteins, small amounts of carbohydrates, and cat-safe vegetables. Add healthy fats and necessary supplements for balanced nutrition. Avoid toxic ingredients like onions and garlic.",
+     "steps": [
+      "Supplements and food toppers should be added to home-cooked meals for cats to ensure they receive essential nutrients. Lysine, an essential amino acid, promotes a healthy coat and skin, helps prevent herpes outbreaks, and aids in calcium absorption for strong bones and joints.",
+      "Fish oil provides essential omega-3 fatty acids, which support a healthy coat, reduce inflammation, and promote overall well-being in Indie cats."
+     ]
+    },
+    "foods": [
+     {
+      "name": "Carrots",
+      "note": "Provide vitamins and fibre; should be cooked and chopped."
+     },
+     {
+      "name": "Pumpkin",
+      "note": "Aids digestion and is high in fibre; serve plain and cooked."
+     },
+     {
+      "name": "Peas",
+      "note": "Offer fibre and vitamins; can be served cooked."
+     },
+     {
+      "name": "Blueberries",
+      "note": "Rich in antioxidants; serve in small, manageable amounts."
+     }
+    ]
+   },
+   "activity": {
+    "intro": "Indie cats are naturally active and require moderate exercise to stay healthy. They often engage in independent play, but regular interactive sessions, such as chasing toys or using climbing structures, help keep them physically fit and mentally stimulated. Daily playtime is important to prevent boredom and promote overall well-being.",
+    "mental": "Indie cats benefit from daily mental exercise to keep them sharp and prevent boredom. Providing puzzle toys, interactive games, and engaging environments like scratching posts and climbing structures can stimulate their minds. Aim for 15–20 minutes of mental challenges daily to keep them mentally active and satisfied.",
+    "physical": "Indie cats typically need moderate daily exercise to stay healthy and prevent obesity. About 20–30 minutes of playtime using interactive toys, climbing structures, or chasing games is ideal. They are naturally active and curious, so providing stimulating environments can encourage them to stay physically fit."
+   },
+   "vet": {
+    "stages": [
+     {
+      "title": "Kitten",
+      "ages": "0–1 year",
+      "visits": [
+       {
+        "label": "First visit",
+        "timing": "8–10 weeks",
+        "focus": "Initial vaccinations, deworming, and health check."
+       },
+       {
+        "label": "Second visit",
+        "timing": "12–16 weeks",
+        "focus": "Booster shots, flea/tick prevention, and neutering."
+       },
+       {
+        "label": "Third visit",
+        "timing": "6–12 months",
+        "focus": "Continued vaccinations, dental check, and growth assessment."
+       }
+      ]
+     },
+     {
+      "title": "Young adult",
+      "ages": "1–3 years",
+      "frequency": "Annual check-ups.",
+      "focus": "Routine health check, vaccinations, dental examination, and preventive care."
+     },
+     {
+      "title": "Adult",
+      "ages": "4–7 years",
+      "frequency": "Annually.",
+      "focus": "Comprehensive health check, vaccinations, dental cleaning if needed, and monitoring for early signs of age-related issues."
+     },
+     {
+      "title": "Senior years",
+      "ages": "8+ years",
+      "frequency": "Twice a year.",
+      "focus": "Blood work, vaccinations, dental care, and checks for arthritis or kidney disease."
+     }
+    ],
+    "vaccinations": [
+     {
+      "dose": "First",
+      "timing": "6–8 weeks"
+     },
+     {
+      "dose": "Second",
+      "timing": "10–12 weeks"
+     },
+     {
+      "dose": "Third",
+      "timing": "14–16 weeks"
+     },
+     {
+      "dose": "Regular",
+      "timing": "Once a year"
+     }
+    ]
+   },
+   "care": [
+    {
+     "topic": "grooming",
+     "title": "Grooming",
+     "body": "Indie cats require minimal grooming due to their short coats. Weekly brushing helps remove loose hair and reduce shedding, while occasional baths may be needed for cleanliness. Regular nail trimming and ear cleaning should be done as needed to maintain overall hygiene."
+    },
+    {
+     "topic": "bathing",
+     "title": "Brushing & bathing",
+     "body": "Indie cats need minimal brushing, about once a week, to manage shedding and keep their coat smooth. Bathing is generally not required often, but occasional baths may be necessary if they get particularly dirty."
+    },
+    {
+     "topic": "ears",
+     "title": "Ear cleaning",
+     "body": "Indie cats should have their ears checked and cleaned every 1–2 weeks to prevent wax buildup and infections. Use a vet-recommended ear cleaner and a cotton ball to gently wipe the outer ear."
+    },
+    {
+     "topic": "nails",
+     "title": "Nail clipping & paw care",
+     "body": "Indie cats should have their nails clipped every 2–4 weeks to prevent overgrowth and discomfort. Regular paw care includes checking for debris and keeping the paws clean to avoid infections or matting around the pads."
+    },
+    {
+     "topic": "dental",
+     "title": "Dental care",
+     "body": "Indie cats need their teeth brushed daily to prevent plaque buildup and dental issues. Regular vet check-ups every 6–12 months are also important for maintaining oral health and addressing any dental problems early."
+    }
+   ],
+   "health": {
+    "conditions": [
+     {
+      "name": "Respiratory infections",
+      "description": "Infections caused by viruses or bacteria, affecting the upper respiratory tract.",
+      "symptoms": "Sneezing, nasal discharge, coughing, and eye infections.",
+      "prevention": "Keep vaccinations up to date, maintain good hygiene, and avoid exposure to sick animals."
+     },
+     {
+      "name": "Obesity",
+      "description": "Excessive weight can lead to various health problems, including diabetes and joint issues.",
+      "symptoms": "Noticeable weight gain, difficulty moving, and a lack of energy.",
+      "prevention": "Provide portion-controlled meals, engage in regular play, and monitor weight."
+     },
+     {
+      "name": "Feline lower urinary tract disease (FLUTD)",
+      "description": "A condition affecting the bladder and urethra, often caused by infections or urinary crystals.",
+      "symptoms": "Frequent urination, straining, blood in urine, and possible urinary blockages.",
+      "prevention": "Provide a balanced diet, ensure adequate water intake, and maintain a clean litter box."
+     },
+     {
+      "name": "Feline diabetes mellitus",
+      "description": "A metabolic disorder where the body cannot properly regulate blood sugar levels.",
+      "symptoms": "Increased thirst, frequent urination, weight loss, and increased appetite.",
+      "prevention": "Maintain a healthy diet and weight, avoid excessive treats, and ensure regular veterinary check-ups."
+     }
+    ],
+    "outlook": "Indie cats are naturally resilient and, with proper care, can lead healthy, active lives with minimal health issues."
+   },
+   "faq": [
+    {
+     "q": "What are Indie cats?",
+     "a": "Indian domestic cats. They descend from wild, free-roaming cats and are naturally adapted to India’s diverse environments."
+    },
+    {
+     "q": "What is the personality of an Indie cat?",
+     "a": "Resilient, independent and adaptable, with strong hunting instincts and sharp intelligence."
+    },
+    {
+     "q": "How do you care for an Indie cat?",
+     "a": "They thrive on minimal care: two balanced meals a day with fresh water always available, 20–30 minutes of play, weekly brushing, and regular vet check-ups."
+    },
+    {
+     "q": "What is the lifespan of an Indie cat?",
+     "a": "Typically 12–16 years."
+    },
+    {
+     "q": "What are common health issues in Indie cats?",
+     "a": "Respiratory infections, obesity, FLUTD and feline diabetes mellitus. They are naturally resilient, and with proper care usually have few health issues."
+    },
+    {
+     "q": "How often should Indie cats be groomed?",
+     "a": "Brush about once a week and bathe only occasionally, if they get particularly dirty. Check and clean their ears every 1–2 weeks and clip their nails every 2–4 weeks."
+    },
+    {
+     "q": "What is the ideal diet for an Indie cat?",
+     "a": "High-quality cat food with protein, fats and essential nutrients — dry kibble, wet food or both — in two meals about 12 hours apart, with fresh water always available."
+    },
+    {
+     "q": "How do you manage an Indie cat’s weight?",
+     "a": "Portion-controlled meals, regular play, no excessive treats, and keeping an eye on their weight."
+    },
+    {
+     "q": "What are the best ways to prevent health issues in Indie cats?",
+     "a": "Keep vaccinations up to date, feed a balanced diet with plenty of water, keep the litter box clean, maintain a healthy weight, and book regular vet check-ups."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "persian",
+  "species": "cats",
+  "name": "Persian Cat",
+  "tagline": "From the Persian Empire, a feline treasure",
+  "size": "Medium",
+  "lifespan": "12–16 years",
+  "photoAlt": "A long-haired silver Persian cat sitting",
+  "head": {
+   "x": 0.34,
+   "y": 0.2,
+   "width": 0.62
+  },
+  "guide": {
+   "about": "The Persian cat, one of the oldest and most luxurious cat breeds, traces its origins to ancient Persia (modern-day Iran) and was introduced to Europe in the 1600s. Known for their long, silky coats and distinct flat faces, Persians embody elegance and grace. Their personality is calm, affectionate, and laid-back, making them ideal companions. They enjoy quiet, comfortable environments and are less active compared to other breeds. These traits likely stem from their history as pampered pets of royalty, which has shaped their gentle and serene demeanour over centuries.",
+   "coat": "Long & thick",
+   "traits": [
+    {
+     "label": "Energetic",
+     "score": 2
+    },
+    {
+     "label": "Social",
+     "score": 3
+    },
+    {
+     "label": "Aggression",
+     "score": 1
+    },
+    {
+     "label": "Playful",
+     "score": 3
+    },
+    {
+     "label": "Intelligence",
+     "score": 3
+    }
+   ],
+   "growth": {
+    "male": [
+     [
+      "20–25 cm",
+      "1–2 kg"
+     ],
+     [
+      "25–30 cm",
+      "2–4 kg"
+     ],
+     [
+      "30–35 cm",
+      "4–6 kg"
+     ],
+     [
+      "30–35 cm",
+      "5–7 kg"
+     ],
+     [
+      "30–35 cm",
+      "5–7 kg"
+     ]
+    ],
+    "female": [
+     [
+      "20–25 cm",
+      "1–2 kg"
+     ],
+     [
+      "25–30 cm",
+      "2–4 kg"
+     ],
+     [
+      "30–35 cm",
+      "4–5 kg"
+     ],
+     [
+      "30–35 cm",
+      "4–6 kg"
+     ],
+     [
+      "30–35 cm",
+      "4–6 kg"
+     ]
+    ]
+   },
+   "climate": {
+    "heat": 29,
+    "cold": 7
+   },
+   "diet": {
+    "nutrients": [
+     {
+      "label": "Protein",
+      "range": "35–45%",
+      "max": 45
+     },
+     {
+      "label": "Fats",
+      "range": "15–20%",
+      "max": 20
+     },
+     {
+      "label": "Carbohydrates",
+      "range": "2–5%",
+      "max": 5
+     },
+     {
+      "label": "Vitamins & minerals",
+      "range": "6–8%",
+      "max": 8
+     },
+     {
+      "label": "Fibre",
+      "range": "3–5%",
+      "max": 5
+     }
+    ],
+    "kcal": "180–250",
+    "meal": "Persian cats require a balanced diet rich in high-quality protein, fats, and essential nutrients to maintain their coat and overall health. Their meals should include wet or dry cat food specifically formulated for their breed or age. Wet food is often recommended to ensure proper hydration, while dry food helps maintain dental health. Typically, adult Persian cats should be fed two meals a day, while kittens may need three to four meals daily due to their higher energy needs. Portion sizes should be adjusted based on the cat’s age, weight, and activity level.",
+    "avoid": "To keep your Persian cat healthy, avoid commercial cat foods with ingredients like onions, garlic, artificial preservatives (like BHA/BHT), excessive fillers (such as corn or wheat), and by-products. Stick to high-quality brands and consult your vet for the best dietary choices.",
+    "lookFor": [
+     "Chicken & fish based foods",
+     "Dairy-free & soy-free food"
+    ],
+    "homeCooked": {
+     "intro": "The meal should include lean proteins like chicken or fish, small amounts of rice or oats for energy, and cat-safe vegetables such as carrots or peas. Since homemade meals may lack essential nutrients like taurine and calcium, supplements are important. Always avoid toxic ingredients like onions and garlic.",
+     "steps": [
+      "Supplements and food toppers are essential for home-cooked meals for Persian cats to provide vital nutrients like taurine and vitamins that might be missing from their diet, while also supporting a healthy coat and overall well-being.",
+      "Fish oil provides essential omega-3 fatty acids, which help maintain a healthy coat, reduce inflammation, and support overall well-being in Persian cats."
+     ]
+    },
+    "foods": [
+     {
+      "name": "Carrots",
+      "note": "Provide vitamins and fibre; should be cooked and chopped."
+     },
+     {
+      "name": "Pumpkin",
+      "note": "Aids digestion and is high in fibre; serve plain and cooked."
+     },
+     {
+      "name": "Peas",
+      "note": "Offer fibre and vitamins; can be served cooked."
+     },
+     {
+      "name": "Blueberries",
+      "note": "Rich in antioxidants; serve in small, manageable amounts."
+     }
+    ]
+   },
+   "activity": {
+    "intro": "Persian cats have moderate exercise needs and are generally more laid-back compared to other breeds. They enjoy short play sessions with toys like feathers or balls but prefer a calm environment. About 15–20 minutes of daily gentle activity is sufficient to keep them healthy and prevent obesity. Regular interactive play helps maintain their physical and mental well-being.",
+    "mental": "Persian cats benefit from gentle mental exercise to stay engaged and prevent boredom. Simple activities like puzzle toys, interactive games, or exploring new environments for about 10–15 minutes a day can stimulate their minds. While not as active as some breeds, mental stimulation is key to keeping them content and mentally sharp.",
+    "physical": "Persian cats require moderate physical exercise, typically 15–20 minutes of gentle play each day. They enjoy low-intensity activities, such as chasing toys or batting at feathers, but are generally more relaxed. Regular play helps maintain their weight and prevent obesity, keeping them healthy and active."
+   },
+   "vet": {
+    "stages": [
+     {
+      "title": "Kitten",
+      "ages": "0–1 year",
+      "visits": [
+       {
+        "label": "First visit",
+        "timing": "8–10 weeks",
+        "focus": "Initial vaccinations, deworming, and health check."
+       },
+       {
+        "label": "Second visit",
+        "timing": "12–16 weeks",
+        "focus": "Booster shots, flea/tick prevention, and neutering."
+       },
+       {
+        "label": "Third visit",
+        "timing": "6–12 months",
+        "focus": "Continued vaccinations, dental check, and growth assessment."
+       }
+      ]
+     },
+     {
+      "title": "Young adult",
+      "ages": "1–3 years",
+      "frequency": "Annual check-ups.",
+      "focus": "Routine health check, vaccinations, dental examination, and preventive care."
+     },
+     {
+      "title": "Adult",
+      "ages": "4–7 years",
+      "frequency": "Annually.",
+      "focus": "Comprehensive health check, vaccinations, dental cleaning if needed, and monitoring for early signs of age-related issues."
+     },
+     {
+      "title": "Senior years",
+      "ages": "8+ years",
+      "frequency": "Twice a year.",
+      "focus": "Blood work, vaccinations, dental care, and checks for arthritis or kidney disease."
+     }
+    ],
+    "vaccinations": [
+     {
+      "dose": "First",
+      "timing": "6–8 weeks"
+     },
+     {
+      "dose": "Second",
+      "timing": "10–12 weeks"
+     },
+     {
+      "dose": "Third",
+      "timing": "14–16 weeks"
+     },
+     {
+      "dose": "Regular",
+      "timing": "Once a year"
+     }
+    ]
+   },
+   "care": [
+    {
+     "topic": "grooming",
+     "title": "Grooming",
+     "body": "Persian cats need daily brushing to prevent matting and reduce shedding. Bathe them every 4–6 weeks, clean their eyes regularly to prevent staining, and trim nails every few weeks to maintain overall hygiene."
+    },
+    {
+     "topic": "bathing",
+     "title": "Brushing & bathing",
+     "body": "Persian cats need daily brushing to prevent tangles and matting due to their long fur. Bathing every 4–6 weeks helps keep their coat clean and reduces oil buildup, ensuring their fur stays healthy and shiny."
+    },
+    {
+     "topic": "ears",
+     "title": "Ear cleaning",
+     "body": "Persian cats should have their ears cleaned every 1–2 weeks to prevent wax buildup and reduce the risk of infections. Use a vet-recommended ear cleaner and gently wipe the outer ear with a cotton ball, avoiding deep insertion to protect the ear canal."
+    },
+    {
+     "topic": "nails",
+     "title": "Nail clipping & paw care",
+     "body": "Persian cats’ nails should be clipped every 2–4 weeks to prevent overgrowth and discomfort. Regular paw care includes checking for debris or irritation between the toes and keeping the paws clean to avoid infections or matting of fur around the paw pads."
+    },
+    {
+     "topic": "dental",
+     "title": "Dental care",
+     "body": "Persian cats should have their teeth brushed daily to prevent plaque buildup and dental issues. Regular dental check-ups with the vet, typically every 6–12 months, are also important for maintaining oral health and catching any problems early."
+    }
+   ],
+   "health": {
+    "conditions": [
+     {
+      "name": "Respiratory infections",
+      "description": "Includes upper respiratory infections caused by viruses like feline herpesvirus or calicivirus.",
+      "symptoms": "Sneezing, nasal discharge, coughing, and eye infections.",
+      "prevention": "Regular vaccinations, maintaining good hygiene, and avoiding exposure to other sick animals."
+     },
+     {
+      "name": "Dental disease",
+      "description": "Includes gingivitis and periodontitis, often caused by plaque buildup leading to inflammation and tooth loss.",
+      "symptoms": "Bad breath, red or swollen gums, difficulty eating, and tooth loss.",
+      "prevention": "Daily brushing, regular dental check-ups, and professional cleanings."
+     },
+     {
+      "name": "Polycystic kidney disease (PKD)",
+      "description": "A genetic condition where fluid-filled cysts form in the kidneys, impairing their function.",
+      "symptoms": "Increased thirst and urination, vomiting, weight loss, and lethargy.",
+      "prevention": "Regular vet check-ups and early detection. Genetic testing before breeding can help manage the risk."
+     },
+     {
+      "name": "Feline lower urinary tract disease (FLUTD)",
+      "description": "A group of conditions affecting the bladder and urethra, including urinary tract infections and crystals.",
+      "symptoms": "Frequent urination, straining to urinate, blood in urine, and possible urinary blockages.",
+      "prevention": "Providing a balanced diet, ensuring ample water intake, and maintaining a clean litter box."
+     }
+    ],
+    "outlook": "With regular care and a balanced lifestyle, Persian cats can enjoy long, healthy lives full of comfort and affection."
+   },
+   "faq": [
+    {
+     "q": "What is the personality of a Persian cat?",
+     "a": "Calm, affectionate and laid-back. They enjoy quiet, comfortable environments and are less active than many other breeds."
+    },
+    {
+     "q": "How do you groom a Persian cat?",
+     "a": "Brush daily to prevent tangles and matting, bathe every 4–6 weeks, clean their eyes regularly to prevent staining, and clip their nails every 2–4 weeks."
+    },
+    {
+     "q": "Do Persian cats shed a lot?",
+     "a": "Their long coat needs daily brushing, which prevents matting and keeps shedding down."
+    },
+    {
+     "q": "What are the common health issues in Persian cats?",
+     "a": "Respiratory infections, dental disease, polycystic kidney disease (PKD) and feline lower urinary tract disease (FLUTD). Regular check-ups help catch these early."
+    },
+    {
+     "q": "How often should Persian cats be taken to the vet?",
+     "a": "Three visits in the first year, annual check-ups from 1 to 7 years, and twice a year from 8 years onwards."
+    },
+    {
+     "q": "What is the best diet for Persian cats?",
+     "a": "Wet or dry cat food formulated for their breed or age, rich in high-quality protein and fats. Adults usually eat two meals a day; kittens may need three to four."
+    },
+    {
+     "q": "How much exercise do Persian cats need?",
+     "a": "About 15–20 minutes of gentle play a day, plus 10–15 minutes of mental stimulation such as puzzle toys or interactive games."
+    }
+   ]
+  }
+ }
+]

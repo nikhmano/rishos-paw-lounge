@@ -78,7 +78,7 @@ export function Hero() {
 
           {/* The offer, on frosted glass */}
           <div className="lg:col-span-5 xl:col-span-4">
-            <div data-hero-in="2" className="rounded-[26px] bg-[rgb(10_14_30/0.42)] p-5 ring-1 ring-white/15 backdrop-blur-xl sm:p-6">
+            <div data-hero-in="2" className="rounded-[26px] bg-[rgb(10_14_30/0.42)] p-5 ring-1 ring-white/15 backdrop-blur-md sm:p-6">
               <div className="flex items-center gap-3">
                 <span className="relative size-12 shrink-0">
                   <Image src={vet} alt="" fill sizes="48px" className="rounded-full object-cover object-top ring-2 ring-sun" />

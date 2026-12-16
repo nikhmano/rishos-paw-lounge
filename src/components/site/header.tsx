@@ -69,32 +69,55 @@ export function Header() {
   const [section, setSection] = useState<string | null>(null);
 
   useEffect(() => {
-    const onScroll = () => {
+    // Measure every section's page position once (and again on resize or late layout),
+    // so scrolling only compares numbers: no layout reads, no re-render unless a value changes.
+    let heroEnd = 8;
+    let dark: [number, number][] = [];
+    let named: [string, number, number][] = [];
+    const measure = () => {
+      const y0 = window.scrollY;
+      const box = (el: Element) => {
+        const r = el.getBoundingClientRect();
+        return [r.top + y0, r.bottom + y0] as [number, number];
+      };
       const hero = document.getElementById("top");
-      setOverHero(window.scrollY < (hero ? hero.offsetHeight * 0.6 : 8));
-      const y = 40;
-      setOnDark(
-        Array.from(document.querySelectorAll("[data-tone='dark']")).some((el) => {
-          const r = el.getBoundingClientRect();
-          return r.top <= y && r.bottom >= y;
-        }),
-      );
-      // The section crossing the middle of the screen names the island's label.
-      const mid = window.innerHeight * 0.45;
+      heroEnd = hero ? hero.offsetHeight * 0.6 : 8;
+      dark = Array.from(document.querySelectorAll("[data-tone='dark']")).map(box);
+      named = Object.keys(sectionLabels).flatMap((id) => {
+        const el = document.getElementById(id);
+        return el ? [[id, ...box(el)] as [string, number, number]] : [];
+      });
+    };
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      setOverHero(y < heroEnd);
+      setOnDark(dark.some(([t, b]) => t <= y + 40 && b >= y + 40));
+      const mid = y + window.innerHeight * 0.45;
       let current: string | null = null;
-      for (const id of Object.keys(sectionLabels)) {
-        const r = document.getElementById(id)?.getBoundingClientRect();
-        if (r && r.top <= mid && r.bottom >= mid) current = id;
-      }
+      for (const [id, t, b] of named) if (t <= mid && b >= mid) current = id;
       setSection(current);
     };
-    onScroll();
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+    measure();
+    update();
+    const ro = new ResizeObserver(onResize);
+    ro.observe(document.body);
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
       window.clearTimeout(closeTimer.current);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
