@@ -41,6 +41,7 @@ export function Header() {
 
   return (
     <header
+      data-nav
       className={cn(
         "fixed inset-x-0 top-0 z-50 h-[var(--header-h)] bg-cream/90 backdrop-blur-md transition-shadow duration-300",
         scrolled && "shadow-[0_1px_0_var(--line)]",
@@ -60,7 +61,7 @@ export function Header() {
           ))}
         </ul>
         {/* On phones the hero button and the bottom bar carry the action. */}
-        <a href="#book" className="btn btn-navy hidden min-h-11 px-5 text-[14px] sm:inline-flex">
+        <a href="#book" data-magnetic className="btn btn-navy hidden min-h-11 px-5 text-[14px] sm:inline-flex">
           Book a free visit
         </a>
       </nav>

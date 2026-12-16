@@ -59,7 +59,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-IN" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Before first paint: decide whether the homepage plays its loader and intro. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("m");if(!sessionStorage.getItem("rpl_seen"))d.classList.add("m-load")}}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         <a
           href="#main"

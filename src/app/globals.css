@@ -246,6 +246,193 @@
 .enter-4 { animation-delay: 340ms; }
 .enter-5 { animation-delay: 440ms; }
 
+/* ---------- Motion layer support (see src/components/motion) ---------- */
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Loader: only on a first visit with motion allowed (set by the head script). */
+.loader {
+  display: none;
+}
+html.m-load .loader {
+  display: block;
+}
+html.m-load {
+  overflow: hidden;
+}
+/* Fail-safe if JavaScript never runs: the loader clears itself after 3 s. */
+html.m-load:not(.m-live) .loader {
+  animation: m-failsafe-hide 0.4s 3s forwards;
+}
+html.m-load:not(.m-live) {
+  animation: m-failsafe-scroll 0s 3s forwards;
+}
+@keyframes m-failsafe-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes m-failsafe-scroll {
+  to {
+    overflow: auto;
+  }
+}
+
+/* Hero pieces wait for the intro; shown anyway after 2.5 s if JavaScript never runs. */
+html.m [data-hero-in],
+html.m [data-hero-title] {
+  opacity: 0;
+}
+html.m [data-hero-photo] {
+  clip-path: inset(100% 0 0 0);
+}
+html.m:not(.m-live) [data-hero-in],
+html.m:not(.m-live) [data-hero-title] {
+  animation: m-failsafe-show 0.6s 2.5s forwards;
+}
+html.m:not(.m-live) [data-hero-photo] {
+  animation: m-failsafe-clip 0.6s 2.5s forwards;
+}
+@keyframes m-failsafe-show {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes m-failsafe-clip {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Magnetic buttons: GSAP owns transform, CSS keeps the colour transitions. */
+[data-magnetic] {
+  transition-property: background-color, box-shadow, color;
+}
+[data-magnetic]:hover {
+  transform: none;
+}
+
+/* Rules that draw in from the left (GSAP animates --line from 0 to 1). */
+[data-line] {
+  --line: 1;
+  position: relative;
+}
+[data-line]::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto 0;
+  height: 2px;
+  background: var(--navy);
+  transform: scaleX(var(--line));
+  transform-origin: left;
+}
+
+/* Ancient Mode-style shimmer on an accent word. */
+.shimmer {
+  background: linear-gradient(100deg, var(--sun) 0%, #fff3c4 22%, var(--sun) 40%, #ffd95e 60%, var(--sun) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+}
+
+/* Soft light drifting behind the hero. */
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora span {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.aurora span:nth-child(1) {
+  width: 46vw;
+  height: 46vw;
+  left: -12vw;
+  top: -14vw;
+  background: #2f4fb0;
+  animation: drift-a 22s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(2) {
+  width: 34vw;
+  height: 34vw;
+  right: -8vw;
+  bottom: -10vw;
+  background: #f6c11d;
+  opacity: 0.18;
+  animation: drift-b 26s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(3) {
+  width: 28vw;
+  height: 28vw;
+  left: 30vw;
+  bottom: -14vw;
+  background: #4a6fd6;
+  opacity: 0.35;
+  animation: drift-c 30s ease-in-out infinite alternate;
+}
+@keyframes drift-a {
+  to {
+    transform: translate(18vw, 10vw) scale(1.15);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate(-16vw, -12vw) scale(0.9);
+  }
+}
+@keyframes drift-c {
+  to {
+    transform: translate(-10vw, -8vw) scale(1.2);
+  }
+}
+
+/* Frosted glass pill, for buttons on dark grounds. */
+.btn-glass {
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22), 0 8px 30px -12px rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+.btn-glass:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+/* Polaroid frame for popped photos. */
+.polaroid {
+  background: #fff;
+  padding: 10px 10px 36px;
+  border-radius: 6px;
+  box-shadow: 0 24px 60px -28px rgb(18 28 74 / 0.55);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

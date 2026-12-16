@@ -23,7 +23,7 @@ export function NotACage() {
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <p className="eyebrow text-navy">Why pet parents switch</p>
-          <h2 id="why-title" className="h2 mt-4">
+          <h2 id="why-title" data-split className="h2 mt-4">
             Your flat is small. Our lawn isn&apos;t.
           </h2>
           <p className="lede mt-6">
@@ -31,7 +31,7 @@ export function NotACage() {
             paws, a pool on hot afternoons and other dogs to play with. We&apos;re a short drive from{" "}
             {business.nearbySocieties.slice(0, -1).join(", ")} and {business.nearbySocieties.at(-1)}.
           </p>
-          <div className="photo-frame mt-10 aspect-[16/10]">
+          <div data-clip className="photo-frame mt-10 aspect-[16/10]">
             <Image
               src={playYard}
               alt="The covered play yard with an agility ramp and a mural that reads Play. Run. Wag. Repeat."
@@ -44,7 +44,7 @@ export function NotACage() {
         </div>
 
         <div className="lg:col-span-7 lg:pt-14">
-          <div className="overflow-hidden rounded-2xl bg-paper ring-1 ring-line">
+          <div data-rise className="overflow-hidden rounded-2xl bg-paper ring-1 ring-line">
             <div className="grid grid-cols-2 border-b border-line text-[13px] font-semibold uppercase tracking-[0.12em]">
               <div className="px-5 py-4 text-muted-ink sm:px-7">A day home alone</div>
               <div className="bg-navy px-5 py-4 text-sun sm:px-7">A day at Risho&apos;s</div>
@@ -62,7 +62,7 @@ export function NotACage() {
               </div>
             ))}
           </div>
-          <a href="#book" className="btn btn-navy mt-8">
+          <a href="#book" data-magnetic className="btn btn-navy mt-8">
             Book a free visit
           </a>
         </div>
@@ -88,7 +88,7 @@ export function ThePlace() {
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <p className="eyebrow text-navy">The place</p>
-          <h2 id="place-title" className="h2 mt-4">
+          <h2 id="place-title" data-split className="h2 mt-4">
             Close to the city, surrounded by farms.
           </h2>
           <p className="lede mt-6">
@@ -106,7 +106,7 @@ export function ThePlace() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7">
-          <div className="photo-frame row-span-2 aspect-[3/4] h-full">
+          <div data-clip className="photo-frame row-span-2 aspect-[3/4] h-full">
             <Image
               src={entrance}
               alt="The entrance walkway with green turf, white picket fences and a red tiled roof"
@@ -116,7 +116,7 @@ export function ThePlace() {
               className="object-cover"
             />
           </div>
-          <div className="photo-frame aspect-square">
+          <div data-clip className="photo-frame aspect-square">
             <Image
               src={sideLawn}
               alt="A side lawn lined with plants, lanterns and tall coconut palms"
@@ -126,7 +126,7 @@ export function ThePlace() {
               className="object-cover"
             />
           </div>
-          <div className="photo-frame aspect-square">
+          <div data-clip className="photo-frame aspect-square">
             <Image
               src={kennel}
               alt="The bright kennel hall with a skylight and rows of individual suites"
@@ -153,13 +153,13 @@ export function Services() {
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="eyebrow text-sun">What we do</p>
-            <h2 id="services-title" className="mt-4 text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.04] font-medium">
+            <h2 id="services-title" data-split className="mt-4 text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.04] font-medium">
               Everything your pet needs, under one roof.
             </h2>
           </div>
         </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
+        <div data-rise className="mt-12 grid gap-4 md:grid-cols-2">
           {lead.map((s) => (
             <a
               key={s.id}
@@ -199,7 +199,7 @@ export function People() {
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <p className="eyebrow text-navy">The people</p>
-          <h2 id="people-title" className="h2 mt-4">
+          <h2 id="people-title" data-split className="h2 mt-4">
             The same faces, every single day.
           </h2>
           <p className="lede mt-6">
@@ -220,7 +220,7 @@ export function People() {
             { img: vet, alt: `${business.vet}, the in-house vet, smiling in scrubs with a stethoscope`, name: business.vet, role: "In-house vet, on site 24/7" },
           ].map((p) => (
             <figure key={p.name}>
-              <div className="photo-frame aspect-[4/5]">
+              <div data-clip className="photo-frame aspect-[4/5]">
                 <Image src={p.img} alt={p.alt} fill placeholder="blur" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
               </div>
               <div className="mt-4">
@@ -243,11 +243,11 @@ export function Safety() {
       <div className="wrap">
         <div className="max-w-3xl">
           <p className="eyebrow text-navy">Safety</p>
-          <h2 id="safety-title" className="h2 mt-4">
+          <h2 id="safety-title" data-split className="h2 mt-4">
             Six promises. Check every one at your visit.
           </h2>
         </div>
-        <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ol data-rise className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {safety.map((s, i) => (
             <li key={s.title} className="border-t-2 border-navy pt-6">
               <span className="font-display text-[15px] font-semibold text-navy/60">0{i + 1}</span>
@@ -270,7 +270,7 @@ export function Reviews() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow text-navy">Reviews</p>
-            <h2 id="reviews-title" className="h2 mt-4">
+            <h2 id="reviews-title" data-split className="h2 mt-4">
               Rated {business.rating.value.toFixed(1)} on Google by {business.rating.count} pet parents.
             </h2>
           </div>
@@ -279,7 +279,7 @@ export function Reviews() {
           </a>
         </div>
 
-        <ul className="mt-12 columns-1 gap-4 md:columns-2 lg:columns-3">
+        <ul data-rise className="mt-12 columns-1 gap-4 md:columns-2 lg:columns-3">
           {reviews.map((r) => (
             <li key={r.name} className="mb-4 break-inside-avoid rounded-2xl bg-paper p-7 ring-1 ring-line">
               <div className="flex gap-0.5 text-sun-deep" aria-label="5 out of 5 stars">
