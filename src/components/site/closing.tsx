@@ -136,7 +136,7 @@ export function FindUs() {
             </p>
             <p className="flex gap-3">
               <MessageCircle className="mt-1 size-5 shrink-0 text-navy" aria-hidden />
-              <span>Open for visits 24 hours, every day</span>
+              <span>Open for visits</span>
             </p>
           </address>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
