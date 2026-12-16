@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { ArrowDown, Star } from "lucide-react";
+import { ArrowDown, PawPrint, Star, Stethoscope, Waves } from "lucide-react";
 import pool from "@/assets/photos/pool-and-lawn.webp";
+import vet from "@/assets/photos/vet-dr-poornima.webp";
 import { business } from "@/content/site";
 import { PawTrail } from "@/components/motion/paw-trail";
 
@@ -33,68 +34,91 @@ export function Hero() {
       </div>
       <PawTrail targetId="top" />
 
-      <div className="wrap relative z-[2] flex h-full flex-col justify-end pb-10 lg:pb-14">
-        <div className="grid items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+      <div className="wrap relative z-[2] flex h-full flex-col justify-end pb-8 lg:pb-12">
+        <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7 xl:col-span-8">
             <a
               data-hero-in="1"
               href={business.googleReviewsUrl}
               target="_blank"
               rel="noopener"
-              className="group inline-flex min-h-11 items-center gap-2 text-[14px] font-medium text-white/90"
+              className="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-white/10 py-1.5 pr-4 pl-1.5 text-[13.5px] font-medium text-white ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-white/15"
             >
+              <span className="flex size-8 items-center justify-center rounded-full bg-white" aria-hidden>
+                <svg viewBox="0 0 24 24" className="size-4">
+                  <path fill="#4285F4" d="M23.5 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45a5.52 5.52 0 0 1-2.4 3.62v3h3.87c2.27-2.09 3.58-5.17 3.58-8.65Z" />
+                  <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.9l-3.87-3c-1.08.72-2.45 1.15-4.08 1.15-3.13 0-5.79-2.11-6.74-4.96h-4v3.1A12 12 0 0 0 12 24Z" />
+                  <path fill="#FBBC05" d="M5.26 14.29a7.2 7.2 0 0 1 0-4.58v-3.1h-4a12 12 0 0 0 0 10.78l4-3.1Z" />
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.43-3.43A11.97 11.97 0 0 0 1.26 6.61l4 3.1C6.21 6.86 8.87 4.75 12 4.75Z" />
+                </svg>
+              </span>
               <span className="flex gap-0.5 text-sun" aria-hidden>
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
-                    className="size-4 fill-current transition-transform duration-300 group-hover:-translate-y-0.5"
+                    className="size-3.5 fill-current transition-transform duration-300 group-hover:-translate-y-0.5"
+                    strokeWidth={0}
                     style={{ transitionDelay: `${i * 40}ms` }}
                   />
                 ))}
               </span>
-              <span className="link-draw">
-                {business.rating.value.toFixed(1)} on Google · {business.rating.count} reviews
+              <span>
+                <b className="font-semibold">{business.rating.value.toFixed(1)}</b> from {business.rating.count} Google reviews
               </span>
             </a>
 
             <h1
               id="hero-title"
               data-hero-title
-              className="mt-2 text-[clamp(2.6rem,6.4vw,6rem)] leading-[0.95] font-medium tracking-[-0.015em] [text-wrap:balance]"
+              className="mt-5 text-[clamp(2.5rem,5.6vw,5.4rem)] leading-[0.98] font-medium tracking-[-0.02em] [text-wrap:balance] [text-shadow:0_2px_30px_rgb(0_0_0/0.25)]"
             >
               Pet boarding in Kengeri with a pool, a lawn and <em className="shimmer italic">a vet on site.</em>
             </h1>
           </div>
 
-          <div className="lg:col-span-4 lg:pb-2">
-            <p data-hero-in="2" className="max-w-[26rem] text-[16.5px] leading-relaxed text-white/85">
-              Days on the grass and in the water, nights in a suite of their own, never a cage. Our vet,{" "}
-              {business.vet}, is here 24/7. The visit is free.
-            </p>
-            <div data-hero-in="3" className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a href="#book" data-magnetic className="btn btn-sun px-7 text-[16px]">
-                Book a free visit
-              </a>
-              <a href="#why" data-magnetic className="btn btn-glass">
-                Look around
-                <ArrowDown className="size-4" aria-hidden />
-              </a>
+          {/* The offer, on frosted glass */}
+          <div className="lg:col-span-5 xl:col-span-4">
+            <div data-hero-in="2" className="rounded-[26px] bg-[rgb(10_14_30/0.42)] p-5 ring-1 ring-white/15 backdrop-blur-xl sm:p-6">
+              <div className="flex items-center gap-3">
+                <span className="relative size-12 shrink-0">
+                  <Image src={vet} alt="" fill sizes="48px" className="rounded-full object-cover object-top ring-2 ring-sun" />
+                  <span className="absolute -right-0.5 -bottom-0.5 size-3.5 rounded-full bg-emerald-400 ring-2 ring-[#151b33]" aria-hidden />
+                </span>
+                <div className="leading-tight">
+                  <p className="text-[15px] font-semibold">{business.vet}</p>
+                  <p className="text-[13px] text-white/70">Our vet, on site 24/7</p>
+                </div>
+              </div>
+              <p className="mt-4 text-[15.5px] leading-relaxed text-white/85">
+                Days on the grass and in the water, nights in a suite of their own, never a cage. The visit is free.
+              </p>
+              <div data-hero-in="3" className="mt-5 flex flex-col gap-3 sm:flex-row">
+                <a href="#book" data-magnetic className="btn btn-sun flex-1 justify-center px-6 text-[16px]">
+                  Book a free visit
+                </a>
+                <a href="#why" data-magnetic className="btn btn-glass hidden justify-center sm:inline-flex">
+                  Look around
+                  <ArrowDown className="size-4" aria-hidden />
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        <dl
-          data-hero-in="4"
-          className="mt-8 hidden grid-cols-3 gap-6 border-t border-white/20 pt-5 sm:grid lg:mt-12"
-        >
-          {[
-            ["24/7", "vet on site"],
-            ["Pool", "and a big lawn"],
-            ["Dogs & cats", "in separate spaces"],
-          ].map(([k, v]) => (
-            <div key={v} className="flex items-baseline gap-3">
+        <dl data-hero-in="4" className="mt-6 hidden grid-cols-3 gap-3 sm:grid lg:mt-8">
+          {(
+            [
+              [Stethoscope, "24/7", "vet on site"],
+              [Waves, "Pool", "and a big lawn"],
+              [PawPrint, "Dogs & cats", "in separate spaces"],
+            ] as const
+          ).map(([Icon, k, v]) => (
+            <div key={v} className="flex items-center gap-3 rounded-2xl bg-white/[0.07] px-4 py-3 ring-1 ring-white/12 backdrop-blur-md">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sun text-navy-deep">
+                <Icon className="size-[18px]" aria-hidden />
+              </span>
               <dt className="sr-only">{v}</dt>
-              <dd className="font-display text-[clamp(1.2rem,2vw,1.6rem)] leading-tight text-white">{k}</dd>
+              <dd className="font-display text-[clamp(1.1rem,1.6vw,1.4rem)] leading-tight text-white">{k}</dd>
               <dd className="text-[13.5px] text-white/70">{v}</dd>
             </div>
           ))}
