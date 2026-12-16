@@ -3,7 +3,6 @@ import { ArrowUpRight, Star } from "lucide-react";
 import entrance from "@/assets/photos/entrance-lawn.webp";
 import sideLawn from "@/assets/photos/side-lawn-palms.webp";
 import kennel from "@/assets/photos/kennel-hall.webp";
-import founder from "@/assets/photos/owner-with-frenchie.webp";
 import vet from "@/assets/photos/vet-dr-poornima.webp";
 import pool from "@/assets/photos/pool-and-lawn.webp";
 import playYard from "@/assets/photos/play-yard-mural.webp";
@@ -78,7 +77,7 @@ export function People() {
     <section id="people" aria-labelledby="people-title" className="section on-photo">
       <SectionPhoto src={playYard} position="50% 30%" />
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-6">
           <p className="eyebrow text-navy">The people</p>
           <h2 id="people-title" className="h2 mt-4">
             The same faces, every single day.
@@ -95,22 +94,22 @@ export function People() {
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
-          {[
-            { img: founder, alt: "Risho's founder holding a white French bulldog puppy", name: "Founder", role: "Risho's Paw Lounge" },
-            { img: vet, alt: `${business.vet}, the in-house vet, smiling in scrubs with a stethoscope`, name: business.vet, role: "In-house vet, on site 24/7" },
-          ].map((p) => (
-            <figure key={p.name}>
-              <div className="photo-frame aspect-[4/5]">
-                <Image src={p.img} alt={p.alt} fill placeholder="blur" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-              </div>
-              <div className="mt-4">
-                <p className="font-display text-[22px] font-medium text-navy-deep">{p.name}</p>
-                <p className="mt-1 text-[15px] text-muted-ink">{p.role}</p>
-              </div>
-            </figure>
-          ))}
-        </div>
+        <figure className="lg:col-span-4 lg:col-start-9">
+          <div className="photo-frame aspect-[4/5]">
+            <Image
+              src={vet}
+              alt={`${business.vet}, the in-house vet, smiling in scrubs with a stethoscope`}
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 32vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="mt-4">
+            <p className="font-display text-[22px] font-medium text-navy-deep">{business.vet}</p>
+            <p className="mt-1 text-[15px] text-muted-ink">In-house vet, on site 24/7</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
@@ -148,7 +147,7 @@ export function Safety() {
 export function Reviews() {
   return (
     <section id="reviews" aria-labelledby="reviews-title" className="section on-photo">
-      <SectionPhoto src={founder} position="50% 35%" />
+      <SectionPhoto src={sideLawn} position="50% 70%" />
       <div className="wrap">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
