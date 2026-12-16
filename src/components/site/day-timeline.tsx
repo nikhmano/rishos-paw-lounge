@@ -137,10 +137,20 @@ export function DayTimeline() {
               <p className="text-[13px] font-semibold tracking-[0.12em] text-navy/60 uppercase">
                 At {clock(mins ?? Math.round(hourOf(day[active].time) * 60))}, your baby is probably at
               </p>
-              <p key={active} className="day-pop mt-1 font-display text-[24px] leading-tight font-medium text-navy-deep">
-                {day[active].title}
-              </p>
-              <p className="mt-1 text-[15px] leading-relaxed text-muted-ink">{day[active].body}</p>
+              {/* Every answer sits in the same cell, so the box is always as tall as the longest one. */}
+              <div className="mt-1 grid">
+                {day.map((d, i) => (
+                  <div
+                    key={d.time}
+                    aria-hidden={i !== active}
+                    className="col-start-1 row-start-1 transition-opacity duration-300 ease-out"
+                    style={{ opacity: i === active ? 1 : 0 }}
+                  >
+                    <p className="font-display text-[24px] leading-tight font-medium text-navy-deep">{d.title}</p>
+                    <p className="mt-1 text-[15px] leading-relaxed text-muted-ink">{d.body}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
