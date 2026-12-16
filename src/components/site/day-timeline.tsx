@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { day } from "@/content/site";
 import Image from "next/image";
+import { SunMoon } from "lucide-react";
 import entrance from "@/assets/photos/entrance-lawn.webp";
 import lawn from "@/assets/photos/side-lawn-palms.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
@@ -141,8 +142,9 @@ export function DayTimeline() {
                 type="button"
                 onClick={thisTimeTomorrow}
                 aria-pressed={tomorrow}
-                className="btn btn-navy h-11 px-4 text-[14px]"
+                className="btn-tomorrow group"
               >
+                <SunMoon className="size-4 transition-transform duration-500 group-hover:rotate-180" strokeWidth={2.2} aria-hidden />
                 This time tomorrow
               </button>
             </div>

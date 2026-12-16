@@ -794,3 +794,65 @@ html.m:not(.m-live) [data-hero-title] {
 .lantern {
   box-shadow: 0 0 10px 4px rgb(255 214 120 / 0.75), 0 0 28px 10px rgb(255 190 90 / 0.35);
 }
+/* "This time tomorrow": night to sunset to sun, like the day slider */
+.btn-tomorrow {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  overflow: hidden;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgb(18 28 74 / 0.45);
+  background: linear-gradient(110deg, #121c4a 0%, #2b3f9e 30%, #c2577a 58%, #f08a5d 76%, #f6c11d 100%);
+  background-size: 135% 100%;
+  background-position: 0% 50%;
+  box-shadow:
+    0 8px 20px -8px rgb(240 138 93 / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.25);
+  transition:
+    background-position 0.8s cubic-bezier(0.3, 0.7, 0.2, 1),
+    transform 0.25s cubic-bezier(0.3, 0.7, 0.2, 1),
+    box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.btn-tomorrow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.btn-tomorrow:hover {
+  background-position: 100% 50%;
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 26px -8px rgb(246 193 29 / 0.75),
+    inset 0 1px 0 rgb(255 255 255 / 0.3);
+}
+.btn-tomorrow:hover::after {
+  transform: translateX(120%);
+}
+.btn-tomorrow:active {
+  transform: translateY(1px) scale(0.98);
+}
+.btn-tomorrow:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 3px;
+}
+.btn-tomorrow[aria-pressed="true"] {
+  background-position: 100% 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-tomorrow,
+  .btn-tomorrow::after {
+    transition: none;
+  }
+}
