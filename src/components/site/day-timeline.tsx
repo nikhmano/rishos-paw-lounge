@@ -20,6 +20,18 @@ const W = 400;
 const H = 260;
 const HORIZON = 206;
 
+/** The step of the routine a pet is in at a given minute of the day. Before the morning walk: still lights out. */
+function stepAt(m: number) {
+  let found = day.length - 1;
+  day.forEach((d, i) => {
+    if (hourOf(d.time) * 60 <= m) found = i;
+  });
+  return found;
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const clock = (m: number) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+
 function hourOf(t: string) {
   const [h, m] = t.split(":").map(Number);
   return h + m / 60;
@@ -33,7 +45,9 @@ function sunAt(h: number) {
 
 /** A day here: a sky the sun crosses, one stop per step. Hover or tap a time to move it there. */
 export function DayTimeline() {
-  const [active, setActive] = useState(0);
+  const [step, setStep] = useState(0);
+  // A time the visitor typed or dragged to, in minutes after midnight; null when they picked a step.
+  const [mins, setMins] = useState<number | null>(null);
   const touched = useRef(false);
   const box = useRef<HTMLElement>(null);
 
@@ -46,7 +60,7 @@ export function DayTimeline() {
       if (e.isIntersecting && !touched.current) {
         timer = window.setInterval(() => {
           if (touched.current) return window.clearInterval(timer);
-          setActive((a) => (a + 1) % day.length);
+          setStep((a) => (a + 1) % day.length);
         }, 3200);
       }
     });
@@ -59,13 +73,20 @@ export function DayTimeline() {
 
   const pick = (i: number) => {
     touched.current = true;
-    setActive(i);
+    setMins(null);
+    setStep(i);
   };
 
-  const h = hourOf(day[active].time);
-  const night = h >= 21;
-  const sun = sunAt(Math.min(h, 20));
-  const dusk = h >= 19;
+  const choose = (m: number) => {
+    touched.current = true;
+    setMins(((m % 1440) + 1440) % 1440);
+  };
+
+  const active = mins === null ? step : stepAt(mins);
+  const h = mins === null ? hourOf(day[active].time) : mins / 60;
+  const night = h >= 21 || h < 6.25;
+  const sun = sunAt(Math.min(Math.max(h, 6), 20));
+  const dusk = h >= 19 || h < 6.25;
   const nap = day[active].title.toLowerCase().includes("nap") || night;
 
   return (
@@ -196,9 +217,52 @@ export function DayTimeline() {
               {/* What's happening now */}
               <div className="absolute top-4 left-4 flex items-baseline gap-3 rounded-full bg-white/85 px-4 py-2 text-navy-deep backdrop-blur-sm">
                 <span key={active} className="day-pop font-display text-[22px] leading-none font-semibold tabular-nums">
-                  {day[active].time}
+                  {mins === null ? day[active].time : clock(mins)}
                 </span>
                 <span className="text-[13px] font-medium">{day[active].title}</span>
+              </div>
+            </div>
+
+            {/* Any time of day */}
+            <div className="mt-4 rounded-[18px] bg-white/85 p-4 text-navy-deep ring-1 ring-navy/10 backdrop-blur-sm sm:p-5">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <label htmlFor="day-time" className="text-[15px] font-semibold">
+                  Pick any time:
+                </label>
+                <input
+                  id="day-time"
+                  type="time"
+                  value={clock(mins ?? Math.round(hourOf(day[active].time) * 60))}
+                  onChange={(e) => {
+                    const [hh, mm] = e.target.value.split(":").map(Number);
+                    if (!Number.isNaN(hh)) choose(hh * 60 + (mm || 0));
+                  }}
+                  className="h-11 rounded-full border border-navy/20 bg-cream px-4 font-display text-[20px] font-semibold tabular-nums text-navy-deep outline-none focus-visible:ring-2 focus-visible:ring-sun"
+                />
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={1430}
+                step={10}
+                value={mins ?? Math.round(hourOf(day[active].time) * 60)}
+                onChange={(e) => choose(Number(e.target.value))}
+                aria-label="Drag through the day"
+                className="day-range mt-4 w-full"
+              />
+              <div className="mt-1 flex justify-between text-[11px] font-semibold tracking-[0.15em] text-navy/50 uppercase" aria-hidden>
+                <span>Midnight</span>
+                <span>Noon</span>
+                <span>Midnight</span>
+              </div>
+              <div className="mt-4 border-t border-dashed border-navy/20 pt-4" aria-live="polite">
+                <p className="text-[13px] font-semibold tracking-[0.12em] text-navy/60 uppercase">
+                  At {clock(mins ?? Math.round(hourOf(day[active].time) * 60))}, your baby is probably at
+                </p>
+                <p key={active} className="day-pop mt-1 font-display text-[24px] leading-tight font-medium text-navy-deep">
+                  {day[active].title}
+                </p>
+                <p className="mt-1 text-[15px] leading-relaxed text-muted-ink">{day[active].body}</p>
               </div>
             </div>
           </div>
