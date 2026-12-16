@@ -503,14 +503,16 @@ html.m:not(.m-live) [data-hero-title] {
 }
 
 /* ---------- Sections on a lounge photo (SectionPhoto) ----------
-   A dimmed photo under a dark ground, white text on top, like the hero. The light-page
-   colours inside are remapped here so each section keeps its own markup. Anything inside
-   `.on-light` (the booking form card) and anything on a sun chip keeps its own colours. */
+   The photo shows faintly through the section's own ground: cream on light sections,
+   navy on the two dark ones (`on-navy`). Fades out at both ends so sections run together. */
 .on-photo {
   position: relative;
   isolation: isolate;
-  background-color: #0b0d12;
-  color: #fff;
+  --photo-ground: var(--cream);
+  background-color: var(--photo-ground);
+}
+.on-photo.on-navy {
+  --photo-ground: var(--navy);
 }
 .section-photo {
   position: absolute;
@@ -520,72 +522,20 @@ html.m:not(.m-live) [data-hero-title] {
   pointer-events: none;
 }
 .section-photo img {
-  opacity: 0.3;
-  transform: scale(1.04);
+  opacity: 0.14;
 }
-/* Fade the photo into the dark at both ends so one section runs into the next. */
+.on-navy .section-photo img {
+  opacity: 0.18;
+}
 .section-photo::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to bottom, #0b0d12 0%, rgb(11 13 18 / 0) 22%, rgb(11 13 18 / 0) 78%, #0b0d12 100%),
-    linear-gradient(to right, rgb(11 13 18 / 0.55), rgb(11 13 18 / 0) 60%);
-}
-
-.on-photo :is(.h2, .text-navy-deep, .text-ink):not(.on-light *, [class*="bg-sun"], [class*="bg-sun"] *) {
-  color: #fff;
-}
-.on-photo :is(.lede, .text-muted-ink):not(.on-light *, [data-track] *) {
-  color: rgb(255 255 255 / 0.74);
-}
-.on-photo :is(.text-muted-ink\/70, .text-muted-ink\/60):not(.on-light *) {
-  color: rgb(255 255 255 / 0.55);
-}
-.on-photo .text-navy:not(.on-light *) {
-  color: var(--sun);
-}
-.on-photo .text-navy\/60:not(.on-light *) {
-  color: rgb(246 193 29 / 0.75);
-}
-.on-photo :is(.border-line, .divide-line > *):not(.on-light *) {
-  border-color: rgb(255 255 255 / 0.16);
-}
-.on-photo .border-navy:not(.on-light *) {
-  border-color: rgb(255 255 255 / 0.55);
-}
-.on-photo .bg-line:not(.on-light *) {
-  background-color: rgb(255 255 255 / 0.2);
-}
-.on-photo .ring-line:not(.on-light *) {
-  --tw-ring-color: rgb(255 255 255 / 0.14);
-}
-.on-photo :is(.bg-paper, .bg-sand):not(.on-light *) {
-  background-color: rgb(255 255 255 / 0.07);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  backdrop-filter: blur(14px) saturate(1.3);
-}
-.on-photo .btn-navy:not(.on-light *) {
-  background: var(--sun);
-  color: var(--navy-deep);
-  box-shadow: inset 0 -2px 0 var(--sun-deep);
-}
-.on-photo .btn-navy:not(.on-light *):hover {
-  background: #ffcd34;
-}
-.on-photo .btn-ghost.text-navy:not(.on-light *) {
-  color: #fff;
-}
-/* The home / Risho's toggle on a photo: dim when off, white or sun when on. */
-.on-photo [data-track] [data-side] {
-  color: rgb(255 255 255 / 0.7);
-}
-.on-photo [data-track] [data-side]:hover {
-  color: #fff;
-}
-.on-photo [data-track][data-on="home"] [data-side="home"] {
-  color: #fff;
-}
-.on-photo [data-track][data-on="here"] [data-side="here"] {
-  color: var(--sun);
+  background: linear-gradient(
+    to bottom,
+    var(--photo-ground) 0%,
+    transparent 20%,
+    transparent 80%,
+    var(--photo-ground) 100%
+  );
 }

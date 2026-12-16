@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Check, Minus } from "lucide-react";
 import playYard from "@/assets/photos/play-yard-mural.webp";
@@ -11,7 +10,7 @@ import { business } from "@/content/site";
 import sideLawn from "@/assets/photos/side-lawn-palms.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 const rows = [
   ["Eight hours by the door, waiting", "Lawn, pool and play yard from morning till dinner"],
@@ -20,17 +19,15 @@ const rows = [
   ["You worry all day at work", "Photos on your WhatsApp every day"],
 ] as const;
 
-/**
- * "Why pet parents switch": the section holds on desktop while each row flips from a day
- * home alone to a day at Risho's, the toggle slides across and the count runs to 4.
- * Phones flip each row as it crosses the screen. Without motion, the Risho's side shows,
- * with the home-alone line kept small and struck through.
- */
 type Side = "home" | "here";
 
+/**
+ * "Why pet parents switch": four rows that start on a day home alone. A tapping hand points
+ * at "At Risho's"; a click flips the rows to a day here. Nothing moves with the scroll.
+ * Without JavaScript the Risho's side shows, with the home-alone line small and struck through.
+ */
 export function WhySwitch() {
   const root = useRef<HTMLElement>(null);
-  // Set by whichever layout is live: moves the section to one side when a toggle is pressed.
   const go = useRef<(side: Side) => void>(() => {});
   // The tapping-hand hint shows until the visitor has used the toggle once.
   const [touched, setTouched] = useState(false);
@@ -41,11 +38,11 @@ export function WhySwitch() {
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
       const q = gsap.utils.selector(root);
       const items = q<HTMLElement>("[data-row]");
       const tracks = q<HTMLElement>("[data-track]");
       const tallies = q<HTMLElement>("[data-tally]");
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       // Count the rows that have flipped, and point both toggles at the side most rows show.
       const sync = () => {
@@ -60,104 +57,39 @@ export function WhySwitch() {
         });
       };
 
-      // Put each row back on its home-alone face.
-      const toHome = () => {
-        items.forEach((row) => {
-          gsap.set(row.querySelector("[data-bg]"), { scaleX: 0 });
-          gsap.set(row.querySelector("[data-home]"), { yPercent: 0, opacity: 1 });
-          gsap.set(row.querySelector("[data-here]"), { yPercent: 105, opacity: 0 });
+      // Every row starts on its home-alone face.
+      items.forEach((row) => {
+        gsap.set(row.querySelector("[data-bg]"), { scaleX: 0 });
+        gsap.set(row.querySelector("[data-home]"), { yPercent: 0, opacity: 1 });
+        gsap.set(row.querySelector("[data-here]"), { yPercent: 105, opacity: 0 });
+      });
+      sync();
+
+      const flips = items.map((row) =>
+        gsap
+          .timeline({ paused: true, onUpdate: sync })
+          .to(row.querySelector("[data-bg]"), { scaleX: 1, ease: "power3.inOut", duration: 1 }, 0)
+          .to(row.querySelector("[data-home]"), { yPercent: -105, opacity: 0, ease: "power3.in", duration: 0.5 }, 0.1)
+          .to(row.querySelector("[data-here]"), { yPercent: 0, opacity: 1, ease: "power3.out", duration: 0.6 }, 0.45),
+      );
+
+      go.current = (side) => {
+        const to = side === "here" ? 1 : 0;
+        flips.forEach((t, i) => {
+          if (still) {
+            t.progress(to);
+            return;
+          }
+          gsap.to(t, {
+            progress: to,
+            duration: 0.8,
+            delay: (side === "here" ? i : flips.length - 1 - i) * 0.12,
+            ease: "power2.inOut",
+            overwrite: true,
+          });
         });
         sync();
       };
-      const flip = (row: HTMLElement) =>
-        gsap
-          .timeline()
-          .to(row.querySelector("[data-bg]"), { scaleX: 1, ease: "power3.inOut", duration: 1 }, 0)
-          .to(row.querySelector("[data-home]"), { yPercent: -105, opacity: 0, ease: "power3.in", duration: 0.5 }, 0.1)
-          .to(row.querySelector("[data-here]"), { yPercent: 0, opacity: 1, ease: "power3.out", duration: 0.6 }, 0.45);
-
-      mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
-        toHome();
-        const knob = q("[data-variant=wide] [data-knob]")[0] as HTMLElement;
-        const track = q("[data-variant=wide]")[0] as HTMLElement;
-        const travel = () => track.offsetWidth - knob.offsetWidth - 8;
-
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top top",
-            end: "+=220%",
-            pin: true,
-            scrub: 0.7,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-          // Follow the eased animation, not the raw scroll, so the count matches the rows.
-          onUpdate: sync,
-        });
-        items.forEach((row, i) => tl.add(flip(row), i * 1.1));
-        tl.to(knob, { x: travel, duration: tl.duration(), ease: "none" }, 0);
-        tl.fromTo(q("[data-photo] img"), { scale: 1.2 }, { scale: 1, duration: tl.duration() }, 0);
-
-        // A press scrolls through the held section, so the rows flip exactly as they do on scroll.
-        go.current = (side) => {
-          const st = tl.scrollTrigger;
-          if (!st) return;
-          const top = side === "here" ? st.end : st.start;
-          if (window.__lenis) window.__lenis.scrollTo(top, { duration: 1.8 });
-          else window.scrollTo({ top, behavior: "smooth" });
-        };
-      });
-
-      mm.add("(prefers-reduced-motion: no-preference) and (max-width: 1023px)", () => {
-        toHome();
-        const flips = items.map((row) => {
-          const t = flip(row).pause();
-          t.eventCallback("onUpdate", sync);
-          return t;
-        });
-        const triggers = items.map((row, i) =>
-          // Late on purpose: the toggle and its tapping hand get the screen first, and a row only
-          // flips by itself once it has nearly scrolled past without a tap.
-          ScrollTrigger.create({ trigger: row, start: "top 42%", end: "top 18%", scrub: 0.5, animation: flips[i] }),
-        );
-
-        // Once the visitor taps the toggle, it is theirs: the rows stop following the scroll.
-        go.current = (side) => {
-          triggers.forEach((st) => st.kill());
-          flips.forEach((t, i) =>
-            gsap.to(t, {
-              progress: side === "here" ? 1 : 0,
-              duration: 0.8,
-              delay: (side === "here" ? i : flips.length - 1 - i) * 0.12,
-              ease: "power2.inOut",
-              overwrite: true,
-            }),
-          );
-        };
-      });
-
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        // No scroll timeline here, so the wide knob is placed by hand.
-        const knob = q("[data-variant=wide] [data-knob]")[0] as HTMLElement;
-        const track = q("[data-variant=wide]")[0] as HTMLElement;
-        const place = () =>
-          gsap.set(knob, { x: track.dataset.on === "here" ? track.offsetWidth - knob.offsetWidth - 8 : 0 });
-        sync();
-        place();
-        go.current = (side) => {
-          items.forEach((row) => {
-            gsap.set(row.querySelector("[data-bg]"), { scaleX: side === "here" ? 1 : 0 });
-            gsap.set(row.querySelector("[data-home]"), { yPercent: 0, opacity: side === "here" ? 0 : 1 });
-            gsap.set(row.querySelector("[data-here]"), { yPercent: 0, opacity: side === "here" ? 1 : 0 });
-          });
-          sync();
-          place();
-        };
-      });
-
-      return () => mm.revert();
     },
     { scope: root },
   );
@@ -169,15 +101,14 @@ export function WhySwitch() {
     <section
       ref={root}
       id="why"
-      data-tone="dark"
       aria-labelledby="why-title"
-      className="on-photo flex items-center py-24 lg:min-h-[100svh] lg:py-0 lg:pt-20"
+      className="section on-photo"
     >
       <SectionPhoto src={sideLawn} position="50% 35%" />
       <div className="wrap grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <p className="eyebrow text-navy">Why pet parents switch</p>
-          <h2 id="why-title" data-split className="h2 mt-4">
+          <h2 id="why-title" className="h2 mt-4">
             Your flat is small. Our lawn isn&apos;t.
           </h2>
           <p className="lede mt-6">
@@ -189,7 +120,7 @@ export function WhySwitch() {
 
           <div
             data-photo
-            className="photo-frame mt-10 aspect-[16/9] lg:aspect-[16/8] [@media(min-width:1024px)_and_(max-height:860px)]:hidden"
+            className="photo-frame mt-10 aspect-[16/9] lg:aspect-[16/8]"
           >
             <Image
               src={playYard}
@@ -254,8 +185,8 @@ export function WhySwitch() {
 
 /**
  * The home / Risho's switch. Two copies sit in the page (beside the heading on desktop, above the
- * rows on phones); the section's script keeps both in step. On desktop the knob is moved by the
- * scroll timeline, on phones by CSS from data-on.
+ * rows on phones); the section's script keeps both in step. The knob slides by CSS from
+ * data-on.
  */
 function Toggle({
   variant,
@@ -285,9 +216,9 @@ function Toggle({
           aria-hidden
           className={`absolute top-1 left-1 h-12 rounded-full bg-navy shadow-[0_8px_20px_-8px_rgb(18_28_74/0.6)] ${
             variant === "wide"
-              ? "w-[146px]"
-              : "w-[116px] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-data-[on=here]:translate-x-[116px]"
-          }`}
+              ? "w-[146px] group-data-[on=here]:translate-x-[146px]"
+              : "w-[116px] group-data-[on=here]:translate-x-[116px]"
+          } transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]`}
         />
         {(
           [

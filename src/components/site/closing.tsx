@@ -17,7 +17,7 @@ const visitSteps = [
 
 export function BookVisit() {
   return (
-    <section id="book" data-tone="dark" aria-labelledby="book-title" className="section on-photo">
+    <section id="book" data-tone="dark" aria-labelledby="book-title" className="section on-photo on-navy text-white">
       <SectionPhoto src={pool} position="70% 60%" />
       {/* Phones: heading, form, then the steps. Desktop: heading and steps left, form right. */}
       <div className="wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-10">
@@ -73,7 +73,7 @@ const assistants = [
 
 export function AskAI() {
   return (
-    <section id="ask-ai" data-tone="dark" aria-labelledby="ask-title" className="section on-photo">
+    <section id="ask-ai" aria-labelledby="ask-title" className="section on-photo">
       <SectionPhoto src={entrance} position="50% 30%" />
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
@@ -131,7 +131,7 @@ export function AskAI() {
 export function FindUs() {
   const embed = `https://www.google.com/maps?q=${encodeURIComponent(`Risho's Paw Lounge, ${fullAddress}`)}&output=embed`;
   return (
-    <section id="find-us" data-tone="dark" aria-labelledby="find-title" className="section on-photo">
+    <section id="find-us" aria-labelledby="find-title" className="section on-photo">
       <SectionPhoto src={kennel} position="50% 70%" />
       <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">

@@ -23,12 +23,12 @@ const facilities = [
 
 export function ThePlace() {
   return (
-    <section id="the-place" data-tone="dark" aria-labelledby="place-title" className="section on-photo">
+    <section id="the-place" aria-labelledby="place-title" className="section on-photo">
       <SectionPhoto src={pool} position="30% 40%" />
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <p className="eyebrow text-navy">The place</p>
-          <h2 id="place-title" data-split className="h2 mt-4">
+          <h2 id="place-title" className="h2 mt-4">
             Close to the city, surrounded by farms.
           </h2>
           <p className="lede mt-6">
@@ -46,7 +46,7 @@ export function ThePlace() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7">
-          <div data-clip className="photo-frame row-span-2 aspect-[3/4] h-full">
+          <div className="photo-frame row-span-2 aspect-[3/4] h-full">
             <Image
               src={entrance}
               alt="The entrance walkway with green turf, white picket fences and a red tiled roof"
@@ -56,7 +56,7 @@ export function ThePlace() {
               className="object-cover"
             />
           </div>
-          <div data-clip className="photo-frame aspect-square">
+          <div className="photo-frame aspect-square">
             <Image
               src={sideLawn}
               alt="A side lawn lined with plants, lanterns and tall coconut palms"
@@ -66,7 +66,7 @@ export function ThePlace() {
               className="object-cover"
             />
           </div>
-          <div data-clip className="photo-frame aspect-square">
+          <div className="photo-frame aspect-square">
             <Image
               src={kennel}
               alt="The bright kennel hall with a skylight and rows of individual suites"
@@ -88,19 +88,19 @@ export function Services() {
   const lead = services.filter((s) => "lead" in s && s.lead);
   const rest = services.filter((s) => !("lead" in s && s.lead));
   return (
-    <section id="services" data-tone="dark" aria-labelledby="services-title" className="section on-photo">
+    <section id="services" data-tone="dark" aria-labelledby="services-title" className="section on-photo on-navy text-white">
       <SectionPhoto src={kennel} />
       <div className="wrap">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="eyebrow text-sun">What we do</p>
-            <h2 id="services-title" data-split className="mt-4 text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.04] font-medium">
+            <h2 id="services-title" className="mt-4 text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.04] font-medium">
               Everything your pet needs, under one roof.
             </h2>
           </div>
         </div>
 
-        <div data-rise className="mt-12 grid gap-4 md:grid-cols-2">
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
           {lead.map((s) => (
             <a
               key={s.id}
@@ -121,7 +121,7 @@ export function Services() {
 
         <ul className="mt-4 grid gap-px overflow-hidden rounded-2xl bg-white/12 ring-1 ring-white/12 sm:grid-cols-2 lg:grid-cols-5">
           {rest.map((s) => (
-            <li key={s.id} className="bg-[#0b0d12]/70 p-6">
+            <li key={s.id} className="bg-navy/85 p-6">
               <h3 className="font-display text-[19px] font-medium text-white">{s.name}</h3>
               <p className="mt-2 text-[14.5px] leading-relaxed text-white/65">{s.body}</p>
             </li>
@@ -136,12 +136,12 @@ export function Services() {
 
 export function People() {
   return (
-    <section id="people" data-tone="dark" aria-labelledby="people-title" className="section on-photo">
+    <section id="people" aria-labelledby="people-title" className="section on-photo">
       <SectionPhoto src={playYard} position="50% 30%" />
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <p className="eyebrow text-navy">The people</p>
-          <h2 id="people-title" data-split className="h2 mt-4">
+          <h2 id="people-title" className="h2 mt-4">
             The same faces, every single day.
           </h2>
           <p className="lede mt-6">
@@ -162,7 +162,7 @@ export function People() {
             { img: vet, alt: `${business.vet}, the in-house vet, smiling in scrubs with a stethoscope`, name: business.vet, role: "In-house vet, on site 24/7" },
           ].map((p) => (
             <figure key={p.name}>
-              <div data-clip className="photo-frame aspect-[4/5]">
+              <div className="photo-frame aspect-[4/5]">
                 <Image src={p.img} alt={p.alt} fill placeholder="blur" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
               </div>
               <div className="mt-4">
@@ -181,16 +181,16 @@ export function People() {
 
 export function Safety() {
   return (
-    <section id="safety" data-tone="dark" aria-labelledby="safety-title" className="section on-photo">
+    <section id="safety" aria-labelledby="safety-title" className="section on-photo">
       <SectionPhoto src={sideLawn} />
       <div className="wrap">
         <div className="max-w-3xl">
           <p className="eyebrow text-navy">Safety</p>
-          <h2 id="safety-title" data-split className="h2 mt-4">
+          <h2 id="safety-title" className="h2 mt-4">
             Six promises. Check every one at your visit.
           </h2>
         </div>
-        <ol data-rise className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {safety.map((s, i) => (
             <li key={s.title} className="border-t-2 border-navy pt-6">
               <span className="font-display text-[15px] font-semibold text-navy/60">0{i + 1}</span>
@@ -208,13 +208,13 @@ export function Safety() {
 
 export function Reviews() {
   return (
-    <section id="reviews" data-tone="dark" aria-labelledby="reviews-title" className="section on-photo">
+    <section id="reviews" aria-labelledby="reviews-title" className="section on-photo">
       <SectionPhoto src={founder} position="50% 35%" />
       <div className="wrap">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow text-navy">Reviews</p>
-            <h2 id="reviews-title" data-split className="h2 mt-4">
+            <h2 id="reviews-title" className="h2 mt-4">
               Rated {business.rating.value.toFixed(1)} on Google by {business.rating.count} pet parents.
             </h2>
           </div>
@@ -223,7 +223,7 @@ export function Reviews() {
           </a>
         </div>
 
-        <ul data-rise className="mt-12 columns-1 gap-4 md:columns-2 lg:columns-3">
+        <ul className="mt-12 columns-1 gap-4 md:columns-2 lg:columns-3">
           {reviews.map((r) => (
             <li key={r.name} className="mb-4 break-inside-avoid rounded-2xl bg-paper p-7 ring-1 ring-line">
               <div className="flex gap-0.5 text-sun-deep" aria-label="5 out of 5 stars">
