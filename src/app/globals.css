@@ -319,8 +319,14 @@ html.m:not(.m-live) [data-hero-photo] {
    italic overhangs room so the mask never trims them. Negative margins keep the layout. */
 [data-hero-title] > div,
 [data-split] > div {
-  padding: 0.04em 0.08em 0.16em 0 !important;
-  margin: -0.04em -0.08em -0.16em 0 !important;
+  padding: 0.16em 0.14em 0.22em 0.06em !important;
+  margin: -0.16em -0.14em -0.22em -0.06em !important;
+}
+/* background-clip: text paints only inside each word's box; widen the box so the
+   italic overhang and descenders keep the gradient instead of going see-through. */
+.shimmer * {
+  padding: 0.1em 0.1em 0.2em 0.04em;
+  margin: -0.1em -0.1em -0.2em -0.04em;
 }
 
 /* Magnetic buttons: GSAP owns transform, CSS keeps the colour transitions. */
