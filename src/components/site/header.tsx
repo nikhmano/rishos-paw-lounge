@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PawPrint } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -10,7 +11,8 @@ const links = [
   { href: "#a-day-here", label: "A day here" },
   { href: "#safety", label: "Safety" },
   { href: "#reviews", label: "Reviews" },
-  { href: "#ask-ai", label: "FAQ" },
+  { href: "/know-your-pet", label: "Know your pet" },
+  { href: "#ask-ai", label: "Questions" },
 ];
 
 /** What the island says while you're inside each section. */
@@ -52,6 +54,11 @@ export function Wordmark({ invert = false }: { invert?: boolean }) {
  */
 export function Header() {
   const reduce = useReducedMotion();
+  const pathname = usePathname();
+  const home = pathname === "/";
+  // In-page anchors point back to the long page when we're on another route.
+  const to = (href: string) => (href.startsWith("#") && !home ? `/${href}` : href);
+  const onGuides = pathname.startsWith("/know-your-pet");
   const [overHero, setOverHero] = useState(true);
   // Is the island floating over a dark band (hero photo, navy sections)? Sets its text colour.
   const [onDark, setOnDark] = useState(true);
@@ -122,7 +129,7 @@ export function Header() {
   }, []);
 
   const expanded = overHero || open;
-  const label = !overHero && section ? sectionLabels[section] : null;
+  const label = overHero ? null : section ? sectionLabels[section] : onGuides ? "Know your pet" : null;
   const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 340, damping: 34, mass: 0.85 };
   const fade = reduce ? { duration: 0 } : { duration: 0.22 };
 
@@ -148,8 +155,8 @@ export function Header() {
         <motion.a
           layout="position"
           transition={spring}
-          href="#top"
-          aria-label="Risho's Paw Lounge, back to top"
+          href={home ? "#top" : "/"}
+          aria-label={home ? "Risho's Paw Lounge, back to top" : "Risho's Paw Lounge, home"}
           className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-full pr-3"
         >
           <span className="flex size-[46px] items-center justify-center rounded-full bg-sun text-navy-deep">
@@ -195,15 +202,16 @@ export function Header() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1, transition: { duration: 0.25, delay: reduce ? 0 : 0.1 } }}
               exit={{ opacity: 0, transition: { duration: 0.08 } }}
-              className="mx-auto hidden items-center gap-1 lg:flex"
+              className="mx-auto hidden items-center gap-0.5 lg:flex"
             >
               {links.map((l) => (
                 <li key={l.href}>
                   <a
-                    href={l.href}
+                    href={to(l.href)}
+                    aria-current={l.href === "/know-your-pet" && onGuides ? "page" : undefined}
                     className={cn(
-                      "flex min-h-11 items-center rounded-full px-4 text-[14.5px] font-medium transition-colors",
-                      !overHero && section === l.href.slice(1)
+                      "flex min-h-11 items-center rounded-full px-3.5 text-[14.5px] font-medium whitespace-nowrap transition-colors",
+                      (!overHero && section === l.href.slice(1)) || (l.href === "/know-your-pet" && onGuides)
                         ? onDark
                           ? "bg-white/15"
                           : "bg-navy/10"
@@ -224,7 +232,7 @@ export function Header() {
         <motion.a
           layout="position"
           transition={spring}
-          href="#book"
+          href={to("#book")}
           className="btn btn-sun ml-auto hidden min-h-11 shrink-0 px-5 text-[14px] sm:inline-flex"
         >
           Book a free visit
