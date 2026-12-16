@@ -260,35 +260,6 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Loader: only on a first visit with motion allowed (set by the head script). */
-.loader {
-  display: none;
-}
-html.m-load .loader {
-  display: block;
-}
-html.m-load {
-  overflow: hidden;
-}
-/* Fail-safe if JavaScript never runs: the loader clears itself after 3 s. */
-html.m-load:not(.m-live) .loader {
-  animation: m-failsafe-hide 0.4s 3s forwards;
-}
-html.m-load:not(.m-live) {
-  animation: m-failsafe-scroll 0s 3s forwards;
-}
-@keyframes m-failsafe-hide {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-@keyframes m-failsafe-scroll {
-  to {
-    overflow: auto;
-  }
-}
-
 /* Hero pieces wait for the intro; shown anyway after 2.5 s if JavaScript never runs. */
 html.m [data-hero-in],
 html.m [data-hero-title] {

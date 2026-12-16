@@ -4,7 +4,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
-import { READY_EVENT } from "./loader";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
@@ -13,7 +12,7 @@ const $$ = <T extends Element = HTMLElement>(sel: string) => gsap.utils.toArray<
 /**
  * The page's motion layer. Components only tag elements with data attributes:
  *
- *   data-hero-in="n"   hero entrance, in order n, after the loader
+ *   data-hero-in="n"   hero entrance, in order n, on load
  *   data-hero-title    hero h1, split into masked words
  *   data-hero-photo    hero photo frame: full-bleed on load, frames itself on scroll
  *   data-split         heading: lines rise out of a mask on enter
@@ -48,7 +47,7 @@ export function Motion() {
           return;
         }
 
-        /* ---------- Hero entrance, after the loader ---------- */
+        /* ---------- Hero entrance, on load ---------- */
         const heroTitle = document.querySelector<HTMLElement>("[data-hero-title]");
         const heroPhoto = document.querySelector<HTMLElement>("[data-hero-photo]");
         const heroBits = $$("[data-hero-in]").sort(
@@ -87,9 +86,7 @@ export function Motion() {
             .fromTo("#top .wrap", { yPercent: 0, opacity: 1 }, { yPercent: -18, opacity: 0, ease: "none", immediateRender: false }, 0);
         }
 
-        const play = () => intro.play();
-        if (window.__rplReady) play();
-        else window.addEventListener(READY_EVENT, play, { once: true });
+        intro.play();
 
         /* ---------- Headings: lines rise out of a mask ---------- */
         $$("[data-split]").forEach((el) => {

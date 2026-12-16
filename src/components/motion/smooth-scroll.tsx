@@ -29,7 +29,6 @@ export function SmoothScroll() {
       smoothWheel: true,
     });
     window.__lenis = lenis;
-    if (document.documentElement.classList.contains("m-load")) lenis.stop();
 
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
