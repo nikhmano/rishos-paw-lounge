@@ -37,7 +37,23 @@ export function Services() {
           ))}
         </div>
 
-        <ul className="mt-14 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="relative mt-14 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+          {/* One rope for the whole row on desktop; each string hangs from it. */}
+          <svg
+            aria-hidden
+            viewBox="0 0 1000 20"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute -inset-x-4 top-0 hidden h-5 w-[calc(100%+2rem)] -translate-y-1 overflow-visible lg:block"
+          >
+            <path
+              d="M0 2 Q100 16 200 4 Q300 16 400 4 Q500 16 600 4 Q700 16 800 4 Q900 16 1000 2"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              vectorEffect="non-scaling-stroke"
+              className="text-white/50"
+            />
+          </svg>
           {rest.map((s, i) => (
             <LuggageTag key={s.id} id={s.id} name={s.name} body={s.body} tilt={TAG_TILTS[i % TAG_TILTS.length]} sun={i % 2 === 1} />
           ))}
@@ -188,26 +204,131 @@ function Field({ k, v, night }: { k: string; v: string; night: boolean }) {
 function LuggageTag({ id, name, body, tilt, sun }: { id: string; name: string; body: string; tilt: number; sun: boolean }) {
   const Icon = tagIcons[id] ?? PawPrint;
   return (
-    <li className="relative pt-7">
-      {/* The string, from above down to the tag's hole */}
-      <svg className="pointer-events-none absolute top-0 left-6 h-9 w-8 overflow-visible" viewBox="0 0 32 36" aria-hidden>
-        <path d="M2 0 C 2 14, 24 12, 14 34" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white/55" />
+    <li className="relative pt-9">
+      {/* The string, from the rope down to the tag's hole */}
+      <svg className="pointer-events-none absolute top-0 left-6 h-11 w-8 overflow-visible" viewBox="0 0 32 44" aria-hidden>
+        <path d="M6 0 C 6 16, 22 18, 14 42" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white/60" />
       </svg>
-      <div
-        className="tag-wrap h-full origin-top-left transition-transform duration-500 ease-[cubic-bezier(0.3,0.7,0.2,1)] hover:-translate-y-1 hover:rotate-0!"
-        style={{ rotate: `${tilt}deg` }}
-      >
-        <div className={`tag h-full px-5 pt-11 pb-6 ${sun ? "bg-sun" : "bg-cream"} text-navy-deep`}>
+      {/* Hangs from its hole: tilted at rest, swings when the pointer arrives. */}
+      <div className="tag-wrap group/tag relative h-full" style={{ rotate: `${tilt}deg`, transformOrigin: "38px 18px" }}>
+        <div
+          className={`tag relative h-full overflow-hidden px-5 pt-11 ${
+            id === "vet" || id === "training" ? "pb-16" : "pb-6"
+          } ${sun ? "bg-sun" : "bg-cream"} text-navy-deep`}
+        >
+          <TagScene id={id} sun={sun} />
           <span
-            className={`flex size-10 items-center justify-center rounded-full ${sun ? "bg-navy text-sun" : "bg-sun text-navy-deep"}`}
+            className={`relative flex size-10 items-center justify-center rounded-full ${sun ? "bg-navy text-sun" : "bg-sun text-navy-deep"}`}
             aria-hidden
           >
             <Icon className="size-[18px]" strokeWidth={2.2} />
           </span>
-          <h3 className="mt-4 font-display text-[20px] leading-tight font-medium">{name}</h3>
-          <p className="mt-2 text-[14.5px] leading-relaxed text-navy-deep/70">{body}</p>
+          <h3 className="relative mt-4 font-display text-[20px] leading-tight font-medium">{name}</h3>
+          <p className="relative mt-2 text-[14.5px] leading-relaxed text-navy-deep/70">{body}</p>
         </div>
+        <TagTopper id={id} />
       </div>
     </li>
   );
+}
+
+/** Things that sit on or over a tag's edge, outside its clipped shape. */
+function TagTopper({ id }: { id: string }) {
+  if (id === "cats") {
+    // A cat sitting on the tag: head and ears over the top edge, tail down the side.
+    return (
+      <svg aria-hidden viewBox="0 0 120 120" className="pointer-events-none absolute -top-[46px] right-4 h-[120px] w-[120px]">
+        <path d="M96 62 C 118 66, 120 92, 106 112" fill="none" stroke="#121c4a" strokeWidth="7" strokeLinecap="round" />
+        <path d="M30 62 L36 22 L52 40 L68 40 L84 22 L90 62 Z" fill="#121c4a" />
+        <ellipse cx="60" cy="58" rx="32" ry="20" fill="#121c4a" />
+        <g className="cat-eyes" style={{ transformOrigin: "60px 52px" }}>
+          <ellipse cx="48" cy="52" rx="4.5" ry="5.5" fill="#f6c11d" />
+          <ellipse cx="72" cy="52" rx="4.5" ry="5.5" fill="#f6c11d" />
+          <ellipse cx="48" cy="52" rx="1.4" ry="4" fill="#121c4a" />
+          <ellipse cx="72" cy="52" rx="1.4" ry="4" fill="#121c4a" />
+        </g>
+        <path d="M57 62 L60 65 L63 62" fill="none" stroke="#f6c11d" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (id === "parties") {
+    // A party hat on the corner, with its bobble.
+    return (
+      <svg aria-hidden viewBox="0 0 60 70" className="party-hat pointer-events-none absolute -top-9 right-3 h-[70px] w-[60px]">
+        <path d="M30 8 L52 64 L8 64 Z" fill="#f6c11d" stroke="#121c4a" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M22 28 L38 28 M17 42 L43 42 M12 56 L48 56" stroke="#121c4a" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="30" cy="7" r="6" fill="#fff" stroke="#121c4a" strokeWidth="2" />
+      </svg>
+    );
+  }
+  return null;
+}
+
+/** A small scene inside the tag, behind the text. */
+function TagScene({ id, sun }: { id: string; sun: boolean }) {
+  const ink = sun ? "#121c4a" : "#1c2c6b";
+  if (id === "vet") {
+    // A heartbeat that keeps tracing across the tag.
+    return (
+      <svg aria-hidden viewBox="0 0 200 40" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-3 h-10 w-full opacity-35">
+        <path
+          className="heartbeat"
+          d="M0 22 H60 L70 22 L78 6 L88 36 L96 14 L102 22 H200"
+          fill="none"
+          stroke={ink}
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          pathLength={100}
+        />
+      </svg>
+    );
+  }
+  if (id === "training") {
+    // A tennis ball that bounces when the tag is hovered.
+    return (
+      <svg aria-hidden viewBox="0 0 40 40" className="tennis-ball pointer-events-none absolute right-4 bottom-4 size-9">
+        <circle cx="20" cy="20" r="17" fill="#d9e85a" stroke={ink} strokeWidth="1.6" />
+        <path d="M5 13 C 14 17, 14 23, 5 27 M35 13 C 26 17, 26 23, 35 27" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (id === "grooming") {
+    // Soap bubbles drifting up.
+    return (
+      <span aria-hidden className="pointer-events-none absolute inset-0">
+        {[
+          [78, 8, 0],
+          [64, 10, 1.4],
+          [86, 7, 2.6],
+          [72, 6, 3.6],
+        ].map(([x, size, delay], i) => (
+          <span
+            key={i}
+            className="bubble absolute bottom-0 rounded-full border border-white/90 bg-white/30"
+            style={{ left: `${x}%`, width: size * 2.6, height: size * 2.6, animationDelay: `${delay}s` }}
+          />
+        ))}
+      </span>
+    );
+  }
+  if (id === "parties") {
+    // Confetti scattered over the tag.
+    const bits = [
+      [12, 70, "#f6c11d", 20], [30, 84, "#1c2c6b", -30], [52, 76, "#e2554f", 45], [70, 88, "#1c2c6b", 10],
+      [84, 72, "#f6c11d", -15], [62, 64, "#e2554f", 60], [22, 92, "#e2554f", -50], [90, 90, "#1c2c6b", 35],
+    ] as const;
+    return (
+      <span aria-hidden className="pointer-events-none absolute inset-0">
+        {bits.map(([x, y, c, r], i) => (
+          <span
+            key={i}
+            className="absolute h-2 w-1 rounded-[1px]"
+            style={{ left: `${x}%`, top: `${y}%`, background: c, rotate: `${r}deg` }}
+          />
+        ))}
+      </span>
+    );
+  }
+  return null;
 }
