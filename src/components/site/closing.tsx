@@ -64,6 +64,18 @@ export function BookVisit() {
 
 /* ---------- Ask your favourite AI ---------- */
 
+/** Official logos (LobeHub icons, MIT), shown as the assistants the prompt works in. */
+const aiLogos = [
+  { name: "ChatGPT", file: "openai" },
+  { name: "Claude", file: "claude-color" },
+  { name: "Gemini", file: "gemini-color" },
+  { name: "Perplexity", file: "perplexity-color" },
+  { name: "Grok", file: "grok" },
+  { name: "Copilot", file: "copilot-color" },
+  { name: "DeepSeek", file: "deepseek-color" },
+  { name: "Meta AI", file: "meta-color" },
+];
+
 export function AskAI() {
   return (
     <section id="ask-ai" aria-labelledby="ask-title" className="section on-photo">
@@ -77,6 +89,17 @@ export function AskAI() {
           Copy one prompt into ChatGPT, Claude, Gemini or any assistant. It answers like our front desk, from our real
           facts, and gives you our number for anything it doesn&apos;t know.
         </p>
+        <ul className="mt-10 flex max-w-3xl flex-wrap justify-center gap-x-5 gap-y-6" aria-label="Works with">
+          {aiLogos.map((a) => (
+            <li key={a.name} className="group flex w-[72px] flex-col items-center gap-2">
+              <span className="flex size-14 items-center justify-center rounded-2xl bg-white shadow-[0_10px_24px_-14px_rgb(18_28_74/0.5)] ring-1 ring-navy/10 transition-transform duration-300 ease-[cubic-bezier(0.3,0.7,0.2,1)] group-hover:-translate-y-1">
+                {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG logos */}
+                <img src={`/ai-logos/${a.file}.svg`} alt="" width={28} height={28} className="size-7" />
+              </span>
+              <span className="text-[12.5px] font-medium text-navy-deep/75">{a.name}</span>
+            </li>
+          ))}
+        </ul>
         <div className="mt-10">
           <CopyPrompt />
         </div>
