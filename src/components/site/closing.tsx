@@ -1,4 +1,4 @@
-import { MapPin, MessageCircle, Phone } from "lucide-react";
+import { MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import { BookingForm } from "@/components/booking/booking-form";
 import { Wordmark } from "@/components/site/header";
 import pool from "@/assets/photos/pool-and-lawn.webp";
@@ -112,50 +112,81 @@ export function AskAI() {
 
 export function FindUs() {
   const embed = `https://www.google.com/maps?q=${encodeURIComponent(`Risho's Paw Lounge, ${fullAddress}`)}&output=embed`;
+  const tile =
+    "group flex items-center gap-4 rounded-2xl bg-white/90 p-4 ring-1 ring-navy/10 shadow-[0_12px_28px_-20px_rgb(18_28_74/0.6)] backdrop-blur-sm transition-transform duration-300 ease-[cubic-bezier(0.3,0.7,0.2,1)] hover:-translate-y-0.5";
   return (
-    <section id="find-us" aria-labelledby="find-title" className="section on-photo">
+    <section id="find-us" aria-labelledby="find-title" className="section on-photo lg:py-[clamp(3.5rem,9vh,8rem)]!">
       <SectionPhoto src={kennel} position="50% 70%" />
-      <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
+      <div className="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="min-w-0 lg:col-span-5">
           <p className="eyebrow text-navy">Find us</p>
           <h2 id="find-title" className="h2 mt-4">
             Doddabele, just off Kengeri.
           </h2>
-          <address className="mt-8 space-y-5 text-[17px] not-italic leading-relaxed text-ink">
-            <p className="flex gap-3">
-              <MapPin className="mt-1 size-5 shrink-0 text-navy" aria-hidden />
+
+          <address className="mt-8 not-italic">
+            <p className="flex gap-3 text-[17px] leading-relaxed text-navy-deep">
+              <MapPin className="mt-1 size-5 shrink-0 text-sun-deep" aria-hidden />
               <span>{fullAddress}</span>
             </p>
-            <p className="flex gap-3">
-              <Phone className="mt-1 size-5 shrink-0 text-navy" aria-hidden />
-              <span>
-                <a href={`tel:${business.phoneE164}`} className="link-draw">{business.phoneDisplay}</a>
-                <br />
-                <a href="tel:+918050569662" className="link-draw">{business.phoneAltDisplay}</a>
+            <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 text-[13.5px] font-semibold text-navy-deep ring-1 ring-navy/10">
+              <span className="relative flex size-2.5">
+                <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/70 motion-reduce:animate-none" />
+                <span className="relative size-2.5 rounded-full bg-emerald-500" />
               </span>
-            </p>
-            <p className="flex gap-3">
-              <MessageCircle className="mt-1 size-5 shrink-0 text-navy" aria-hidden />
-              <span>Open for visits</span>
+              Open for visits
+            </span>
+
+            <div className="mt-7 grid gap-3 sm:grid-cols-2">
+              <a href={`tel:${business.phoneE164}`} className={tile}>
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-navy text-sun">
+                  <Phone className="size-5" aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[12px] font-semibold tracking-[0.14em] text-navy/55 uppercase">Call</span>
+                  <span className="block font-semibold text-navy-deep tabular-nums">{business.phoneDisplay}</span>
+                </span>
+              </a>
+              <a href={whatsappLink("Hi Risho's, I'd like to know more about boarding.")} target="_blank" rel="noopener" className={tile}>
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#25d366] text-white">
+                  <MessageCircle className="size-5" aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[12px] font-semibold tracking-[0.14em] text-navy/55 uppercase">WhatsApp</span>
+                  <span className="block font-semibold text-navy-deep">Message us</span>
+                </span>
+              </a>
+            </div>
+            <p className="mt-3 text-[14px] text-muted-ink">
+              Or call <a href="tel:+918050569662" className="link-draw font-semibold text-navy-deep">{business.phoneAltDisplay}</a>
             </p>
           </address>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={business.googleMapsUrl} target="_blank" rel="noopener" className="btn btn-navy">
-              Get directions
-            </a>
-            <a href="#book" className="btn btn-ghost text-navy">
-              Book a free visit
-            </a>
-          </div>
+
+          <a href={business.googleMapsUrl} target="_blank" rel="noopener" className="btn-gradient mt-7 justify-center">
+            <Navigation className="size-4" aria-hidden />
+            Get directions
+          </a>
         </div>
-        <div className="overflow-hidden rounded-2xl ring-1 ring-line lg:col-span-7">
-          <iframe
-            title="Map showing Risho's Paw Lounge in Doddabele, Bengaluru"
-            src={embed}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="block aspect-[4/3] w-full border-0 lg:aspect-auto lg:h-full lg:min-h-[460px]"
-          />
+
+        {/* The map, framed */}
+        <div className="relative lg:col-span-7">
+          <div className="overflow-hidden rounded-[28px] bg-white p-2 shadow-[0_30px_70px_-30px_rgb(18_28_74/0.6)] ring-1 ring-navy/10">
+            <iframe
+              title="Map showing Risho's Paw Lounge in Doddabele, Bengaluru"
+              src={embed}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block aspect-[4/3] w-full rounded-[22px] border-0 [filter:saturate(0.85)_contrast(1.02)] lg:aspect-[5/4]"
+            />
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="text-[12px] font-semibold tracking-[0.16em] text-navy/55 uppercase">Close to</span>
+            {business.nearbySocieties.map((n) => (
+              <span key={n} className="rounded-full bg-white/85 px-3 py-1 text-[13px] font-medium text-navy-deep ring-1 ring-navy/10">
+                {n}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
