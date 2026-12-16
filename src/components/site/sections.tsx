@@ -5,6 +5,9 @@ import sideLawn from "@/assets/photos/side-lawn-palms.webp";
 import kennel from "@/assets/photos/kennel-hall.webp";
 import founder from "@/assets/photos/owner-with-frenchie.webp";
 import vet from "@/assets/photos/vet-dr-poornima.webp";
+import pool from "@/assets/photos/pool-and-lawn.webp";
+import playYard from "@/assets/photos/play-yard-mural.webp";
+import { SectionPhoto } from "@/components/site/section-photo";
 import { business, reviews, safety, services } from "@/content/site";
 
 /* ---------- The place ---------- */
@@ -20,7 +23,8 @@ const facilities = [
 
 export function ThePlace() {
   return (
-    <section id="the-place" aria-labelledby="place-title" className="section bg-sand">
+    <section id="the-place" data-tone="dark" aria-labelledby="place-title" className="section on-photo">
+      <SectionPhoto src={pool} position="30% 40%" />
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <p className="eyebrow text-navy">The place</p>
@@ -84,7 +88,8 @@ export function Services() {
   const lead = services.filter((s) => "lead" in s && s.lead);
   const rest = services.filter((s) => !("lead" in s && s.lead));
   return (
-    <section id="services" data-tone="dark" aria-labelledby="services-title" className="section bg-navy text-white">
+    <section id="services" data-tone="dark" aria-labelledby="services-title" className="section on-photo">
+      <SectionPhoto src={kennel} />
       <div className="wrap">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -116,7 +121,7 @@ export function Services() {
 
         <ul className="mt-4 grid gap-px overflow-hidden rounded-2xl bg-white/12 ring-1 ring-white/12 sm:grid-cols-2 lg:grid-cols-5">
           {rest.map((s) => (
-            <li key={s.id} className="bg-navy p-6">
+            <li key={s.id} className="bg-[#0b0d12]/70 p-6">
               <h3 className="font-display text-[19px] font-medium text-white">{s.name}</h3>
               <p className="mt-2 text-[14.5px] leading-relaxed text-white/65">{s.body}</p>
             </li>
@@ -131,7 +136,8 @@ export function Services() {
 
 export function People() {
   return (
-    <section id="people" aria-labelledby="people-title" className="section">
+    <section id="people" data-tone="dark" aria-labelledby="people-title" className="section on-photo">
+      <SectionPhoto src={playYard} position="50% 30%" />
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <p className="eyebrow text-navy">The people</p>
@@ -175,7 +181,8 @@ export function People() {
 
 export function Safety() {
   return (
-    <section id="safety" aria-labelledby="safety-title" className="section bg-sand">
+    <section id="safety" data-tone="dark" aria-labelledby="safety-title" className="section on-photo">
+      <SectionPhoto src={sideLawn} />
       <div className="wrap">
         <div className="max-w-3xl">
           <p className="eyebrow text-navy">Safety</p>
@@ -201,7 +208,8 @@ export function Safety() {
 
 export function Reviews() {
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="section">
+    <section id="reviews" data-tone="dark" aria-labelledby="reviews-title" className="section on-photo">
+      <SectionPhoto src={founder} position="50% 35%" />
       <div className="wrap">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">

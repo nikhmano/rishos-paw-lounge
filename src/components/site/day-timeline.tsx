@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { day } from "@/content/site";
 import { cn } from "@/lib/utils";
+import entrance from "@/assets/photos/entrance-lawn.webp";
+import { SectionPhoto } from "@/components/site/section-photo";
 
 /**
  * The page's moment: a large clock pinned on the left that changes as each
@@ -28,7 +30,8 @@ export function DayTimeline() {
   const current = day[active];
 
   return (
-    <section id="a-day-here" aria-labelledby="day-title" className="section">
+    <section id="a-day-here" data-tone="dark" aria-labelledby="day-title" className="section on-photo">
+      <SectionPhoto src={entrance} position="50% 60%" />
       <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+48px)]">

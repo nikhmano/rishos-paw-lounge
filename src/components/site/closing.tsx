@@ -1,6 +1,10 @@
 import { ArrowUpRight, MapPin, MessageCircle, Phone, Plus } from "lucide-react";
 import { BookingForm } from "@/components/booking/booking-form";
 import { Wordmark } from "@/components/site/header";
+import pool from "@/assets/photos/pool-and-lawn.webp";
+import entrance from "@/assets/photos/entrance-lawn.webp";
+import kennel from "@/assets/photos/kennel-hall.webp";
+import { SectionPhoto } from "@/components/site/section-photo";
 import { aiQuestion, business, faqs, fullAddress, whatsappLink } from "@/content/site";
 
 /* ---------- Book a visit ---------- */
@@ -13,7 +17,8 @@ const visitSteps = [
 
 export function BookVisit() {
   return (
-    <section id="book" data-tone="dark" aria-labelledby="book-title" className="section bg-navy text-white">
+    <section id="book" data-tone="dark" aria-labelledby="book-title" className="section on-photo">
+      <SectionPhoto src={pool} position="70% 60%" />
       {/* Phones: heading, form, then the steps. Desktop: heading and steps left, form right. */}
       <div className="wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-10">
         <div className="lg:col-span-5 lg:row-start-1">
@@ -22,7 +27,7 @@ export function BookVisit() {
             Come and see it first. The visit is on us.
           </h2>
         </div>
-        <div className="min-w-0 text-ink lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+        <div className="on-light min-w-0 text-ink lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
           <BookingForm page="home" />
         </div>
         <div className="lg:col-span-5 lg:row-start-2">
@@ -68,7 +73,8 @@ const assistants = [
 
 export function AskAI() {
   return (
-    <section id="ask-ai" aria-labelledby="ask-title" className="section">
+    <section id="ask-ai" data-tone="dark" aria-labelledby="ask-title" className="section on-photo">
+      <SectionPhoto src={entrance} position="50% 30%" />
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <p className="eyebrow text-navy">Questions</p>
@@ -125,7 +131,8 @@ export function AskAI() {
 export function FindUs() {
   const embed = `https://www.google.com/maps?q=${encodeURIComponent(`Risho's Paw Lounge, ${fullAddress}`)}&output=embed`;
   return (
-    <section id="find-us" aria-labelledby="find-title" className="section bg-sand">
+    <section id="find-us" data-tone="dark" aria-labelledby="find-title" className="section on-photo">
+      <SectionPhoto src={kennel} position="50% 70%" />
       <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <p className="eyebrow text-navy">Find us</p>

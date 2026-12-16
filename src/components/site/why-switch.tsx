@@ -8,6 +8,8 @@ import { useGSAP } from "@gsap/react";
 import { Check, Minus } from "lucide-react";
 import playYard from "@/assets/photos/play-yard-mural.webp";
 import { business } from "@/content/site";
+import sideLawn from "@/assets/photos/side-lawn-palms.webp";
+import { SectionPhoto } from "@/components/site/section-photo";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -167,9 +169,11 @@ export function WhySwitch() {
     <section
       ref={root}
       id="why"
+      data-tone="dark"
       aria-labelledby="why-title"
-      className="relative flex items-center bg-cream py-24 lg:min-h-[100svh] lg:py-0 lg:pt-20"
+      className="on-photo flex items-center py-24 lg:min-h-[100svh] lg:py-0 lg:pt-20"
     >
+      <SectionPhoto src={sideLawn} position="50% 35%" />
       <div className="wrap grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <p className="eyebrow text-navy">Why pet parents switch</p>
