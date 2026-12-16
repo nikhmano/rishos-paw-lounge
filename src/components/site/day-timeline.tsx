@@ -92,7 +92,7 @@ export function DayTimeline() {
   return (
     <section ref={box} id="a-day-here" aria-labelledby="day-title" className="section on-photo lg:py-[clamp(3.5rem,9vh,8rem)]!">
       <SectionPhoto src={entrance} position="50% 60%" />
-      <div className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <p className="eyebrow text-navy">A day here</p>
           <h2 id="day-title" className="h2 mt-4">
@@ -156,10 +156,15 @@ export function DayTimeline() {
         </div>
 
         {/* The sky */}
-        <div className="lg:col-span-7">
-          <div>
-            <div className="relative overflow-hidden rounded-[22px] shadow-[0_30px_60px_-30px_rgb(18_28_74/0.55)] ring-1 ring-navy/10">
-              <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={`${day[active].time}, ${day[active].title}`}>
+        <div className="lg:col-span-7 lg:flex lg:flex-col">
+          <div className="lg:flex lg:flex-1 lg:flex-col">
+            <div
+              className="relative overflow-hidden rounded-[22px] shadow-[0_30px_60px_-30px_rgb(18_28_74/0.55)] ring-1 ring-navy/10 transition-colors duration-900 lg:flex-1"
+              style={{ backgroundColor: SKIES[active][0] }}
+            >
+              <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax meet"
+                className="block h-auto w-full lg:absolute lg:inset-0 lg:h-full"
+                role="img" aria-label={`${day[active].time}, ${day[active].title}`}>
                 <defs>
                   {SKIES.map(([top, low], i) => (
                     <linearGradient key={i} id={`sky-${i}`} x1="0" y1="0" x2="0" y2="1">
