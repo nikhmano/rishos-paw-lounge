@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -30,6 +30,12 @@ export function WhySwitch() {
   const root = useRef<HTMLElement>(null);
   // Set by whichever layout is live: moves the section to one side when a toggle is pressed.
   const go = useRef<(side: Side) => void>(() => {});
+  // The tapping-hand hint shows until the visitor has used the toggle once.
+  const [touched, setTouched] = useState(false);
+  const pick = (side: Side) => {
+    setTouched(true);
+    go.current(side);
+  };
 
   useGSAP(
     () => {
@@ -110,7 +116,9 @@ export function WhySwitch() {
           return t;
         });
         const triggers = items.map((row, i) =>
-          ScrollTrigger.create({ trigger: row, start: "top 78%", end: "top 48%", scrub: 0.5, animation: flips[i] }),
+          // Late on purpose: the toggle and its tapping hand get the screen first, and a row only
+          // flips by itself once it has nearly scrolled past without a tap.
+          ScrollTrigger.create({ trigger: row, start: "top 42%", end: "top 18%", scrub: 0.5, animation: flips[i] }),
         );
 
         // Once the visitor taps the toggle, it is theirs: the rows stop following the scroll.
@@ -173,7 +181,7 @@ export function WhySwitch() {
             play with, a short drive from {societies}.
           </p>
 
-          <Toggle variant="wide" onPick={(side) => go.current(side)} className="mt-8 hidden lg:flex" />
+          <Toggle variant="wide" hint={!touched} onPick={pick} className="mt-8 hidden lg:flex" />
 
           <div
             data-photo
@@ -191,7 +199,7 @@ export function WhySwitch() {
         </div>
 
         <div className="lg:col-span-7">
-          <Toggle variant="narrow" onPick={(side) => go.current(side)} className="mb-6 flex lg:hidden" />
+          <Toggle variant="narrow" hint={!touched} onPick={pick} className="mb-6 flex lg:hidden" />
           <ol className="grid gap-3">
             {rows.map(([home, here], i) => (
               <li
@@ -247,10 +255,12 @@ export function WhySwitch() {
  */
 function Toggle({
   variant,
+  hint,
   onPick,
   className,
 }: {
   variant: "wide" | "narrow";
+  hint: boolean;
   onPick: (side: Side) => void;
   className?: string;
 }) {
@@ -296,6 +306,22 @@ function Toggle({
             {label}
           </button>
         ))}
+
+        {/* A hand that keeps tapping "At Risho's" while the rows are still on home alone. */}
+        {hint && (
+          <span
+            aria-hidden
+            className="tap-hint pointer-events-none absolute top-[62%] left-[75%] z-[2] transition-opacity duration-300 group-data-[on=here]:opacity-0"
+          >
+            <span className="tap-hint-ring" />
+            <svg className="tap-hint-hand" viewBox="0 0 24 24" width="34" height="34" fill="#fff" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M10 9.5V4a2 2 0 0 0-4 0v10" />
+              <path d="M10 9a2 2 0 0 1 4 0v1" />
+              <path d="M14 10a2 2 0 0 1 4 0v1" />
+              <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L6 14V4a2 2 0 0 1 4 0v5.5Z" />
+            </svg>
+          </span>
+        )}
       </div>
       <p className="font-display whitespace-nowrap text-navy-deep">
         <span data-tally className="text-[40px] leading-none font-medium tabular-nums sm:text-[44px]">
