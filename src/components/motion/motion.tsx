@@ -14,7 +14,7 @@ const $$ = <T extends Element = HTMLElement>(sel: string) => gsap.utils.toArray<
  *
  *   data-hero-in="n"   hero entrance, in order n, on load
  *   data-hero-title    hero h1, split into masked words
- *   data-hero-photo    hero photo frame: full-bleed on load, frames itself on scroll
+ *   data-hero-photo    hero photo frame: full-bleed, no motion (owner's call)
  *   data-split         heading: lines rise out of a mask on enter
  *   data-light         paragraph: words light up as it scrolls through
  *   data-clip          photo frame: wipes up from the bottom, photo settles from 1.3x
@@ -37,11 +37,10 @@ export function Motion() {
     mm.add(
       {
         motion: "(prefers-reduced-motion: no-preference)",
-        desktop: "(min-width: 1024px)",
         fine: "(pointer: fine)",
       },
       (ctx) => {
-        const { motion, desktop, fine } = ctx.conditions as Record<string, boolean>;
+        const { motion, fine } = ctx.conditions as Record<string, boolean>;
         if (!motion) {
           gsap.set("[data-hero-in], [data-hero-title], [data-hero-photo]", { opacity: 1, clearProps: "transform" });
           return;
@@ -49,7 +48,6 @@ export function Motion() {
 
         /* ---------- Hero entrance, on load ---------- */
         const heroTitle = document.querySelector<HTMLElement>("[data-hero-title]");
-        const heroPhoto = document.querySelector<HTMLElement>("[data-hero-photo]");
         const heroBits = $$("[data-hero-in]").sort(
           (a, b) => Number(a.dataset.heroIn) - Number(b.dataset.heroIn),
         );
@@ -65,29 +63,6 @@ export function Motion() {
           { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: "power3.out" },
           0.35,
         );
-        /* ---------- Hero scroll-out: the photo frames itself and zooms ----------
-           The photo is full-bleed from the first frame (no opening animation, by the owner's
-           call); the explicit start keeps it full-bleed whenever the page sits at the top. */
-        if (heroPhoto) {
-          const img = heroPhoto.querySelector("img");
-          gsap
-            .timeline({ scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: 0.4 } })
-            .fromTo(
-              heroPhoto,
-              { clipPath: "inset(0% 0% 0% 0% round 0px)" },
-              {
-                clipPath: desktop ? "inset(7% 5% 14% 5% round 28px)" : "inset(5% 4% 14% 4% round 20px)",
-                ease: "none",
-                immediateRender: false,
-              },
-              0,
-            )
-            .fromTo(img, { scale: 1 }, { scale: 1.18, ease: "none", immediateRender: false }, 0)
-            .fromTo("#top .wrap", { yPercent: 0, opacity: 1 }, { yPercent: -18, opacity: 0, ease: "none", immediateRender: false }, 0);
-        }
-
-        intro.play();
-
         /* ---------- Headings: lines rise out of a mask ---------- */
         $$("[data-split]").forEach((el) => {
           SplitText.create(el, {

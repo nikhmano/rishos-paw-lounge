@@ -6,7 +6,6 @@ import { PawTrail } from "@/components/motion/paw-trail";
 
 /**
  * Full-bleed hero: the pool and lawn fill the screen, the headline sits on it.
- * On scroll the photo pulls in to a rounded card (motion.tsx, data-hero-photo).
  */
 export function Hero() {
   return (
@@ -14,7 +13,7 @@ export function Hero() {
       id="top"
       data-tone="dark"
       aria-labelledby="hero-title"
-      className="relative h-[100svh] min-h-[600px] overflow-hidden bg-navy-deep text-white"
+      className="relative h-[100svh] min-h-[600px] overflow-hidden bg-[#0b0d12] text-white"
     >
       <div data-hero-photo className="absolute inset-0 overflow-hidden">
         <Image
