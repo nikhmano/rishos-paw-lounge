@@ -24,15 +24,33 @@ const rows = [
  * Phones flip each row as it crosses the screen. Without motion, the Risho's side shows,
  * with the home-alone line kept small and struck through.
  */
+type Side = "home" | "here";
+
 export function WhySwitch() {
   const root = useRef<HTMLElement>(null);
-  const count = useRef<HTMLSpanElement>(null);
+  // Set by whichever layout is live: moves the section to one side when a toggle is pressed.
+  const go = useRef<(side: Side) => void>(() => {});
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       const q = gsap.utils.selector(root);
       const items = q<HTMLElement>("[data-row]");
+      const tracks = q<HTMLElement>("[data-track]");
+      const tallies = q<HTMLElement>("[data-tally]");
+
+      // Count the rows that have flipped, and point both toggles at the side most rows show.
+      const sync = () => {
+        const done = items.filter((row) => Number(gsap.getProperty(row.querySelector("[data-bg]"), "scaleX")) > 0.6).length;
+        tallies.forEach((t) => (t.textContent = String(done)));
+        const on: Side = done >= rows.length / 2 ? "here" : "home";
+        tracks.forEach((t) => {
+          t.dataset.on = on;
+          t.querySelectorAll<HTMLButtonElement>("[data-side]").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.side === on)),
+          );
+        });
+      };
 
       // Put each row back on its home-alone face.
       const toHome = () => {
@@ -41,6 +59,7 @@ export function WhySwitch() {
           gsap.set(row.querySelector("[data-home]"), { yPercent: 0, opacity: 1 });
           gsap.set(row.querySelector("[data-here]"), { yPercent: 105, opacity: 0 });
         });
+        sync();
       };
       const flip = (row: HTMLElement) =>
         gsap
@@ -51,8 +70,8 @@ export function WhySwitch() {
 
       mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
         toHome();
-        const knob = q("[data-knob]")[0];
-        const track = q("[data-track]")[0] as HTMLElement;
+        const knob = q("[data-variant=wide] [data-knob]")[0] as HTMLElement;
+        const track = q("[data-variant=wide]")[0] as HTMLElement;
         const travel = () => track.offsetWidth - knob.offsetWidth - 8;
 
         const tl = gsap.timeline({
@@ -67,30 +86,65 @@ export function WhySwitch() {
             invalidateOnRefresh: true,
           },
           // Follow the eased animation, not the raw scroll, so the count matches the rows.
-          onUpdate: () => {
-            const done = items.filter((row) => Number(gsap.getProperty(row.querySelector("[data-bg]"), "scaleX")) > 0.6).length;
-            if (count.current) count.current.textContent = String(done);
-            track.dataset.on = done >= rows.length / 2 ? "here" : "home";
-          },
+          onUpdate: sync,
         });
         items.forEach((row, i) => tl.add(flip(row), i * 1.1));
         tl.to(knob, { x: travel, duration: tl.duration(), ease: "none" }, 0);
         tl.fromTo(q("[data-photo] img"), { scale: 1.2 }, { scale: 1, duration: tl.duration() }, 0);
+
+        // A press scrolls through the held section, so the rows flip exactly as they do on scroll.
+        go.current = (side) => {
+          const st = tl.scrollTrigger;
+          if (!st) return;
+          const top = side === "here" ? st.end : st.start;
+          if (window.__lenis) window.__lenis.scrollTo(top, { duration: 1.8 });
+          else window.scrollTo({ top, behavior: "smooth" });
+        };
       });
 
       mm.add("(prefers-reduced-motion: no-preference) and (max-width: 1023px)", () => {
         toHome();
-        items.forEach((row) => {
-          const t = flip(row);
-          t.pause();
-          ScrollTrigger.create({
-            trigger: row,
-            start: "top 78%",
-            end: "top 48%",
-            scrub: 0.5,
-            animation: t,
-          });
+        const flips = items.map((row) => {
+          const t = flip(row).pause();
+          t.eventCallback("onUpdate", sync);
+          return t;
         });
+        const triggers = items.map((row, i) =>
+          ScrollTrigger.create({ trigger: row, start: "top 78%", end: "top 48%", scrub: 0.5, animation: flips[i] }),
+        );
+
+        // Once the visitor taps the toggle, it is theirs: the rows stop following the scroll.
+        go.current = (side) => {
+          triggers.forEach((st) => st.kill());
+          flips.forEach((t, i) =>
+            gsap.to(t, {
+              progress: side === "here" ? 1 : 0,
+              duration: 0.8,
+              delay: (side === "here" ? i : flips.length - 1 - i) * 0.12,
+              ease: "power2.inOut",
+              overwrite: true,
+            }),
+          );
+        };
+      });
+
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        // No scroll timeline here, so the wide knob is placed by hand.
+        const knob = q("[data-variant=wide] [data-knob]")[0] as HTMLElement;
+        const track = q("[data-variant=wide]")[0] as HTMLElement;
+        const place = () =>
+          gsap.set(knob, { x: track.dataset.on === "here" ? track.offsetWidth - knob.offsetWidth - 8 : 0 });
+        sync();
+        place();
+        go.current = (side) => {
+          items.forEach((row) => {
+            gsap.set(row.querySelector("[data-bg]"), { scaleX: side === "here" ? 1 : 0 });
+            gsap.set(row.querySelector("[data-home]"), { yPercent: 0, opacity: side === "here" ? 0 : 1 });
+            gsap.set(row.querySelector("[data-here]"), { yPercent: 0, opacity: side === "here" ? 1 : 0 });
+          });
+          sync();
+          place();
+        };
       });
 
       return () => mm.revert();
@@ -119,31 +173,7 @@ export function WhySwitch() {
             play with, a short drive from {societies}.
           </p>
 
-          {/* The switch itself: slides from home to Risho's as the rows flip. */}
-          <div className="mt-8 hidden items-center gap-6 lg:flex" aria-hidden>
-            <div
-              data-track
-              data-on="home"
-              className="group relative flex h-14 w-[300px] items-center rounded-full bg-sand p-1 ring-1 ring-line"
-            >
-              <span
-                data-knob
-                className="absolute top-1 left-1 h-12 w-[146px] rounded-full bg-navy shadow-[0_8px_20px_-8px_rgb(18_28_74/0.6)]"
-              />
-              <span className="relative z-[1] flex-1 text-center text-[14px] font-semibold text-white transition-colors duration-300 group-data-[on=here]:text-muted-ink">
-                Home alone
-              </span>
-              <span className="relative z-[1] flex-1 text-center text-[14px] font-semibold text-muted-ink transition-colors duration-300 group-data-[on=here]:text-sun">
-                At Risho&apos;s
-              </span>
-            </div>
-            <p className="font-display text-navy-deep">
-              <span ref={count} className="text-[44px] leading-none font-medium tabular-nums">
-                0
-              </span>
-              <span className="text-[22px] text-muted-ink"> / {rows.length}</span>
-            </p>
-          </div>
+          <Toggle variant="wide" onPick={(side) => go.current(side)} className="mt-8 hidden lg:flex" />
 
           <div
             data-photo
@@ -161,6 +191,7 @@ export function WhySwitch() {
         </div>
 
         <div className="lg:col-span-7">
+          <Toggle variant="narrow" onPick={(side) => go.current(side)} className="mb-6 flex lg:hidden" />
           <ol className="grid gap-3">
             {rows.map(([home, here], i) => (
               <li
@@ -206,5 +237,72 @@ export function WhySwitch() {
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * The home / Risho's switch. Two copies sit in the page (beside the heading on desktop, above the
+ * rows on phones); the section's script keeps both in step. On desktop the knob is moved by the
+ * scroll timeline, on phones by CSS from data-on.
+ */
+function Toggle({
+  variant,
+  onPick,
+  className,
+}: {
+  variant: "wide" | "narrow";
+  onPick: (side: Side) => void;
+  className?: string;
+}) {
+  return (
+    <div className={`items-center gap-5 sm:gap-6 ${className ?? ""}`}>
+      <div
+        data-track
+        data-variant={variant}
+        data-on="here"
+        role="group"
+        aria-label="Show a day"
+        className={`group relative flex h-14 shrink-0 items-center rounded-full bg-sand p-1 ring-1 ring-line ${
+          variant === "wide" ? "w-[300px]" : "w-[240px]"
+        }`}
+      >
+        <span
+          data-knob
+          aria-hidden
+          className={`absolute top-1 left-1 h-12 rounded-full bg-navy shadow-[0_8px_20px_-8px_rgb(18_28_74/0.6)] ${
+            variant === "wide"
+              ? "w-[146px]"
+              : "w-[116px] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-data-[on=here]:translate-x-[116px]"
+          }`}
+        />
+        {(
+          [
+            ["home", "Home alone"],
+            ["here", "At Risho\u2019s"],
+          ] as const
+        ).map(([side, label]) => (
+          <button
+            key={side}
+            type="button"
+            data-side={side}
+            aria-pressed={side === "here"}
+            onClick={() => onPick(side)}
+            className={`relative z-[1] h-12 flex-1 cursor-pointer rounded-full text-center text-[14px] font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+              side === "home"
+                ? "text-white group-data-[on=here]:text-muted-ink group-data-[on=here]:hover:text-navy"
+                : "text-muted-ink hover:text-navy group-data-[on=here]:text-sun group-data-[on=here]:hover:text-sun"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <p className="font-display whitespace-nowrap text-navy-deep">
+        <span data-tally className="text-[40px] leading-none font-medium tabular-nums sm:text-[44px]">
+          {rows.length}
+        </span>
+        <span className="text-[22px] text-muted-ink"> / {rows.length}</span>
+      </p>
+    </div>
   );
 }
