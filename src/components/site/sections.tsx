@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight, HeartHandshake, Star, Stethoscope } from "lucide-react";
 import entrance from "@/assets/photos/entrance-lawn.webp";
 import sideLawn from "@/assets/photos/side-lawn-palms.webp";
 import kennel from "@/assets/photos/kennel-hall.webp";
@@ -73,41 +73,88 @@ export function ThePlace() {
 /* ---------- People ---------- */
 
 export function People() {
+  const roster = [
+    {
+      icon: Stethoscope,
+      name: business.vet,
+      role: "In-house vet",
+      body: "On site day and night. Vaccinations and check-ups during the stay.",
+      tag: "24/7",
+    },
+    {
+      icon: HeartHandshake,
+      name: business.behaviourist,
+      role: "Dog psychologist and behaviourist",
+      body: "Helps anxious dogs settle in, and works on pulling, reactivity and manners.",
+      tag: "Behaviour",
+    },
+  ];
   return (
-    <section id="people" aria-labelledby="people-title" className="section on-photo">
-      <SectionPhoto src={playYard} position="50% 30%" />
-      <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-6">
+    <section id="people" aria-labelledby="people-title" className="section on-photo lg:py-[clamp(3.5rem,9vh,8rem)]!">
+      <SectionPhoto src={kennel} position="50% 40%" />
+      <div className="wrap grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-7">
           <p className="eyebrow text-navy">The people</p>
           <h2 id="people-title" className="h2 mt-4">
             The same faces, every single day.
           </h2>
-          <p className="lede mt-6">
+          <p className="lede mt-6 max-w-xl">
             We keep the team small on purpose. Your pet gets to know the people looking after them, and you always
             know who you&apos;re talking to.
           </p>
-          <div className="mt-8 rounded-2xl bg-sand p-6">
-            <p className="font-display text-[19px] font-medium text-navy-deep">{business.behaviourist}</p>
-            <p className="mt-1 text-[14.5px] text-muted-ink">
-              Dog psychologist and behaviourist. Helps anxious dogs settle in.
-            </p>
-          </div>
+
+          <ul className="mt-10 border-t border-navy/15">
+            {roster.map((p) => (
+              <li
+                key={p.name}
+                className="group flex items-start gap-5 border-b border-navy/15 py-6 transition-colors duration-300 hover:bg-white/50"
+              >
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-navy text-sun transition-transform duration-500 ease-[cubic-bezier(0.3,0.7,0.2,1)] group-hover:-rotate-12">
+                  <p.icon className="size-5" strokeWidth={2} aria-hidden />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="font-display text-[clamp(1.4rem,2vw,1.75rem)] leading-tight font-medium text-navy-deep">{p.name}</h3>
+                    <span className="rounded-full bg-sun/25 px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-navy-deep uppercase">
+                      {p.tag}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[13px] font-semibold tracking-[0.14em] text-navy/60 uppercase">{p.role}</p>
+                  <p className="mt-2 max-w-lg text-[16px] leading-relaxed text-muted-ink">{p.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <figure className="lg:col-span-4 lg:col-start-9">
-          <div className="photo-frame aspect-[4/5]">
+        {/* Dr Poornima, in an arch */}
+        <figure className="relative mx-auto w-full max-w-[420px] lg:col-span-5 lg:mr-0">
+          <div aria-hidden className="absolute -inset-x-3 top-10 -bottom-6 rounded-t-full bg-sun/70 sm:-inset-x-6" />
+          <div className="group relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[22px] bg-navy shadow-[0_30px_60px_-30px_rgb(18_28_74/0.6)] ring-4 ring-cream">
             <Image
               src={vet}
               alt={`${business.vet}, the in-house vet, smiling in scrubs with a stethoscope`}
               fill
               placeholder="blur"
-              sizes="(min-width: 1024px) 32vw, 100vw"
-              className="object-cover"
+              sizes="(min-width: 1024px) 420px, 90vw"
+              className="object-cover object-[50%_30%] transition-transform duration-700 ease-[cubic-bezier(0.3,0.7,0.2,1)] group-hover:scale-[1.03]"
             />
           </div>
-          <figcaption className="mt-4">
-            <p className="font-display text-[22px] font-medium text-navy-deep">{business.vet}</p>
-            <p className="mt-1 text-[15px] text-muted-ink">In-house vet, on site 24/7</p>
+
+          <span className="absolute top-[18%] left-2 flex items-center gap-2 rounded-full bg-cream px-4 py-2 text-[13px] font-semibold text-navy-deep shadow-[0_10px_24px_-10px_rgb(18_28_74/0.5)] sm:-left-8">
+            <span className="relative flex size-2.5">
+              <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/70 motion-reduce:animate-none" />
+              <span className="relative size-2.5 rounded-full bg-emerald-500" />
+            </span>
+            On site · 24/7
+          </span>
+
+          <figcaption className="absolute right-2 -bottom-5 rounded-2xl bg-navy px-5 py-3 text-white shadow-[0_14px_30px_-12px_rgb(18_28_74/0.7)] sm:-right-6">
+            <span className="flex items-center gap-2 font-display text-[19px] font-medium">
+              <Stethoscope className="size-4 text-sun" strokeWidth={2.2} aria-hidden />
+              {business.vet}
+            </span>
+            <span className="mt-0.5 block text-[12.5px] text-white/70">In-house vet</span>
           </figcaption>
         </figure>
       </div>
