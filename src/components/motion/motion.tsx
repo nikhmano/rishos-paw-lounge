@@ -42,7 +42,8 @@ export function Motion() {
         const heroBits = $$("[data-hero-in]").sort(
           (a, b) => Number(a.dataset.heroIn) - Number(b.dataset.heroIn),
         );
-        const intro = gsap.timeline({ paused: true });
+        // Plays on its own as soon as it is built: nothing has to remember to start it.
+        const intro = gsap.timeline();
         if (heroTitle) {
           gsap.set(heroTitle, { opacity: 1 });
           const split = SplitText.create(heroTitle, { type: "lines,words", mask: "lines" });
