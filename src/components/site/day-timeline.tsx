@@ -98,10 +98,14 @@ export function DayTimeline() {
           <h2 id="day-title" className="h2 mt-4">
             What their day actually looks like.
           </h2>
-          <p className="lede mt-6 max-w-md">The same routine for every guest, kept the way you keep it at home.</p>
+          <p className="lede mt-6 max-w-md">
+            The same routine for every guest, kept the way you keep it at home. Pick any time and see where they&apos;d be.
+          </p>
+        </div>
 
-          {/* The sky */}
-          <div className="sticky top-20 z-10 mt-10 lg:top-28">
+        {/* The sky */}
+        <div className="lg:col-span-7">
+          <div>
             <div className="relative overflow-hidden rounded-[22px] shadow-[0_30px_60px_-30px_rgb(18_28_74/0.55)] ring-1 ring-navy/10">
               <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={`${day[active].time}, ${day[active].title}`}>
                 <defs>
@@ -268,42 +272,6 @@ export function DayTimeline() {
           </div>
         </div>
 
-        <ol className="lg:col-span-7">
-          {day.map((d, i) => {
-            const on = i === active;
-            return (
-              <li key={d.time} className="border-t border-line">
-                <button
-                  type="button"
-                  onClick={() => pick(i)}
-                  onMouseEnter={() => pick(i)}
-                  aria-pressed={on}
-                  className="group grid w-full cursor-pointer grid-cols-[4.5rem_1fr] gap-5 py-7 text-left sm:grid-cols-[6rem_1fr] lg:grid-cols-[8rem_1fr]"
-                >
-                  <span
-                    className={`font-display text-[26px] leading-none font-medium transition-colors duration-300 lg:text-[32px] ${
-                      on ? "text-sun-deep" : "text-navy"
-                    }`}
-                  >
-                    {d.time}
-                  </span>
-                  <span className={`block transition-transform duration-500 ease-[cubic-bezier(0.3,0.7,0.2,1)] ${on ? "translate-x-2" : ""}`}>
-                    <span className="flex items-center gap-3">
-                      <span
-                        aria-hidden
-                        className={`size-2.5 shrink-0 rounded-full transition-all duration-300 ${on ? "scale-100 bg-sun" : "scale-0 bg-sun"}`}
-                      />
-                      <span className="font-display text-[clamp(1.4rem,2.2vw,1.9rem)] leading-tight font-medium text-navy-deep">{d.title}</span>
-                    </span>
-                    <span className={`mt-3 block max-w-lg text-[17px] leading-relaxed transition-colors duration-300 ${on ? "text-navy-deep" : "text-muted-ink"}`}>
-                      {d.body}
-                    </span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
       </div>
     </section>
   );
