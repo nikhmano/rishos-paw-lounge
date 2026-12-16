@@ -539,3 +539,26 @@ html.m:not(.m-live) [data-hero-title] {
     var(--photo-ground) 100%
   );
 }
+
+/* Crossed ribbons (Marquee): each glides on its own clock, never with the scroll.
+   Hover pauses both; reduced motion keeps them still. */
+.ribbon-track {
+  animation: ribbon-glide 70s linear infinite;
+  will-change: transform;
+}
+.ribbon-reverse {
+  animation-direction: reverse;
+}
+.ribbons:hover .ribbon-track {
+  animation-play-state: paused;
+}
+@keyframes ribbon-glide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track {
+    animation: none;
+  }
+}
