@@ -1,0 +1,75 @@
+import type { Metadata, Viewport } from "next";
+import { Figtree, Fraunces } from "next/font/google";
+import { MetaPixel } from "@/components/tracking/meta-pixel";
+import { business } from "@/content/site";
+import "./globals.css";
+
+const display = Fraunces({
+  variable: "--font-display",
+  subsets: ["latin"],
+  axes: ["SOFT", "WONK", "opsz"],
+  display: "swap",
+});
+
+const body = Figtree({
+  variable: "--font-body",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const title = "Pet Boarding in Kengeri with a Pool & 24/7 Vet | Risho's Paw Lounge";
+const description =
+  "Dog and cat boarding and day care in Doddabele, Kengeri, Bengaluru. A dog pool, a big lawn, no cages and an in-house vet on site 24/7. Rated 5.0 on Google. Book a free visit.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(business.url),
+  title,
+  description,
+  applicationName: business.name,
+  alternates: { canonical: "/" },
+  keywords: [
+    "pet boarding Kengeri",
+    "dog boarding Bangalore",
+    "dog boarding near me",
+    "cat boarding Bangalore",
+    "dog day care Kengeri",
+    "pet resort Bangalore",
+    "dog boarding with swimming pool Bangalore",
+    "pet boarding Mysore Road",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: business.name,
+    title,
+    description,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "The dog pool and lawn at Risho's Paw Lounge" }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1c2c6b",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-sun focus:px-5 focus:py-3 focus:font-semibold focus:text-navy-deep"
+        >
+          Skip to content
+        </a>
+        {children}
+        <MetaPixel />
+      </body>
+    </html>
+  );
+}

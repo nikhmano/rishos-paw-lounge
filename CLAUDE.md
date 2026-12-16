@@ -1,0 +1,67 @@
+@AGENTS.md
+
+# Risho's Paw Lounge: project memory
+
+## Working rules (from the owner)
+- Address the user as "Sir".
+- Announce every process before doing it, e.g. 'Now I am going to hire the "Naming Agent"'.
+- No AI slop. Nothing may look AI-made. Bar: 21st.dev quality, premium hospitality feel.
+- All code is saved to Git + GitHub.
+- Never invent facts, prices, reviews or staff details. Unknowns are asked, not guessed.
+
+## The client
+Pet boarding and day care at Sanjeevini Farms, Bluejay Ardley, Doddabele (Kengeri), Bengaluru 560060.
+Pool, big lawn, covered play yard, kennel-hall suites, separate cat lounge, in-house vet Dr Poornima (24/7),
+behaviourist Randhir Maney. Opened around Oct 2026. 5.0 on Google (24 reviews). Visits 24/7.
+Nearby societies: Provident Sunworth City, Provident Equinox, VBHC, Bluejay, Good Earth.
+
+## The deal
+Three sites + SEO + AEO. Retainer depends on leads. Month-1 target: **45 booked free visits**.
+A lead counts only when a visit slot is booked (`status: visit_booked`, `bookedAt` set).
+Traffic: Meta ads, ₹1,200/day. Prices are private: emailed only after booking.
+
+## Architecture
+One Next.js 16 app hosts all three sites so every lead lands in one CRM with one Pixel.
+- Site 1, long scroll: `/` (src/app/page.tsx, sections in src/components/site/)
+- Site 2, opt-in form: planned as its own route (e.g. /free-visit)
+- Site 3, VSL: planned as its own route (e.g. /watch)
+- Pass `page="<route>"` to `<BookingForm>` so the CRM shows which site produced the lead.
+
+Facts live in ONE place: `src/content/site.ts`. The page, JSON-LD (`src/content/schema.ts`),
+`/llms.txt` and the FAQ all read from it. Change a fact there, never inline.
+Price list for the email: `src/content/pricing.ts` (empty until the client supplies prices).
+
+### Lead flow
+1. Step 1 (pet) is client-side only.
+2. Step 2 (contact) → server action `saveDetails` → Convex `leads.saveDetails` (status `details`)
+   → Meta CAPI `Lead`. Partial leads appear in the CRM as "To call back".
+3. Step 3 (slot) → `bookVisit` → Convex `leads.bookVisit` (status `visit_booked`) → Meta CAPI `Schedule`
+   + Resend emails (parent + team). Browser Pixel fires the same events with the same eventID (dedup).
+- Convex functions require `LEADS_SERVER_SECRET`; the browser never talks to Convex directly.
+- UTM tags + fbclid are captured on landing (sessionStorage) and stored with the lead.
+
+### CRM
+`/crm`, Clerk login, plus `CRM_ALLOWED_EMAILS` allowlist checked in `src/lib/server/staff.ts`.
+Without Clerk keys it shows a setup notice. `CRM_DEV_BYPASS=1` previews it locally (dev only).
+
+## Stack notes
+- Next.js 16: Cache Components are ON. Anything per-request (Date.now, auth, DB reads) must sit
+  under `<Suspense>` after `await connection()`. Middleware is `src/proxy.ts`.
+- Read `node_modules/next/dist/docs/` and `node_modules/convex/docs/` before using an API.
+- Tailwind v4 + shadcn (base-nova). Brand tokens in `src/app/globals.css`
+  (navy #1c2c6b, sun #f6c11d, cream #faf6ee). Fonts: Fraunces (display), Figtree (body).
+- One button family: `.btn` + `.btn-sun | .btn-navy | .btn-ghost`.
+- Not used on Site 1 by decision: Razorpay, Clerk billing, ElevenLabs (nothing to pay or hear).
+
+## Run locally
+```
+npm install
+CONVEX_AGENT_MODE=anonymous npx convex dev   # local DB on :3210
+npm run dev
+```
+
+## Open items from the client
+- Real price list, logo files (SVG), founder's name, high-res photo originals.
+- Google Business Profile still shows "Closes 7 PM"; site says visits 24/7. Align them.
+- Meta Pixel ID + CAPI token, Resend key + verified domain, Clerk keys, production Convex.
+- Hosting: Cloudflare (OpenNext). Production domain rishospawlounge.pet; staging on ancientmode.com.

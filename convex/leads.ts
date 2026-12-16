@@ -1,0 +1,106 @@
+import { mutation, query } from "./_generated/server";
+import { ConvexError, v } from "convex/values";
+import { leadStatus, petType } from "./schema";
+
+/**
+ * Every function here is called only from the Next.js server, never from the
+ * browser. The shared secret keeps the public Convex URL from being used to
+ * read or write leads directly.
+ */
+function assertServer(secret: string) {
+  const expected = process.env.LEADS_SERVER_SECRET;
+  if (!expected || secret !== expected) {
+    throw new ConvexError("Not allowed");
+  }
+}
+
+const DAY = 24 * 60 * 60 * 1000;
+
+export const saveDetails = mutation({
+  args: {
+    secret: v.string(),
+    parentName: v.string(),
+    email: v.string(),
+    phone: v.string(),
+    petName: v.string(),
+    petType,
+    petWeight: v.optional(v.string()),
+    page: v.string(),
+    utmSource: v.optional(v.string()),
+    utmMedium: v.optional(v.string()),
+    utmCampaign: v.optional(v.string()),
+    utmContent: v.optional(v.string()),
+    utmTerm: v.optional(v.string()),
+    fbclid: v.optional(v.string()),
+  },
+  handler: async (ctx, { secret, ...lead }) => {
+    assertServer(secret);
+    const now = Date.now();
+
+    // Same phone within 30 days: update that lead instead of creating a duplicate.
+    const existing = await ctx.db
+      .query("leads")
+      .withIndex("by_phone", (q) => q.eq("phone", lead.phone))
+      .order("desc")
+      .first();
+
+    if (existing && now - existing._creationTime < 30 * DAY) {
+      await ctx.db.patch(existing._id, { ...lead, updatedAt: now });
+      return { leadId: existing._id, duplicate: true };
+    }
+
+    const leadId = await ctx.db.insert("leads", {
+      ...lead,
+      status: "details",
+      updatedAt: now,
+    });
+    return { leadId, duplicate: false };
+  },
+});
+
+export const bookVisit = mutation({
+  args: {
+    secret: v.string(),
+    leadId: v.id("leads"),
+    visitAt: v.number(),
+    visitLabel: v.string(),
+  },
+  handler: async (ctx, { secret, leadId, visitAt, visitLabel }) => {
+    assertServer(secret);
+    const lead = await ctx.db.get(leadId);
+    if (!lead) throw new ConvexError("Lead not found");
+    const now = Date.now();
+    await ctx.db.patch(leadId, {
+      visitAt,
+      visitLabel,
+      status: lead.status === "details" ? "visit_booked" : lead.status,
+      bookedAt: lead.bookedAt ?? now,
+      updatedAt: now,
+    });
+    return { ...lead, visitAt, visitLabel };
+  },
+});
+
+export const list = query({
+  args: { secret: v.string() },
+  handler: async (ctx, { secret }) => {
+    assertServer(secret);
+    return await ctx.db.query("leads").order("desc").take(1000);
+  },
+});
+
+export const update = mutation({
+  args: {
+    secret: v.string(),
+    leadId: v.id("leads"),
+    status: v.optional(leadStatus),
+    notes: v.optional(v.string()),
+  },
+  handler: async (ctx, { secret, leadId, status, notes }) => {
+    assertServer(secret);
+    const patch: Record<string, unknown> = { updatedAt: Date.now() };
+    if (status) patch.status = status;
+    if (notes !== undefined) patch.notes = notes;
+    await ctx.db.patch(leadId, patch);
+  },
+});
