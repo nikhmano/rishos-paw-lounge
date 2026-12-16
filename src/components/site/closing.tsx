@@ -1,11 +1,12 @@
-import { ArrowUpRight, MapPin, MessageCircle, Phone, Plus } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Plus } from "lucide-react";
 import { BookingForm } from "@/components/booking/booking-form";
 import { Wordmark } from "@/components/site/header";
 import pool from "@/assets/photos/pool-and-lawn.webp";
 import entrance from "@/assets/photos/entrance-lawn.webp";
 import kennel from "@/assets/photos/kennel-hall.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
-import { aiQuestion, business, faqs, fullAddress, whatsappLink } from "@/content/site";
+import { business, faqs, fullAddress, whatsappLink } from "@/content/site";
+import { CopyPrompt } from "@/components/site/copy-prompt";
 
 /* ---------- Book a visit ---------- */
 
@@ -63,14 +64,6 @@ export function BookVisit() {
 
 /* ---------- Ask your favourite AI ---------- */
 
-const q = encodeURIComponent(aiQuestion);
-const assistants = [
-  { name: "ChatGPT", href: `https://chatgpt.com/?q=${q}` },
-  { name: "Perplexity", href: `https://www.perplexity.ai/search?q=${q}` },
-  { name: "Claude", href: `https://claude.ai/new?q=${q}` },
-  { name: "Google AI Mode", href: `https://www.google.com/search?udm=50&q=${q}` },
-];
-
 export function AskAI() {
   return (
     <section id="ask-ai" aria-labelledby="ask-title" className="section on-photo">
@@ -82,34 +75,17 @@ export function AskAI() {
             Ask your favourite AI about us.
           </h2>
           <p className="lede mt-6">
-            Don&apos;t take our word for it. Each button opens the assistant with the question already typed in.
+            Copy one prompt into ChatGPT, Claude, Gemini or any assistant. It answers like our front desk, from our real
+            facts, and gives you our number for anything it doesn&apos;t know.
           </p>
-          <div className="mt-8 rounded-2xl bg-sand p-5">
-            <p className="text-[14px] leading-relaxed text-muted-ink">
-              <span className="font-semibold text-ink">The question:</span> &ldquo;{aiQuestion}&rdquo;
-            </p>
+          <div className="mt-8">
+            <CopyPrompt />
           </div>
-          <ul className="mt-5 grid grid-cols-2 gap-3">
-            {assistants.map((a) => (
-              <li key={a.name}>
-                <a
-                  href={a.href}
-                  target="_blank"
-                  rel="noopener"
-                  className="lift group flex min-h-14 items-center justify-between rounded-xl bg-paper px-4 text-[15px] font-semibold text-navy-deep ring-1 ring-line hover:ring-navy/30"
-                >
-                  Ask {a.name}
-                  <ArrowUpRight className="size-4 shrink-0 text-navy/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="lg:col-span-7">
-          <h3 className="text-[15px] font-semibold uppercase tracking-[0.12em] text-muted-ink">Or read the answers here</h3>
           {/* Native details/summary: every answer stays in the HTML for search engines and AI crawlers. */}
-          <div className="mt-4 divide-y divide-line border-y border-line">
+          <div className="divide-y divide-line border-y border-line">
             {faqs.map((f, i) => (
               <details key={f.q} className="group" open={i === 0}>
                 <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-[18px] font-medium text-navy-deep marker:hidden [&::-webkit-details-marker]:hidden">
