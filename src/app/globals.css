@@ -790,3 +790,7 @@ html.m:not(.m-live) [data-hero-title] {
   outline: 2px solid var(--sun);
   outline-offset: 4px;
 }
+/* A day here: sun glow and lantern light on the photo */
+.lantern {
+  box-shadow: 0 0 10px 4px rgb(255 214 120 / 0.75), 0 0 28px 10px rgb(255 190 90 / 0.35);
+}
