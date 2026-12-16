@@ -866,3 +866,14 @@ html.m:not(.m-live) [data-hero-title] {
   padding: 0 1.6rem;
   font-size: 16px;
 }
+/* Footer: the brand name across the whole width, dim, its feet cut off by the page */
+.footer-mark {
+  font-size: 13.4vw;
+  font-variation-settings: "opsz" 144;
+  text-align: center;
+  margin-bottom: -0.06em;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.13) 0%, rgb(255 255 255 / 0.02) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

@@ -224,6 +224,12 @@ export function Footer() {
           <a href="/privacy" className="link-draw">Privacy policy</a>
         </div>
       </div>
+      {/* The name, huge and dim, cropped by the page's edge */}
+      <div aria-hidden className="pointer-events-none mt-10 overflow-hidden lg:-mb-12 select-none">
+        <p className="footer-mark font-display leading-[0.8] font-semibold tracking-[-0.045em] whitespace-nowrap">
+          Risho&apos;s Paw Lounge
+        </p>
+      </div>
     </footer>
   );
 }
