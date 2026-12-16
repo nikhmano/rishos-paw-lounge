@@ -9,7 +9,7 @@ import pool from "@/assets/photos/pool-and-lawn.webp";
 import playYard from "@/assets/photos/play-yard-mural.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
 import { PhotoLine, type HungPhoto } from "@/components/site/photo-line";
-import { business, reviews, safety, services } from "@/content/site";
+import { business, reviews, safety } from "@/content/site";
 
 /* ---------- The place ---------- */
 
@@ -66,56 +66,6 @@ export function ThePlace() {
             <PhotoLine photos={placePhotos.slice(3)} sizes="(min-width: 640px) 30vw, 33vw" />
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Services ---------- */
-
-export function Services() {
-  const lead = services.filter((s) => "lead" in s && s.lead);
-  const rest = services.filter((s) => !("lead" in s && s.lead));
-  return (
-    <section id="services" data-tone="dark" aria-labelledby="services-title" className="section on-photo on-navy text-white">
-      <SectionPhoto src={kennel} />
-      <div className="wrap">
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-sun">What we do</p>
-            <h2 id="services-title" className="mt-4 text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.04] font-medium">
-              Everything your pet needs, under one roof.
-            </h2>
-          </div>
-        </div>
-
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
-          {lead.map((s) => (
-            <a
-              key={s.id}
-              href="#book"
-              className="lift group flex flex-col justify-between rounded-2xl bg-white/[0.06] p-7 ring-1 ring-white/12 hover:bg-white/[0.09] sm:p-9"
-            >
-              <div>
-                <h3 className="text-[clamp(1.6rem,2.6vw,2.2rem)] font-medium">{s.name}</h3>
-                <p className="mt-4 max-w-md text-[16.5px] leading-relaxed text-white/75">{s.body}</p>
-              </div>
-              <span className="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-sun">
-                Book a free visit
-                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-              </span>
-            </a>
-          ))}
-        </div>
-
-        <ul className="mt-4 grid gap-px overflow-hidden rounded-2xl bg-white/12 ring-1 ring-white/12 sm:grid-cols-2 lg:grid-cols-5">
-          {rest.map((s) => (
-            <li key={s.id} className="bg-navy/85 p-6">
-              <h3 className="font-display text-[19px] font-medium text-white">{s.name}</h3>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-white/65">{s.body}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

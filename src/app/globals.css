@@ -581,3 +581,88 @@ html.m:not(.m-live) [data-hero-title] {
     animation: none;
   }
 }
+
+/* ---------- What we do: boarding passes and luggage tags ---------- */
+/* The shadow lives on the wrapper: the pass itself is masked (punched notches). */
+.pass-wrap,
+.tag-wrap {
+  filter: drop-shadow(0 22px 30px rgb(6 10 30 / 0.45)) drop-shadow(0 2px 3px rgb(6 10 30 / 0.2));
+}
+/* Two half-circle notches where the stub tears off, top and bottom. */
+.pass {
+  --stub: 92px;
+  border-radius: 18px;
+  -webkit-mask:
+    radial-gradient(circle 11px at calc(100% - var(--stub)) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at calc(100% - var(--stub)) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 11px at calc(100% - var(--stub)) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at calc(100% - var(--stub)) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+}
+@media (min-width: 640px) {
+  .pass {
+    --stub: 124px;
+  }
+}
+/* The stub leans as if it's being torn off. */
+.pass-stub {
+  transform-origin: 0 100%;
+  transition: transform 500ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.pass-wrap:hover .pass-stub {
+  transform: rotate(4deg) translateX(3px);
+}
+.barcode {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--navy-deep) 0 2px,
+    transparent 2px 4px,
+    var(--navy-deep) 4px 5px,
+    transparent 5px 8px,
+    var(--navy-deep) 8px 11px,
+    transparent 11px 13px
+  );
+  opacity: 0.85;
+}
+/* Luggage tag: corners clipped on the top edge, a punched hole for the string. */
+.tag {
+  border-radius: 6px 6px 14px 14px;
+  clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%, 0 22px);
+  -webkit-mask: radial-gradient(circle 6px at 38px 18px, #0000 96%, #000);
+  mask: radial-gradient(circle 6px at 38px 18px, #0000 96%, #000);
+}
+/* Night and day passes */
+.pass-night {
+  background:
+    radial-gradient(120% 80% at 85% 0%, rgb(60 80 170 / 0.55), transparent 60%),
+    linear-gradient(170deg, #17215a 0%, #0d1440 100%);
+}
+.pass-day {
+  background:
+    radial-gradient(90% 70% at 90% 0%, rgb(255 225 120 / 0.55), transparent 60%),
+    linear-gradient(170deg, #fff8e1 0%, var(--cream) 70%);
+}
+.moon {
+  filter: drop-shadow(0 0 18px rgb(251 233 166 / 0.55)) drop-shadow(0 0 40px rgb(251 233 166 / 0.25));
+}
+.star {
+  box-shadow: 0 0 4px rgb(255 255 255 / 0.8);
+  animation: fairy 3s ease-in-out infinite;
+}
+.sun-rays {
+  animation: sun-turn 40s linear infinite;
+}
+@keyframes sun-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.barcode-light {
+  filter: invert(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .sun-rays {
+    animation: none;
+  }
+}
