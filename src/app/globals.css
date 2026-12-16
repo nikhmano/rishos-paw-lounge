@@ -315,6 +315,14 @@ html.m:not(.m-live) [data-hero-photo] {
   }
 }
 
+/* SplitText line masks hide words before they rise; give descenders (g, p, y) and
+   italic overhangs room so the mask never trims them. Negative margins keep the layout. */
+[data-hero-title] > div,
+[data-split] > div {
+  padding: 0.04em 0.08em 0.16em 0 !important;
+  margin: -0.04em -0.08em -0.16em 0 !important;
+}
+
 /* Magnetic buttons: GSAP owns transform, CSS keeps the colour transitions. */
 [data-magnetic] {
   transition-property: background-color, box-shadow, color;
