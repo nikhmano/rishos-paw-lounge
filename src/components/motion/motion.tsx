@@ -58,8 +58,8 @@ export function Motion() {
         if (heroPhoto) {
           intro.fromTo(
             heroPhoto,
-            { opacity: 1, clipPath: "inset(100% 0% 0% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.out" },
+            { opacity: 1, clipPath: "inset(12% 10% 12% 10% round 28px)" },
+            { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.5, ease: "expo.inOut" },
             0,
           );
           intro.fromTo(heroPhoto.querySelector("img"), { scale: 1.35 }, { scale: 1, duration: 1.8, ease: "expo.out" }, 0);
@@ -84,8 +84,9 @@ export function Motion() {
           const img = heroPhoto.querySelector("img");
           gsap
             .timeline({ scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: true } })
-            .to(heroPhoto, { clipPath: desktop ? "inset(5% 6% 10% 6% round 22px)" : "inset(4% 4% 12% 4% round 18px)", ease: "none" }, 0)
-            .to(img, { scale: 1.25, ease: "none" }, 0);
+            .to(heroPhoto, { clipPath: desktop ? "inset(7% 5% 14% 5% round 28px)" : "inset(5% 4% 14% 4% round 20px)", ease: "none" }, 0)
+            .to(img, { scale: 1.18, ease: "none" }, 0)
+            .to("#top .wrap", { yPercent: -18, opacity: 0, ease: "none" }, 0);
         }
 
         /* ---------- Headings: lines rise out of a mask ---------- */

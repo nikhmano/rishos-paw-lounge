@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PawPrint } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,20 @@ const links = [
   { href: "#reviews", label: "Reviews" },
   { href: "#ask-ai", label: "FAQ" },
 ];
+
+/** What the island says while you're inside each section. */
+const sectionLabels: Record<string, string> = {
+  why: "Why switch",
+  "the-place": "The place",
+  services: "Services",
+  "a-day-here": "A day here",
+  people: "The people",
+  safety: "Safety",
+  reviews: "Reviews",
+  book: "Book a visit",
+  "ask-ai": "Questions",
+  "find-us": "Find us",
+};
 
 export function Wordmark({ invert = false }: { invert?: boolean }) {
   return (
@@ -30,41 +45,155 @@ export function Wordmark({ invert = false }: { invert?: boolean }) {
   );
 }
 
+/**
+ * Dynamic-island header: a dark pill floating at the top centre.
+ * Wide with every link over the hero; past it, it shrinks to the logo, the section
+ * you're in and the booking button, and opens up again on hover or keyboard focus.
+ */
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
+  const reduce = useReducedMotion();
+  const [overHero, setOverHero] = useState(true);
+  // Is the island floating over a dark band (hero photo, navy sections)? Sets its text colour.
+  const [onDark, setOnDark] = useState(true);
+  const [open, setOpen] = useState(false);
+  const [section, setSection] = useState<string | null>(null);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      const hero = document.getElementById("top");
+      setOverHero(window.scrollY < (hero ? hero.offsetHeight * 0.6 : 8));
+      const y = 40;
+      setOnDark(
+        Array.from(document.querySelectorAll("[data-tone='dark']")).some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top <= y && r.bottom >= y;
+        }),
+      );
+      // The section crossing the middle of the screen names the island's label.
+      const mid = window.innerHeight * 0.45;
+      let current: string | null = null;
+      for (const id of Object.keys(sectionLabels)) {
+        const r = document.getElementById(id)?.getBoundingClientRect();
+        if (r && r.top <= mid && r.bottom >= mid) current = id;
+      }
+      setSection(current);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
+  const expanded = overHero || open;
+  const label = !overHero && section ? sectionLabels[section] : null;
+  const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 380, damping: 32, mass: 0.9 };
+  const fade = reduce ? { duration: 0 } : { duration: 0.22 };
+
   return (
-    <header
-      data-nav
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 h-[var(--header-h)] bg-cream/90 backdrop-blur-md transition-shadow duration-300",
-        scrolled && "shadow-[0_1px_0_var(--line)]",
-      )}
-    >
-      <nav aria-label="Main" className="wrap flex h-full items-center justify-between gap-6">
-        <a href="#top" aria-label="Risho's Paw Lounge, back to top" className="min-h-11 flex items-center">
-          <Wordmark />
-        </a>
-        <ul className="hidden items-center gap-7 lg:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="link-draw text-[15px] font-medium text-ink/80 hover:text-ink">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        {/* On phones the hero button and the bottom bar carry the action. */}
-        <a href="#book" data-magnetic className="btn btn-navy hidden min-h-11 px-5 text-[14px] sm:inline-flex">
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4">
+      <motion.nav
+        layout
+        transition={spring}
+        aria-label="Main"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
+        onPointerLeave={() => setOpen(false)}
+        onFocus={() => setOpen(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
+        }}
+        style={{ borderRadius: 999 }}
+        className={cn(
+          "glass-island pointer-events-auto relative flex h-[58px] items-center gap-2 overflow-hidden py-1.5 pr-1.5 pl-1.5 transition-colors duration-500",
+          onDark ? "glass-island-dark text-white" : "glass-island-light text-navy-deep",
+          expanded ? "w-full max-w-[1120px]" : "w-auto",
+        )}
+      >
+        <motion.a
+          layout="position"
+          transition={spring}
+          href="#top"
+          aria-label="Risho's Paw Lounge, back to top"
+          className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-full pr-3"
+        >
+          <span className="flex size-[46px] items-center justify-center rounded-full bg-sun text-navy-deep">
+            <PawPrint className="size-5" strokeWidth={2.4} aria-hidden />
+          </span>
+          <AnimatePresence initial={false} mode="popLayout">
+            {label && !open ? (
+              <motion.span
+                key={label}
+                initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
+                transition={fade}
+                className="flex items-center gap-2 text-[14.5px] font-medium whitespace-nowrap"
+              >
+                <span className="relative flex size-2" aria-hidden>
+                  <span className="absolute inset-0 animate-ping rounded-full bg-sun/70 motion-reduce:hidden" />
+                  <span className="relative size-2 rounded-full bg-sun" />
+                </span>
+                {label}
+              </motion.span>
+            ) : (
+              <motion.span
+                key="name"
+                initial={{ opacity: 0, filter: "blur(6px)" }}
+                animate={{ opacity: 1, filter: "blur(0px)" }}
+                exit={{ opacity: 0, filter: "blur(6px)" }}
+                transition={fade}
+                className="font-display text-[18px] leading-none font-semibold whitespace-nowrap"
+              >
+                Risho&apos;s Paw Lounge
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </motion.a>
+
+        <AnimatePresence initial={false}>
+          {expanded && (
+            <motion.ul
+              key="links"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: 0.25, delay: reduce ? 0 : 0.1 } }}
+              exit={{ opacity: 0, transition: { duration: 0.1 } }}
+              className="mx-auto hidden items-center gap-1 lg:flex"
+            >
+              {links.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className={cn(
+                      "flex min-h-11 items-center rounded-full px-4 text-[14.5px] font-medium transition-colors",
+                      !overHero && section === l.href.slice(1)
+                        ? onDark
+                          ? "bg-white/15"
+                          : "bg-navy/10"
+                        : onDark
+                          ? "text-white/80 hover:bg-white/10 hover:text-white"
+                          : "text-navy-deep/75 hover:bg-navy/8 hover:text-navy-deep",
+                    )}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </motion.ul>
+          )}
+        </AnimatePresence>
+
+        {/* Phones have the bottom bar for booking, so the island stays small there. */}
+        <motion.a
+          layout="position"
+          transition={spring}
+          href="#book"
+          className="btn btn-sun ml-auto hidden min-h-11 shrink-0 px-5 text-[14px] sm:inline-flex"
+        >
           Book a free visit
-        </a>
-      </nav>
+        </motion.a>
+      </motion.nav>
     </header>
   );
 }

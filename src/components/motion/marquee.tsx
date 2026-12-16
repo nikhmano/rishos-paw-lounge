@@ -68,6 +68,7 @@ export function Marquee({ tone = "navy" }: { tone?: "navy" | "sun" }) {
       ref={root}
       className={`overflow-hidden py-[clamp(1.5rem,3.5vw,3rem)] ${sun ? "bg-sun" : "bg-navy"}`}
       role="presentation"
+      data-tone={sun ? undefined : "dark"}
     >
       <p className="sr-only">Play. Run. Swim. Wag. Nap. Repeat.</p>
       <div ref={track} className="flex w-max will-change-transform">

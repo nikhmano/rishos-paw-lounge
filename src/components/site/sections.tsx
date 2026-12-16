@@ -148,7 +148,7 @@ export function Services() {
   const lead = services.filter((s) => "lead" in s && s.lead);
   const rest = services.filter((s) => !("lead" in s && s.lead));
   return (
-    <section id="services" aria-labelledby="services-title" className="section bg-navy text-white">
+    <section id="services" data-tone="dark" aria-labelledby="services-title" className="section bg-navy text-white">
       <div className="wrap">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">

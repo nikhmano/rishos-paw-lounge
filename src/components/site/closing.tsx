@@ -13,7 +13,7 @@ const visitSteps = [
 
 export function BookVisit() {
   return (
-    <section id="book" aria-labelledby="book-title" className="section bg-navy text-white">
+    <section id="book" data-tone="dark" aria-labelledby="book-title" className="section bg-navy text-white">
       {/* Phones: heading, form, then the steps. Desktop: heading and steps left, form right. */}
       <div className="wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-10">
         <div className="lg:col-span-5 lg:row-start-1">
