@@ -89,7 +89,7 @@ export function Panel({
             <X className="size-4" />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-auto px-6 py-5">{children}</div>
+        <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain px-6 py-5">{children}</div>
         {footer && <div className="flex justify-end gap-2 border-t border-(--a-line) px-6 py-3.5">{footer}</div>}
       </div>
     </div>

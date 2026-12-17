@@ -129,7 +129,7 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
         <h2 id="earned-title" className="mr-auto text-[13px] font-medium text-(--a-muted)">
           Earned
         </h2>
-        <div className="-mx-1 flex max-w-full gap-1 overflow-x-auto rounded-lg border border-(--a-line) bg-(--a-bg) p-0.5 [scrollbar-width:none] @xl:mx-0" role="group" aria-label="Period">
+        <div className="-mx-1 flex max-w-full gap-1 overflow-x-auto overscroll-x-contain rounded-lg border border-(--a-line) bg-(--a-bg) p-0.5 [scrollbar-width:none] @xl:mx-0" role="group" aria-label="Period">
           {RANGES.map((r) => (
             <button
               key={r.id}

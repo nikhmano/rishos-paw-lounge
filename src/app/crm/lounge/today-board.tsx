@@ -40,7 +40,7 @@ export function TodayBoard({ pets, stays, logs, now }: { pets: Pet[]; stays: Sta
   });
 
   return (
-    <div className="min-h-0 flex-1 overflow-auto">
+    <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain">
       <div className="grid grid-cols-2 border-b border-(--a-line) @5xl:grid-cols-4">
         <Stat label="In the Lounge now" value={inHouse.length} />
         <Stat label="Arriving today" value={arriving.length} />

@@ -67,7 +67,7 @@ export function PhoneList<T>({
           {action}
         </div>
         {chips && (
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]" role="group" aria-label="Filter">
+          <div className="-mx-4 flex gap-2 overflow-x-auto overscroll-x-contain px-4 [scrollbar-width:none]" role="group" aria-label="Filter">
             {chips.map((c) => {
               const n = rows.filter(c.test).length;
               const on = c.id === chip;
@@ -91,7 +91,7 @@ export function PhoneList<T>({
         )}
       </div>
 
-      <ul className="min-h-0 flex-1 space-y-2 overflow-auto px-4 pt-3 pb-6">
+      <ul className="min-h-0 flex-1 space-y-2 overflow-x-hidden overflow-y-auto overscroll-y-contain px-4 pt-3 pb-6">
         {shown.length === 0 && <li className="py-12 text-center text-[14px] text-(--a-muted-2)">{q ? "Nothing matches that." : empty}</li>}
         {shown.map((r) => (
           <li key={rowId(r)}>

@@ -23,7 +23,7 @@ async function AlreadyIn() {
 
 export default function SignInPage() {
   return (
-    <main className="grid min-h-0 flex-1 overflow-auto bg-(--a-bg) lg:grid-cols-[1.1fr_1fr]">
+    <main className="grid min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-(--a-bg) lg:grid-cols-[1.1fr_1fr]">
       {/* The place itself */}
       <div className="relative h-56 overflow-hidden sm:h-72 lg:h-auto">
         <Image

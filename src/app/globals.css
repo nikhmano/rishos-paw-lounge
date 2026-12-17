@@ -939,3 +939,17 @@ html.no-copy body {
 .sign-in-photo { animation: sign-in-settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .sign-in-shake { animation: sign-in-shake 0.38s ease-in-out; }
 @media (prefers-reduced-motion: reduce) { .sign-in-photo, .sign-in-shake { animation: none; } }
+
+/* Back office: the page itself never moves sideways or bounces; only its own areas scroll, up and down. */
+html:has(.admin),
+html:has(.admin) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  height: 100%;
+}
+.admin {
+  overflow: hidden;
+  overscroll-behavior: none;
+  width: 100%;
+  max-width: 100vw;
+}
