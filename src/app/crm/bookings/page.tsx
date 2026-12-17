@@ -12,7 +12,7 @@ export default function BookingsPage() {
   return (
     <>
       <PageHead title="Bookings" icon={<CalendarRange className="size-4" />} />
-      <Suspense fallback={<p className="p-6 text-[13px] text-[#8a8a8a]">Loading bookings…</p>}>
+      <Suspense fallback={<p className="p-6 text-[13px] text-(--a-muted-2)">Loading bookings…</p>}>
         <Bookings />
       </Suspense>
     </>

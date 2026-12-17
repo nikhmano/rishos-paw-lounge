@@ -903,3 +903,32 @@ html.m body,
 html.no-copy body {
   overscroll-behavior-y: none;
 }
+
+/* ---------- Admin (CRM + Pet management): pitch black ---------- */
+.admin {
+  color-scheme: dark;
+  background: #000;
+  --a-bg: #000000;
+  --a-panel: #0a0a0a;
+  --a-hover: #141414;
+  --a-active: #1c1c1e;
+  --a-select: #0e1530;
+  --a-accent-soft: #121a3a;
+  --a-line: #1f1f22;
+  --a-line-soft: #141416;
+  --a-ink: #ececee;
+  --a-ink-2: #cbccd0;
+  --a-muted: #a3a5ab;
+  --a-muted-2: #878990;
+  --a-faint: #686a71;
+  --a-danger: #ff8a80;
+  --a-warn-bg: #2a1913;
+  --a-warn-line: #4a2b1f;
+  --a-warn-ink: #ffb39a;
+  /* Brand navy is too dark to read on black: a lighter blue carries links, buttons and focus here. */
+  --navy: #6f88f7;
+  --navy-deep: #5b74e6;
+}
+.admin ::selection {
+  background: rgb(111 136 247 / 0.35);
+}

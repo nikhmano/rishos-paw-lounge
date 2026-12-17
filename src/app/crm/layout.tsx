@@ -24,7 +24,7 @@ export default function CrmLayout({ children }: LayoutProps<"/crm">) {
     return (
       <Shell
         banner={
-          <p className="shrink-0 bg-sun px-5 py-1.5 text-center text-[12.5px] font-semibold text-navy-deep">
+          <p className="shrink-0 bg-sun px-5 py-1.5 text-center text-[12.5px] font-semibold text-[#14204f]">
             Local preview: login is off because Clerk keys are not set.
           </p>
         }

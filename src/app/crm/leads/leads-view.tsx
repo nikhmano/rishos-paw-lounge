@@ -8,7 +8,7 @@ import { MessageCircle, PawPrint, Phone } from "lucide-react";
 import { DataGrid, type Column } from "@/components/crm/data-grid";
 import { Facts, GhostButton, Panel, PrimaryButton, Tag, inputCls } from "@/components/crm/ui";
 import { IST, LEAD_STATUS, PET_TYPE, fmtDateTime, type Lead, waLink } from "@/components/crm/model";
-import { leadToGuest, updateLead } from "./actions";
+import { leadToGuest, updateLead } from "../actions";
 
 const source = (l: Lead) => l.utmSource || "Direct";
 
@@ -32,7 +32,7 @@ export function LeadsView({ leads, now, target }: { leads: Lead[]; now: number; 
         value: (l) => l.petName,
         cell: (l) => (
           <span className="flex items-center gap-2">
-            <span className="flex size-5 shrink-0 items-center justify-center rounded bg-sun/40 text-[10px] font-bold text-navy-deep uppercase">
+            <span className="flex size-5 shrink-0 items-center justify-center rounded bg-sun/15 text-[10px] font-bold text-sun uppercase">
               {l.petName.slice(0, 1)}
             </span>
             <span className="truncate">{l.petName}</span>
@@ -123,9 +123,9 @@ export function LeadsView({ leads, now, target }: { leads: Lead[]; now: number; 
 
   return (
     <>
-      <div className="grid shrink-0 grid-cols-2 border-b border-[#ebebeb] lg:grid-cols-4">
+      <div className="grid shrink-0 grid-cols-2 border-b border-(--a-line) lg:grid-cols-4">
         <Stat label={`${monthName}: visits booked`} value={`${counted} / ${target}`}>
-          <span className="mt-2 block h-1.5 w-full max-w-48 overflow-hidden rounded-full bg-[#eeeeee]">
+          <span className="mt-2 block h-1.5 w-full max-w-48 overflow-hidden rounded-full bg-(--a-active)">
             <span className="block h-full rounded-full bg-navy" style={{ width: `${pct}%` }} />
           </span>
         </Stat>
@@ -150,10 +150,10 @@ export function LeadsView({ leads, now, target }: { leads: Lead[]; now: number; 
 
 function Stat({ label, value, hint, children }: { label: string; value: React.ReactNode; hint?: string; children?: React.ReactNode }) {
   return (
-    <div className="border-r border-[#ebebeb] px-5 py-3.5 last:border-r-0 max-lg:even:border-r-0 max-lg:[&:nth-child(-n+2)]:border-b">
-      <p className="text-[12px] font-medium text-[#7a7a7a]">{label}</p>
-      <p className="mt-0.5 text-[22px] font-semibold tracking-[-0.01em] text-[#1a1a1a] tabular-nums">{value}</p>
-      {hint && <p className="text-[11.5px] text-[#9a9a9a]">{hint}</p>}
+    <div className="border-r border-(--a-line) px-5 py-3.5 last:border-r-0 max-lg:even:border-r-0 max-lg:[&:nth-child(-n+2)]:border-b">
+      <p className="text-[12px] font-medium text-(--a-muted-2)">{label}</p>
+      <p className="mt-0.5 text-[22px] font-semibold tracking-[-0.01em] text-(--a-ink) tabular-nums">{value}</p>
+      {hint && <p className="text-[11.5px] text-(--a-faint)">{hint}</p>}
       {children}
     </div>
   );
@@ -207,20 +207,20 @@ function LeadPanel({ lead, onClose }: { lead: Lead | null; onClose: () => void }
       }
     >
       <div className="flex gap-2">
-        <a href={`tel:${lead.phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#e5e5e5] px-3 text-[13px] font-medium hover:bg-[#f5f5f5]">
+        <a href={`tel:${lead.phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-(--a-line) px-3 text-[13px] font-medium hover:bg-(--a-hover)">
           <Phone className="size-3.5" /> Call
         </a>
         <a
           href={waLink(lead.phone, message)}
           target="_blank"
           rel="noopener"
-          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#e5e5e5] px-3 text-[13px] font-medium hover:bg-[#f5f5f5]"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-(--a-line) px-3 text-[13px] font-medium hover:bg-(--a-hover)"
         >
           <MessageCircle className="size-3.5" /> WhatsApp
         </a>
       </div>
 
-      <h3 className="mt-6 mb-2 text-[12px] font-semibold tracking-wide text-[#8a8a8a] uppercase">Status</h3>
+      <h3 className="mt-6 mb-2 text-[12px] font-semibold tracking-wide text-(--a-muted-2) uppercase">Status</h3>
       <div className="flex flex-wrap gap-1.5">
         {Object.entries(LEAD_STATUS).map(([k, v]) => (
           <button
@@ -239,7 +239,7 @@ function LeadPanel({ lead, onClose }: { lead: Lead | null; onClose: () => void }
         ))}
       </div>
 
-      <h3 className="mt-6 mb-2 text-[12px] font-semibold tracking-wide text-[#8a8a8a] uppercase">Details</h3>
+      <h3 className="mt-6 mb-2 text-[12px] font-semibold tracking-wide text-(--a-muted-2) uppercase">Details</h3>
       <Facts
         rows={[
           ["Pet", `${lead.petName} (${PET_TYPE[lead.petType] ?? lead.petType}${lead.petWeight ? `, ${lead.petWeight}` : ""})`],
@@ -255,7 +255,7 @@ function LeadPanel({ lead, onClose }: { lead: Lead | null; onClose: () => void }
         ]}
       />
 
-      <h3 className="mt-6 mb-2 text-[12px] font-semibold tracking-wide text-[#8a8a8a] uppercase">Notes</h3>
+      <h3 className="mt-6 mb-2 text-[12px] font-semibold tracking-wide text-(--a-muted-2) uppercase">Notes</h3>
       <textarea
         value={notes}
         onChange={(e) => setNotes(e.target.value)}

@@ -12,7 +12,7 @@ export default function LoungePage() {
   return (
     <>
       <PageHead title="Today in the Lounge" icon={<Sun className="size-4" />} />
-      <Suspense fallback={<p className="p-6 text-[13px] text-[#8a8a8a]">Loading the Lounge…</p>}>
+      <Suspense fallback={<p className="p-6 text-[13px] text-(--a-muted-2)">Loading the Lounge…</p>}>
         <Today />
       </Suspense>
     </>

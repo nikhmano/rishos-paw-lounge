@@ -12,7 +12,7 @@ export default function GuestsPage({ searchParams }: PageProps<"/crm/guests">) {
   return (
     <>
       <PageHead title="Guests" icon={<PawPrint className="size-4" />} />
-      <Suspense fallback={<p className="p-6 text-[13px] text-[#8a8a8a]">Loading guests…</p>}>
+      <Suspense fallback={<p className="p-6 text-[13px] text-(--a-muted-2)">Loading guests…</p>}>
         <Guests searchParams={searchParams} />
       </Suspense>
     </>

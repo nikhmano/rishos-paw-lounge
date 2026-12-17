@@ -60,7 +60,7 @@ export function GuestsView({
       value: (p) => p.name,
       cell: (p) => (
         <span className="flex items-center gap-2">
-          <span className="flex size-5 shrink-0 items-center justify-center rounded bg-sun/40 text-[10px] font-bold text-navy-deep uppercase">
+          <span className="flex size-5 shrink-0 items-center justify-center rounded bg-sun/15 text-[10px] font-bold text-sun uppercase">
             {p.name.slice(0, 1)}
           </span>
           <span className="truncate">{p.name}</span>
@@ -79,7 +79,7 @@ export function GuestsView({
         ) : p.next ? (
           <Tag tone="navy">Booked</Tag>
         ) : (
-          <span className="text-[#9a9a9a]">At home</span>
+          <span className="text-(--a-faint)">At home</span>
         ),
     },
     { id: "type", label: "Type", width: 90, type: "enum", value: (p) => PET_TYPE[p.type] },

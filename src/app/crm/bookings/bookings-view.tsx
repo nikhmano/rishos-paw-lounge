@@ -33,7 +33,7 @@ export function BookingsView({ pets, stays, logs, now }: { pets: Pet[]; stays: S
       value: (s) => s.pet?.name,
       cell: (s) => (
         <span className="flex items-center gap-2">
-          <span className="flex size-5 shrink-0 items-center justify-center rounded bg-sun/40 text-[10px] font-bold text-navy-deep uppercase">
+          <span className="flex size-5 shrink-0 items-center justify-center rounded bg-sun/15 text-[10px] font-bold text-sun uppercase">
             {s.pet?.name.slice(0, 1)}
           </span>
           <span className="truncate">{s.pet?.name ?? "Removed"}</span>

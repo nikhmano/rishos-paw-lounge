@@ -41,7 +41,8 @@ Price list for the email: `src/content/pricing.ts` (empty until the client suppl
 - UTM tags + fbclid are captured on landing (sessionStorage) and stored with the lead.
 
 ### CRM + Lounge manager
-`/crm` (Leads), `/crm/lounge` (Today), `/crm/guests`, `/crm/bookings`. One sheet engine for every table:
+`/crm` is the front door: pick CRM (`/crm/leads`) or Pet management (`/crm/lounge` Today, `/crm/guests`, `/crm/bookings`).
+Pitch-black theme (Attio-like): colours are `--a-*` tokens on `.admin` in globals.css; never hard-code greys there. One sheet engine for every table:
 `src/components/crm/data-grid.tsx` (Sheets-style sort, filter by values/condition, search, hide/resize columns,
 cell select + copy, CSV). Convex tables: `pets`, `stays` (suite clash check), `careLogs` in `convex/lounge.ts`.
 Clerk login, plus `CRM_ALLOWED_EMAILS` allowlist checked in `src/lib/server/staff.ts`.

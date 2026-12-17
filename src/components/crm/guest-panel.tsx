@@ -123,7 +123,7 @@ export function LogBar({ pet, stay, compact = false }: { pet: Pet; stay?: Stay; 
               onClick={() => (k === "note" || k === "meds" || k === "vet" ? setKind(kind === k ? null : k) : save(k))}
               title={label}
               className={`inline-flex h-7 items-center gap-1.5 rounded-md border px-2 text-[12px] font-medium transition-colors disabled:opacity-50 ${
-                kind === k ? "border-navy/40 bg-[#f4f6fd] text-navy" : "border-[#e5e5e5] bg-white text-[#3d3d3d] hover:bg-[#f5f5f5]"
+                kind === k ? "border-navy/40 bg-(--a-select) text-navy" : "border-(--a-line) bg-(--a-bg) text-(--a-ink-2) hover:bg-(--a-hover)"
               }`}
             >
               <Icon className="size-3.5" aria-hidden />
@@ -158,21 +158,21 @@ export function LogBar({ pet, stay, compact = false }: { pet: Pet; stay?: Stay; 
 }
 
 export function LogList({ logs, empty = "Nothing logged yet." }: { logs: CareLog[]; empty?: string }) {
-  if (!logs.length) return <p className="text-[13px] text-[#9a9a9a]">{empty}</p>;
+  if (!logs.length) return <p className="text-[13px] text-(--a-faint)">{empty}</p>;
   return (
     <ol className="space-y-0.5">
       {logs.map((l) => {
         const Icon = LOG_ICON[l.kind] ?? NotebookPen;
         return (
-          <li key={l._id} className="flex items-start gap-2.5 rounded-md px-1.5 py-1.5 text-[13px] hover:bg-[#fafafa]">
-            <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded bg-[#f3f3f3] text-[#5c5c5c]">
+          <li key={l._id} className="flex items-start gap-2.5 rounded-md px-1.5 py-1.5 text-[13px] hover:bg-(--a-panel)">
+            <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded bg-(--a-hover) text-(--a-muted)">
               <Icon className="size-3" aria-hidden />
             </span>
             <span className="min-w-0 flex-1">
               <span className="font-medium">{LOG_KIND[l.kind] ?? l.kind}</span>
-              {l.note && <span className="text-[#5c5c5c]"> · {l.note}</span>}
+              {l.note && <span className="text-(--a-muted)"> · {l.note}</span>}
             </span>
-            <span className="shrink-0 text-[12px] text-[#9a9a9a] tabular-nums">{fmtDateTime(l.at)}</span>
+            <span className="shrink-0 text-[12px] text-(--a-faint) tabular-nums">{fmtDateTime(l.at)}</span>
           </li>
         );
       })}
@@ -210,7 +210,7 @@ export function GuestPanel({
       onClose={onClose}
       title={
         <span className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-sun/40 text-navy-deep">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-sun text-[#14204f]">
             <PawPrint className="size-4" aria-hidden />
           </span>
           {pet.name}
@@ -234,14 +234,14 @@ export function GuestPanel({
       }
     >
       <div className="flex gap-2">
-        <a href={`tel:${pet.phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#e5e5e5] px-3 text-[13px] font-medium hover:bg-[#f5f5f5]">
+        <a href={`tel:${pet.phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-(--a-line) px-3 text-[13px] font-medium hover:bg-(--a-hover)">
           <Phone className="size-3.5" /> Call {first}
         </a>
         <a
           href={waLink(pet.phone, `Hi ${first}, this is Risho's Paw Lounge with an update on ${pet.name}.`)}
           target="_blank"
           rel="noopener"
-          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#e5e5e5] px-3 text-[13px] font-medium hover:bg-[#f5f5f5]"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-(--a-line) px-3 text-[13px] font-medium hover:bg-(--a-hover)"
         >
           <MessageCircle className="size-3.5" /> WhatsApp
         </a>
@@ -273,14 +273,14 @@ export function GuestPanel({
 
       <H>Bookings ({mine.length})</H>
       {mine.length === 0 ? (
-        <p className="text-[13px] text-[#9a9a9a]">No bookings yet.</p>
+        <p className="text-[13px] text-(--a-faint)">No bookings yet.</p>
       ) : (
-        <ul className="divide-y divide-[#f0f0f0] rounded-lg border border-[#ebebeb]">
+        <ul className="divide-y divide-(--a-line-soft) rounded-lg border border-(--a-line)">
           {mine.map((s) => (
             <li key={s._id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3.5 py-2.5 text-[13px]">
               <span className="min-w-0 flex-1">
                 <span className="font-medium">{STAY_KIND[s.kind]}</span>
-                <span className="text-[#6b6b6b]">
+                <span className="text-(--a-muted)">
                   {" "}
                   · {fmtDateTime(s.checkIn)} → {s.kind === "daycare" ? fmtTime(s.checkOut) : fmtDateTime(s.checkOut)} ·{" "}
                   {stayLength(s)}
@@ -301,5 +301,5 @@ export function GuestPanel({
 }
 
 function H({ children }: { children: React.ReactNode }) {
-  return <h3 className="mt-6 mb-2 text-[12px] font-semibold tracking-wide text-[#8a8a8a] uppercase">{children}</h3>;
+  return <h3 className="mt-6 mb-2 text-[12px] font-semibold tracking-wide text-(--a-muted-2) uppercase">{children}</h3>;
 }

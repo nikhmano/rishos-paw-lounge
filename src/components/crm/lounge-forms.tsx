@@ -121,7 +121,7 @@ export function PetForm({
           <textarea name="notes" rows={2} defaultValue={v("notes")} className={`${inputCls} h-auto py-2`} />
         </Field>
 
-        {error && <p className="col-span-2 text-[13px] text-[#b42318]">{error}</p>}
+        {error && <p className="col-span-2 text-[13px] text-(--a-danger)">{error}</p>}
         <div className="col-span-2 mt-2 flex justify-end gap-2">
           <GhostButton type="button" onClick={onClose}>
             Cancel
@@ -199,14 +199,14 @@ export function StayForm({
           </select>
         </Field>
         <div className="col-span-2">
-          <span className="mb-1 block text-[12px] font-medium text-[#6b6b6b]">Kind</span>
-          <div className="inline-flex rounded-md border border-[#e2e2e2] p-0.5">
+          <span className="mb-1 block text-[12px] font-medium text-(--a-muted)">Kind</span>
+          <div className="inline-flex rounded-md border border-(--a-line) p-0.5">
             {(["boarding", "daycare"] as const).map((k) => (
               <button
                 key={k}
                 type="button"
                 onClick={() => setKind(k)}
-                className={`h-8 rounded px-3 text-[13px] font-medium ${kind === k ? "bg-navy text-white" : "text-[#5c5c5c]"}`}
+                className={`h-8 rounded px-3 text-[13px] font-medium ${kind === k ? "bg-navy text-white" : "text-(--a-muted)"}`}
               >
                 {k === "boarding" ? "Boarding" : "Day care"}
               </button>
@@ -230,14 +230,14 @@ export function StayForm({
         <Field label="Notes" className="col-span-2">
           <textarea name="notes" rows={3} className={`${inputCls} h-auto py-2`} />
         </Field>
-        {error && <p className="col-span-2 text-[13px] text-[#b42318]">{error}</p>}
+        {error && <p className="col-span-2 text-[13px] text-(--a-danger)">{error}</p>}
         <div className="col-span-2 mt-2 flex justify-end gap-2">
           <GhostButton type="button" onClick={onClose}>
             Cancel
           </GhostButton>
           <PrimaryButton disabled={pending || pets.length === 0}>{pending ? "Saving…" : "Save booking"}</PrimaryButton>
         </div>
-        {pets.length === 0 && <p className="col-span-2 text-[12.5px] text-[#8a8a8a]">Add a guest first.</p>}
+        {pets.length === 0 && <p className="col-span-2 text-[12.5px] text-(--a-muted-2)">Add a guest first.</p>}
       </form>
     </Panel>
   );
@@ -245,7 +245,7 @@ export function StayForm({
 
 function Section({ children }: { children: string }) {
   return (
-    <p className="col-span-2 mt-2 border-b border-[#f0f0f0] pb-1.5 text-[12px] font-semibold tracking-wide text-[#8a8a8a] uppercase first:mt-0">
+    <p className="col-span-2 mt-2 border-b border-(--a-line-soft) pb-1.5 text-[12px] font-semibold tracking-wide text-(--a-muted-2) uppercase first:mt-0">
       {children}
     </p>
   );

@@ -258,25 +258,25 @@ export function DataGrid<T>({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#ebebeb] px-4 py-2.5">
+      <div className="flex flex-wrap items-center gap-2 border-b border-(--a-line) px-4 py-2.5">
         <label className="relative flex items-center">
           <span className="sr-only">Search</span>
-          <Search className="pointer-events-none absolute left-2.5 size-3.5 text-[#8a8a8a]" aria-hidden />
+          <Search className="pointer-events-none absolute left-2.5 size-3.5 text-(--a-muted-2)" aria-hidden />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search"
-            className="h-8 w-52 rounded-md border border-[#e5e5e5] bg-white pr-2 pl-8 text-[13px] outline-none placeholder:text-[#a3a3a3] focus:border-navy/50 focus:ring-2 focus:ring-navy/10"
+            className="h-8 w-52 rounded-md border border-(--a-line) bg-(--a-bg) pr-2 pl-8 text-[13px] outline-none placeholder:text-(--a-faint) focus:border-navy/50 focus:ring-2 focus:ring-navy/10"
           />
         </label>
 
         {sorts.map((s, i) => (
           <Chip key={s.id} onRemove={() => setSorts((x) => x.filter((y) => y.id !== s.id))}>
             <ArrowDownWideNarrow className="size-3.5" aria-hidden />
-            {i > 0 && <span className="text-[#8a8a8a]">then</span>}
+            {i > 0 && <span className="text-(--a-muted-2)">then</span>}
             {byId.get(s.id)?.label}
             <button
-              className="text-[#6b6b6b] underline-offset-2 hover:underline"
+              className="text-(--a-muted) underline-offset-2 hover:underline"
               onClick={() => sortBy(s.id, s.dir === "asc" ? "desc" : "asc", true)}
             >
               {s.dir === "asc" ? "A→Z" : "Z→A"}
@@ -304,7 +304,7 @@ export function DataGrid<T>({
               }
             >
               <Filter className="size-3.5" aria-hidden />
-              {c?.label}: <span className="max-w-40 truncate text-[#6b6b6b]">{desc}</span>
+              {c?.label}: <span className="max-w-40 truncate text-(--a-muted)">{desc}</span>
             </Chip>
           );
         })}
@@ -316,10 +316,10 @@ export function DataGrid<T>({
             </ToolButton>
             {colsOpen && (
               <Popover onClose={() => setColsOpen(false)} className="right-0 top-9 w-56">
-                <p className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wide text-[#8a8a8a] uppercase">Show columns</p>
+                <p className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wide text-(--a-muted-2) uppercase">Show columns</p>
                 <div className="max-h-72 overflow-auto pb-1">
                   {columns.map((c) => (
-                    <label key={c.id} className="flex cursor-pointer items-center gap-2.5 px-3 py-1.5 text-[13px] hover:bg-[#f5f5f5]">
+                    <label key={c.id} className="flex cursor-pointer items-center gap-2.5 px-3 py-1.5 text-[13px] hover:bg-(--a-hover)">
                       <input
                         type="checkbox"
                         className="accent-navy"
@@ -356,7 +356,7 @@ export function DataGrid<T>({
         className="relative min-h-0 flex-1 overflow-auto outline-none"
       >
         <table
-          className="table-fixed border-separate border-spacing-0 text-[13px] text-[#1f1f1f]"
+          className="table-fixed border-separate border-spacing-0 text-[13px] text-(--a-ink)"
           style={{ width: ROWNUM + visible.reduce((n, c) => n + widthOf(c), 0) + 40, minWidth: "100%" }}
         >
           <colgroup>
@@ -368,7 +368,7 @@ export function DataGrid<T>({
           </colgroup>
           <thead>
             <tr>
-              <th className="sticky top-0 left-0 z-30 h-9 border-r border-b border-[#ebebeb] bg-[#fafafa]" />
+              <th className="sticky top-0 left-0 z-30 h-9 border-r border-b border-(--a-line) bg-(--a-panel)" />
               {visible.map((c, ci) => {
                 const sorted = sorts.find((s) => s.id === c.id);
                 const filtered = !!filters[c.id];
@@ -377,14 +377,14 @@ export function DataGrid<T>({
                     key={c.id}
                     style={pinFirst && ci === 0 ? { left: ROWNUM } : undefined}
                     className={cn(
-                      "group sticky top-0 z-20 h-9 border-r border-b border-[#ebebeb] bg-[#fafafa] p-0 text-left font-medium text-[#5c5c5c]",
+                      "group sticky top-0 z-20 h-9 border-r border-b border-(--a-line) bg-(--a-panel) p-0 text-left font-medium text-(--a-muted)",
                       pinFirst && ci === 0 && "z-30",
                     )}
                   >
                     <button
                       onClick={(e) => openMenu(c.id, e.currentTarget)}
                       className={cn(
-                        "flex h-9 w-full items-center gap-1.5 px-3 text-left hover:bg-[#f0f0f0]",
+                        "flex h-9 w-full items-center gap-1.5 px-3 text-left hover:bg-(--a-hover)",
                         c.align === "right" && "justify-end",
                         (sorted || filtered) && "text-navy",
                       )}
@@ -398,13 +398,13 @@ export function DataGrid<T>({
                   </th>
                 );
               })}
-              <th className="sticky top-0 z-20 border-b border-[#ebebeb] bg-[#fafafa]" />
+              <th className="sticky top-0 z-20 border-b border-(--a-line) bg-(--a-panel)" />
             </tr>
           </thead>
           <tbody>
             {view.map((r, ri) => (
               <tr key={rowId(r)} className="group/row" onDoubleClick={() => onOpen?.(r)}>
-                <td className="sticky left-0 z-10 h-9 border-r border-b border-[#f0f0f0] bg-[#fafafa] p-0 text-center text-[11.5px] text-[#9a9a9a] tabular-nums group-hover/row:bg-[#f3f3f3]">
+                <td className="sticky left-0 z-10 h-9 border-r border-b border-(--a-line-soft) bg-(--a-panel) p-0 text-center text-[11.5px] text-(--a-faint) tabular-nums group-hover/row:bg-(--a-hover)">
                   {onOpen ? (
                     <button
                       onClick={() => onOpen(r)}
@@ -427,30 +427,30 @@ export function DataGrid<T>({
                       onMouseDown={() => setActive({ r: ri, c: ci })}
                       style={pinFirst && ci === 0 ? { left: ROWNUM } : undefined}
                       className={cn(
-                        "h-9 max-w-0 border-r border-b border-[#f0f0f0] bg-white px-3 whitespace-nowrap group-hover/row:bg-[#fafafa]",
+                        "h-9 max-w-0 border-r border-b border-(--a-line-soft) bg-(--a-bg) px-3 whitespace-nowrap group-hover/row:bg-(--a-panel)",
                         pinFirst && ci === 0 && "sticky z-10 font-medium",
                         c.align === "right" && "text-right tabular-nums",
-                        isActive && "relative bg-[#f4f6fd] outline-2 -outline-offset-2 outline-navy group-hover/row:bg-[#f4f6fd]",
+                        isActive && "relative bg-(--a-select) outline-2 -outline-offset-2 outline-navy group-hover/row:bg-(--a-select)",
                       )}
                     >
                       <div className="truncate">{c.cell ? c.cell(r) : textOf(c, r)}</div>
                     </td>
                   );
                 })}
-                <td className="border-b border-[#f0f0f0] bg-white group-hover/row:bg-[#fafafa]" />
+                <td className="border-b border-(--a-line-soft) bg-(--a-bg) group-hover/row:bg-(--a-panel)" />
               </tr>
             ))}
           </tbody>
         </table>
         {view.length === 0 && (
-          <p className="px-6 py-16 text-center text-[13px] text-[#8a8a8a]">
+          <p className="px-6 py-16 text-center text-[13px] text-(--a-muted-2)">
             {rows.length ? "No rows match these filters." : empty}
           </p>
         )}
       </div>
 
       {/* Status bar */}
-      <div className="flex h-8 shrink-0 items-center gap-4 border-t border-[#ebebeb] bg-[#fafafa] px-4 text-[12px] text-[#7a7a7a]">
+      <div className="flex h-8 shrink-0 items-center gap-4 border-t border-(--a-line) bg-(--a-panel) px-4 text-[12px] text-(--a-muted-2)">
         <span>
           {view.length === rows.length ? `${rows.length} rows` : `${view.length} of ${rows.length} rows`}
         </span>
@@ -568,7 +568,7 @@ function ColumnMenu<T>({
       role="dialog"
       aria-label={`${c.label} column`}
       style={{ left: at.x, top: at.y }}
-      className="fixed z-50 w-[288px] rounded-xl border border-[#e5e5e5] bg-white py-1.5 text-[13px] text-[#1f1f1f] shadow-[0_12px_40px_-12px_rgb(0_0_0/0.25)]"
+      className="fixed z-50 w-[288px] rounded-xl border border-(--a-line) bg-(--a-bg) py-1.5 text-[13px] text-(--a-ink) shadow-[0_12px_40px_-12px_rgb(0_0_0/0.25)]"
     >
       <MenuItem onClick={() => onSort("asc")} icon={<ArrowDownAZ className="size-4" />}>
         Sort {az[0]}
@@ -579,14 +579,14 @@ function ColumnMenu<T>({
       <MenuItem onClick={onHide} icon={<EyeOff className="size-4" />}>
         Hide column
       </MenuItem>
-      <div className="my-1.5 border-t border-[#efefef]" />
+      <div className="my-1.5 border-t border-(--a-line-soft)" />
 
       <div className="px-3 pb-1">
-        <p className="py-1 text-[11px] font-semibold tracking-wide text-[#8a8a8a] uppercase">Filter by condition</p>
+        <p className="py-1 text-[11px] font-semibold tracking-wide text-(--a-muted-2) uppercase">Filter by condition</p>
         <select
           value={op}
           onChange={(e) => setOp(e.target.value as Op | "")}
-          className="h-8 w-full rounded-md border border-[#e5e5e5] bg-white px-2 text-[13px]"
+          className="h-8 w-full rounded-md border border-(--a-line) bg-(--a-bg) px-2 text-[13px]"
         >
           <option value="">None</option>
           {OPS[type].map((o) => (
@@ -603,13 +603,13 @@ function ColumnMenu<T>({
             onChange={(e) => setArg(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && apply()}
             placeholder="Value"
-            className="mt-1.5 h-8 w-full rounded-md border border-[#e5e5e5] px-2 text-[13px] outline-none focus:border-navy/50"
+            className="mt-1.5 h-8 w-full rounded-md border border-(--a-line) px-2 text-[13px] outline-none focus:border-navy/50"
           />
         )}
       </div>
 
       <div className="px-3 pt-2">
-        <p className="py-1 text-[11px] font-semibold tracking-wide text-[#8a8a8a] uppercase">Filter by values</p>
+        <p className="py-1 text-[11px] font-semibold tracking-wide text-(--a-muted-2) uppercase">Filter by values</p>
         <div className="flex gap-3 pb-1.5 text-[12px] text-navy">
           <button onClick={() => setPicked(new Set(counts.map(([k]) => k)))} className="hover:underline">
             Select all
@@ -622,12 +622,12 @@ function ColumnMenu<T>({
           value={find}
           onChange={(e) => setFind(e.target.value)}
           placeholder="Search values"
-          className="h-8 w-full rounded-md border border-[#e5e5e5] px-2 text-[13px] outline-none focus:border-navy/50"
+          className="h-8 w-full rounded-md border border-(--a-line) px-2 text-[13px] outline-none focus:border-navy/50"
         />
       </div>
-      <div className="mx-3 mt-1.5 max-h-52 overflow-auto rounded-md border border-[#f0f0f0]">
+      <div className="mx-3 mt-1.5 max-h-52 overflow-auto rounded-md border border-(--a-line-soft)">
         {shown.map(([k, n]) => (
-          <label key={k} className="flex cursor-pointer items-center gap-2.5 px-2.5 py-1.5 hover:bg-[#f5f5f5]">
+          <label key={k} className="flex cursor-pointer items-center gap-2.5 px-2.5 py-1.5 hover:bg-(--a-hover)">
             <input
               type="checkbox"
               className="accent-navy"
@@ -641,20 +641,20 @@ function ColumnMenu<T>({
                 })
               }
             />
-            <span className={cn("min-w-0 flex-1 truncate", k === BLANK && "text-[#8a8a8a] italic")}>{k}</span>
-            <span className="text-[11.5px] text-[#9a9a9a] tabular-nums">{n}</span>
+            <span className={cn("min-w-0 flex-1 truncate", k === BLANK && "text-(--a-muted-2) italic")}>{k}</span>
+            <span className="text-[11.5px] text-(--a-faint) tabular-nums">{n}</span>
           </label>
         ))}
-        {shown.length === 0 && <p className="px-2.5 py-3 text-[12px] text-[#8a8a8a]">No values</p>}
+        {shown.length === 0 && <p className="px-2.5 py-3 text-[12px] text-(--a-muted-2)">No values</p>}
       </div>
 
-      <div className="mt-2.5 flex justify-end gap-2 border-t border-[#efefef] px-3 pt-2.5 pb-1">
+      <div className="mt-2.5 flex justify-end gap-2 border-t border-(--a-line-soft) px-3 pt-2.5 pb-1">
         {filter && (
-          <button onClick={() => onFilter(undefined)} className="mr-auto h-8 px-2 text-[13px] text-[#6b6b6b] hover:text-ink">
+          <button onClick={() => onFilter(undefined)} className="mr-auto h-8 px-2 text-[13px] text-(--a-muted) hover:text-ink">
             Remove filter
           </button>
         )}
-        <button onClick={onClose} className="h-8 rounded-md px-3 text-[13px] hover:bg-[#f3f3f3]">
+        <button onClick={onClose} className="h-8 rounded-md px-3 text-[13px] hover:bg-(--a-hover)">
           Cancel
         </button>
         <button onClick={apply} className="h-8 rounded-md bg-navy px-3.5 text-[13px] font-medium text-white hover:bg-navy-deep">
@@ -669,8 +669,8 @@ function ColumnMenu<T>({
 
 function MenuItem({ children, icon, onClick }: { children: ReactNode; icon: ReactNode; onClick: () => void }) {
   return (
-    <button onClick={onClick} className="flex h-8 w-full items-center gap-2.5 px-3 text-left hover:bg-[#f5f5f5]">
-      <span className="text-[#6b6b6b]">{icon}</span>
+    <button onClick={onClick} className="flex h-8 w-full items-center gap-2.5 px-3 text-left hover:bg-(--a-hover)">
+      <span className="text-(--a-muted)">{icon}</span>
       {children}
     </button>
   );
@@ -681,7 +681,7 @@ export function ToolButton({ className, ...p }: React.ButtonHTMLAttributes<HTMLB
     <button
       {...p}
       className={cn(
-        "inline-flex h-8 items-center gap-1.5 rounded-md border border-[#e5e5e5] bg-white px-2.5 text-[13px] font-medium text-[#3d3d3d] transition-colors hover:bg-[#f5f5f5]",
+        "inline-flex h-8 items-center gap-1.5 rounded-md border border-(--a-line) bg-(--a-bg) px-2.5 text-[13px] font-medium text-(--a-ink-2) transition-colors hover:bg-(--a-hover)",
         className,
       )}
     />
@@ -701,7 +701,7 @@ function Chip({
     <span
       onClick={onClick}
       className={cn(
-        "inline-flex h-8 items-center gap-1.5 rounded-md border border-navy/15 bg-[#f4f6fd] pr-1 pl-2.5 text-[12.5px] font-medium text-navy",
+        "inline-flex h-8 items-center gap-1.5 rounded-md border border-navy/15 bg-(--a-select) pr-1 pl-2.5 text-[12.5px] font-medium text-navy",
         onClick && "cursor-pointer",
       )}
     >
@@ -738,7 +738,7 @@ export function Popover({ children, onClose, className }: { children: ReactNode;
     <div
       ref={ref}
       className={cn(
-        "absolute z-50 rounded-xl border border-[#e5e5e5] bg-white py-1 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.25)]",
+        "absolute z-50 rounded-xl border border-(--a-line) bg-(--a-bg) py-1 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.25)]",
         className,
       )}
     >
