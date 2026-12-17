@@ -72,15 +72,15 @@ export function WhySwitch() {
       const flips = items.map((row) =>
         gsap
           .timeline({ paused: true, onUpdate: sync })
-          .to(row.querySelector("[data-strike]"), { scaleX: 1, ease: "power2.inOut", duration: 0.45 }, 0)
-          .to(row.querySelector("[data-bg]"), { scaleX: 1, ease: "power3.inOut", duration: 0.7 }, 0.7)
-          .to(row.querySelector("[data-home]"), { yPercent: -105, opacity: 0, ease: "power3.in", duration: 0.35 }, 0.75)
-          .to(row.querySelector("[data-here]"), { yPercent: 0, opacity: 1, ease: "power3.out", duration: 0.5 }, 1),
+          .to(row.querySelector("[data-strike]"), { scaleX: 1, ease: "power3.out", duration: 0.22 }, 0)
+          .to(row.querySelector("[data-bg]"), { scaleX: 1, ease: "power3.inOut", duration: 0.4 }, 0.28)
+          .to(row.querySelector("[data-home]"), { yPercent: -105, opacity: 0, ease: "power3.in", duration: 0.22 }, 0.32)
+          .to(row.querySelector("[data-here]"), { yPercent: 0, opacity: 1, ease: "power3.out", duration: 0.32 }, 0.46),
       );
       let queued: gsap.core.Tween[] = [];
 
       go.current = (side) => {
-        // The toggle moves first (its CSS slide is 0.3 s); the rows start once it has landed.
+        // The rows start with the toggle's slide, one after another, so the first scratch lands at once.
         setOn(side);
         queued.forEach((c) => c.kill());
         if (still) {
@@ -90,8 +90,8 @@ export function WhySwitch() {
         }
         queued = flips.map((t, i) =>
           side === "here"
-            ? gsap.delayedCall(0.35 + i * 0.18, () => void t.timeScale(1).play())
-            : gsap.delayedCall(0.35 + (flips.length - 1 - i) * 0.1, () => void t.timeScale(1.6).reverse()),
+            ? gsap.delayedCall(0.05 + i * 0.09, () => void t.timeScale(1).play())
+            : gsap.delayedCall(0.05 + (flips.length - 1 - i) * 0.06, () => void t.timeScale(1.6).reverse()),
         );
       };
     },
