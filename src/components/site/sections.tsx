@@ -4,6 +4,7 @@ import entrance from "@/assets/photos/entrance-lawn.webp";
 import sideLawn from "@/assets/photos/side-lawn-palms.webp";
 import kennel from "@/assets/photos/kennel-hall.webp";
 import vet from "@/assets/photos/vet-dr-poornima.webp";
+import randhir from "@/assets/photos/randhir-maney.webp";
 import pool from "@/assets/photos/pool-and-lawn.webp";
 import playYard from "@/assets/photos/play-yard-mural.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
@@ -77,6 +78,7 @@ export function People() {
     {
       icon: Stethoscope,
       name: business.vet,
+      photo: vet,
       role: "In-house vet",
       body: "On site day and night. Vaccinations and check-ups during the stay.",
       tag: "24/7",
@@ -84,6 +86,7 @@ export function People() {
     {
       icon: HeartHandshake,
       name: business.behaviourist,
+      photo: randhir,
       role: "Dog psychologist and behaviourist",
       body: "Helps anxious dogs settle in, and works on pulling, reactivity and manners.",
       tag: "Behaviour",
@@ -93,7 +96,7 @@ export function People() {
     <section id="people" aria-labelledby="people-title" className="section on-photo lg:py-[clamp(3.5rem,9vh,8rem)]!">
       <SectionPhoto src={kennel} position="50% 40%" />
       <div className="wrap grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-6">
           <p className="eyebrow text-navy">The people</p>
           <h2 id="people-title" className="h2 mt-4">
             The same faces, every single day.
@@ -109,8 +112,8 @@ export function People() {
                 key={p.name}
                 className="group flex items-start gap-5 border-b border-navy/15 py-6 transition-colors duration-300 hover:bg-white/50"
               >
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-navy text-sun transition-transform duration-500 ease-[cubic-bezier(0.3,0.7,0.2,1)] group-hover:-rotate-12">
-                  <p.icon className="size-5" strokeWidth={2} aria-hidden />
+                <span className="relative size-12 shrink-0 overflow-hidden rounded-full bg-navy ring-2 ring-sun">
+                  <Image src={p.photo} alt="" fill sizes="48px" className="object-cover object-top" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -127,36 +130,39 @@ export function People() {
           </ul>
         </div>
 
-        {/* Dr Poornima, in an arch */}
-        <figure className="relative mx-auto w-full max-w-[420px] lg:col-span-5 lg:mr-0">
-          <div aria-hidden className="absolute -inset-x-3 top-10 -bottom-6 rounded-t-full bg-sun/70 sm:-inset-x-6" />
-          <div className="group relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[22px] bg-navy shadow-[0_30px_60px_-30px_rgb(18_28_74/0.6)] ring-4 ring-cream">
-            <Image
-              src={vet}
-              alt={`${business.vet}, the in-house vet, smiling in scrubs with a stethoscope`}
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 420px, 90vw"
-              className="object-cover object-[50%_30%] transition-transform duration-700 ease-[cubic-bezier(0.3,0.7,0.2,1)] group-hover:scale-[1.03]"
-            />
-          </div>
-
-          <span className="absolute top-[18%] left-2 flex items-center gap-2 rounded-full bg-cream px-4 py-2 text-[13px] font-semibold text-navy-deep shadow-[0_10px_24px_-10px_rgb(18_28_74/0.5)] sm:-left-8">
-            <span className="relative flex size-2.5">
-              <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/70 motion-reduce:animate-none" />
-              <span className="relative size-2.5 rounded-full bg-emerald-500" />
-            </span>
-            On site · 24/7
-          </span>
-
-          <figcaption className="absolute right-2 -bottom-5 rounded-2xl bg-navy px-5 py-3 text-white shadow-[0_14px_30px_-12px_rgb(18_28_74/0.7)] sm:-right-6">
-            <span className="flex items-center gap-2 font-display text-[19px] font-medium">
-              <Stethoscope className="size-4 text-sun" strokeWidth={2.2} aria-hidden />
-              {business.vet}
-            </span>
-            <span className="mt-0.5 block text-[12.5px] text-white/70">In-house vet</span>
-          </figcaption>
-        </figure>
+        {/* The two of them, each in an arch */}
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-6">
+          {[
+            { src: vet, name: business.vet, role: "In-house vet", alt: `${business.vet}, the in-house vet, smiling in scrubs with a stethoscope`, pos: "50% 30%", live: true },
+            { src: randhir, name: business.behaviourist, role: "Dog psychologist", alt: `${business.behaviourist}, the dog psychologist, holding a white French bulldog puppy`, pos: "40% 35%", live: false },
+          ].map((m) => (
+            <figure key={m.name} className="group relative">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[20px] bg-navy shadow-[0_30px_60px_-30px_rgb(18_28_74/0.6)] ring-4 ring-cream">
+                <Image
+                  src={m.src}
+                  alt={m.alt}
+                  fill
+                  sizes="(min-width: 1024px) 300px, 45vw"
+                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.3,0.7,0.2,1)] group-hover:scale-[1.03]"
+                  style={{ objectPosition: m.pos }}
+                />
+                {m.live && (
+                  <span className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-cream px-3 py-1.5 text-[11.5px] font-semibold whitespace-nowrap text-navy-deep shadow-[0_10px_24px_-10px_rgb(18_28_74/0.5)]">
+                    <span className="relative flex size-2">
+                      <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/70 motion-reduce:animate-none" />
+                      <span className="relative size-2 rounded-full bg-emerald-500" />
+                    </span>
+                    On site · 24/7
+                  </span>
+                )}
+              </div>
+              <figcaption className="mt-4 px-1">
+                <span className="block font-display text-[clamp(1.05rem,1.5vw,1.25rem)] leading-tight font-medium text-navy-deep">{m.name}</span>
+                <span className="mt-0.5 block text-[13px] text-muted-ink">{m.role}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );
