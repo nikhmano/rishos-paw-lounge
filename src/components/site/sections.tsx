@@ -7,7 +7,7 @@ import randhir from "@/assets/photos/randhir-maney.webp";
 import handler from "@/assets/photos/senior-pet-handler.webp";
 import suresh from "@/assets/photos/pet-handler-suresh.webp";
 import pool from "@/assets/photos/pool-and-lawn.webp";
-import poolClose from "@/assets/photos/pool.webp";
+import poolClose from "@/assets/photos/pool-palms.webp";
 import park from "@/assets/photos/park.webp";
 import agility from "@/assets/photos/agility-area.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
@@ -26,7 +26,7 @@ const facilities = [
 ];
 
 const placePhotos: HungPhoto[] = [
-  { src: poolClose, alt: "The dog pool with a paw print painted on its floor and a dog on the deck", name: "Pool" },
+  { src: poolClose, alt: "The dog pool under tall coconut palms, with a paw logo on its floor and Splash. Play. Repeat. on the wall", name: "Pool" },
   { src: park, alt: "The park under the palms, with paw-shaped stepping stones on the grass", name: "5000 Sqft playyard" },
   { src: sideLawn, alt: "A side lawn lined with plants, lanterns and tall coconut palms", name: "Entrance facade" },
   { src: agility, alt: "The covered agility area: blue floor, ramps, paw prints and a painted cat on the wall", name: "Agility area" },
