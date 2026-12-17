@@ -114,8 +114,8 @@ export default defineSchema({
     .index("by_at", ["at"]),
 
   /**
-   * What the team did with a To do item. Items themselves are worked out from bookings,
-   * guests and leads; this only remembers ticks, deletions and who an item is assigned to.
+   * The To do notifications. Each is saved once, when it first appears (a new lead, a booked
+   * visit, an arrival today...), with who it is assigned to and whether it was ticked or deleted.
    * Ticked items sit in the archive for 24 hours, then the hourly clean-up deletes them.
    */
   taskMarks: defineTable({
@@ -126,9 +126,15 @@ export default defineSchema({
     deleted: v.optional(v.boolean()),
     assignedTo: v.optional(v.string()),
     assignedBy: v.optional(v.string()),
-    // A ticked item keeps its words, so the archive can show it after the situation has changed.
+    // Saved the moment the notification first appears, so it never changes or vanishes
+    // when a lead or booking changes later. Only a tick or a delete takes it away.
     title: v.optional(v.string()),
     detail: v.optional(v.string()),
+    kind: v.optional(v.union(v.literal("guest"), v.literal("lead"), v.literal("money"))),
+    tone: v.optional(v.string()),
+    href: v.optional(v.string()),
+    phone: v.optional(v.string()),
+    createdAt: v.optional(v.number()),
     updatedAt: v.number(),
   })
     .index("by_key", ["key"])

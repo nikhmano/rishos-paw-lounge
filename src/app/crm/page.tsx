@@ -14,7 +14,7 @@ import poolPhoto from "@/assets/photos/pool.webp";
 import lawnPhoto from "@/assets/photos/park.webp";
 import { loadAdmin } from "@/lib/server/crm-data";
 import { initialsOf, memberById } from "@/components/crm/team";
-import { IST, fmtDate, fmtTime, istDayStart, vaccineState, type Lead, type Pet, type Stay, type TaskMark } from "@/components/crm/model";
+import { IST, istDayStart, type TaskMark } from "@/components/crm/model";
 import { Earnings } from "./earnings";
 import { SignOut } from "./sign-out";
 import { Clock } from "./clock";
@@ -71,7 +71,7 @@ async function Home() {
     timeZone: "Asia/Kolkata",
   });
   const me = memberById(staff.id);
-  const tasks = buildTasks({ leads, pets, stays, marks, now, me: staff.id, full: staff.full });
+  const tasks = buildTasks({ marks, now, me: staff.id, full: staff.full });
 
   return (
     <div className="mx-auto flex w-full max-w-[960px] flex-1 flex-col px-5 pt-10 pb-6 @xl:pt-14">
@@ -93,7 +93,13 @@ async function Home() {
             · <Clock />
           </p>
         </div>
-        <Tasks open={tasks.open} archive={tasks.archive} full={staff.full} me={staff.id} now={now} />
+        <Tasks
+          open={tasks.open}
+          archive={tasks.archive}
+          full={staff.full}
+          me={staff.id}
+          now={now}
+        />
       </header>
 
       {staff.full && (
@@ -180,7 +186,9 @@ async function Home() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13.5px] font-semibold">{staff.name}</p>
-          {staff.role && <p className="text-[12px] text-(--a-muted-2)">{staff.role}</p>}
+          {staff.role && (
+            <p className="text-[12px] text-(--a-muted-2)">{staff.role}</p>
+          )}
         </div>
         <SignOut />
       </footer>
@@ -273,85 +281,63 @@ function Choice({
 }
 
 /** What needs a person today, read straight from the bookings, guests and leads. Nothing invented. */
+/**
+ * The bell reads saved notifications only. Each was saved the moment it first came up
+ * (convex/tasks.ts), so a later change to a lead or booking never takes one away:
+ * only a tick (to the Archive for 24 hours) or a delete does.
+ */
 function buildTasks({
-  leads,
-  pets,
-  stays,
   marks,
   now,
   me,
   full,
 }: {
-  leads: Lead[];
-  pets: Pet[];
-  stays: Stay[];
   marks: TaskMark[];
   now: number;
   me: string;
   full: boolean;
-}): { open: Task[]; archive: Task[] } {
-  const today = istDayStart(now);
-  const tomorrow = today + 86_400_000;
-  const day = new Date(today + IST).toISOString().slice(0, 10);
-  const petById = new Map(pets.map((p) => [p._id, p]));
-  const name = (s: Stay) => petById.get(s.petId)?.name ?? "A guest";
-  const guest = (petId: string) => `/crm/guests?open=${petId}`;
-  const lead = (id: string) => `/crm/leads?open=${id}`;
-  const items: Omit<Task, "assignedTo" | "assignedBy">[] = [];
-  const add = (t: Omit<Task, "assignedTo" | "assignedBy">) => items.push(t);
-
-  for (const s of stays) {
-    if (s.status === "booked" && s.checkIn < today)
-      add({ key: `late-in-${s._id}`, kind: "guest", tone: "red", title: `${name(s)} has not checked in`, detail: `Was due ${fmtDate(s.checkIn)}`, href: guest(s.petId) });
-    else if (s.status === "booked" && s.checkIn < tomorrow)
-      add({ key: `in-${s._id}`, kind: "guest", tone: "blue", title: `${name(s)} arrives today`, detail: `Check-in ${fmtTime(s.checkIn)}${s.suite ? ` · ${s.suite}` : ""}`, href: guest(s.petId) });
-    if (s.status === "checked_in" && s.checkOut < today)
-      add({ key: `late-out-${s._id}`, kind: "guest", tone: "red", title: `${name(s)} is past the going-home date`, detail: `Was due ${fmtDate(s.checkOut)}`, href: guest(s.petId) });
-    else if (s.status === "checked_in" && s.checkOut < tomorrow)
-      add({ key: `out-${s._id}`, kind: "guest", tone: "orange", title: `${name(s)} goes home today`, detail: `Check-out ${fmtTime(s.checkOut)}`, href: guest(s.petId) });
-    if (full && s.status === "checked_out" && !s.paidAt)
-      add({ key: `unpaid-${s._id}`, kind: "money", tone: "orange", title: `${name(s)}'s stay is not marked paid`, detail: `Went home ${fmtDate(s.leftAt ?? s.checkOut)}`, href: "/crm/bookings" });
-  }
-
-  // Vaccines matter for every pet in the Lounge or arriving today.
-  const here = new Set(
-    stays.filter((s) => s.status === "checked_in" || (s.status === "booked" && s.checkIn < tomorrow)).map((s) => s.petId),
-  );
-  for (const id of here) {
-    const p = petById.get(id);
-    if (p && vaccineState(p.vaccinatedUntil, now) === "lapsed")
-      add({ key: `vax-${id}-${p.vaccinatedUntil}`, kind: "guest", tone: "red", title: `${p.name}'s vaccines have run out`, detail: `Valid until ${fmtDate(new Date(`${p.vaccinatedUntil}T12:00:00+05:30`).getTime())}`, href: guest(id) });
-  }
-
-  for (const l of leads) {
-    if (l.status === "visit_booked" && l.visitAt && l.visitAt >= today && l.visitAt < tomorrow)
-      add({ key: `visit-${l._id}-${day}`, kind: "lead", tone: "sun", title: `${l.parentName} visits today with ${l.petName}`, detail: l.visitLabel ?? fmtTime(l.visitAt), href: lead(l._id), phone: l.phone });
-    if (l.status === "details")
-      add({ key: `call-${l._id}`, kind: "lead", tone: "sun", title: `Call back ${l.parentName}`, detail: `${l.petName} · left details, no visit slot yet`, href: lead(l._id), phone: l.phone });
-  }
-
-  const byKey = new Map(marks.map((m) => [m.key, m]));
+}): {
+  open: Task[];
+  archive: Task[];
+} {
   const rank: Record<string, number> = { red: 0, sun: 1, blue: 2, orange: 3 };
-  const open: Task[] = [];
-  for (const t of items) {
-    const m = byKey.get(t.key);
-    if (m?.deleted || m?.done) continue;
-    const mine = m?.assignedTo === me;
+  const open: Task[] = marks
+    .filter((m) => m.title && !m.deleted && !m.done)
     // Leads and money are Kuldeep's and Nikhilesh's, unless they hand one to someone.
-    if (!full && t.kind !== "guest" && !mine) continue;
-    open.push({ ...t, assignedTo: m?.assignedTo, assignedBy: m?.assignedBy, ...(full ? {} : { href: t.kind === "guest" ? t.href : undefined, phone: t.phone }) });
-  }
-  open.sort((a, b) => Number(b.assignedTo === me) - Number(a.assignedTo === me) || (rank[a.tone] ?? 9) - (rank[b.tone] ?? 9));
+    .filter((m) => full || m.kind === "guest" || m.assignedTo === me)
+    .map((m) => ({
+      key: m.key,
+      kind: m.kind ?? "guest",
+      tone: (m.tone ?? "grey") as Task["tone"],
+      title: m.title!,
+      detail: m.detail ?? "",
+      href: m.href,
+      phone: m.phone,
+      assignedTo: m.assignedTo,
+      assignedBy: m.assignedBy,
+    }))
+    .sort(
+      (a, b) =>
+        Number(b.assignedTo === me) - Number(a.assignedTo === me) ||
+        (rank[a.tone] ?? 9) - (rank[b.tone] ?? 9),
+    );
 
   const archive: Task[] = marks
-    .filter((m) => m.done && !m.deleted && m.doneAt && m.doneAt > now - 86_400_000)
+    .filter(
+      (m) =>
+        m.title &&
+        m.done &&
+        !m.deleted &&
+        m.doneAt &&
+        m.doneAt > now - 86_400_000,
+    )
     .filter((m) => full || m.doneBy === me || m.assignedTo === me)
     .sort((a, b) => (b.doneAt ?? 0) - (a.doneAt ?? 0))
     .map((m) => ({
       key: m.key,
-      kind: "guest",
+      kind: m.kind ?? "guest",
       tone: "grey",
-      title: m.title ?? "Done",
+      title: m.title!,
       detail: m.detail ?? "",
       doneAt: m.doneAt,
       doneBy: m.doneBy,

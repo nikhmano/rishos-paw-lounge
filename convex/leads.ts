@@ -2,6 +2,7 @@ import { mutation, query } from "./_generated/server";
 import { ConvexError, v } from "convex/values";
 import { leadStatus, petType } from "./schema";
 import { assertServer } from "./guard";
+import { callBack, notify, visitBooked } from "./tasks";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -61,7 +62,10 @@ export const addInbound = mutation({
     visitLabel: v.optional(v.string()),
     notes: v.optional(v.string()),
   },
-  handler: async (ctx, { secret, email, source, visitAt, visitLabel, ...lead }) => {
+  handler: async (
+    ctx,
+    { secret, email, source, visitAt, visitLabel, ...lead },
+  ) => {
     assertServer(secret);
     const now = Date.now();
     const existing = await ctx.db
@@ -69,7 +73,8 @@ export const addInbound = mutation({
       .withIndex("by_phone", (q) => q.eq("phone", lead.phone))
       .order("desc")
       .first();
-    if (existing && now - existing._creationTime < 30 * DAY) return { leadId: existing._id, duplicate: true };
+    if (existing && now - existing._creationTime < 30 * DAY)
+      return { leadId: existing._id, duplicate: true };
     const leadId = await ctx.db.insert("leads", {
       ...lead,
       email: email ?? "",
@@ -78,6 +83,11 @@ export const addInbound = mutation({
       ...(visitAt ? { visitAt, visitLabel, bookedAt: now } : {}),
       updatedAt: now,
     });
+    const made = (await ctx.db.get(leadId))!;
+    await notify(
+      ctx,
+      visitAt ? visitBooked(made, visitAt, visitLabel) : callBack(made),
+    );
     return { leadId, duplicate: false };
   },
 });
@@ -101,6 +111,7 @@ export const bookVisit = mutation({
       bookedAt: lead.bookedAt ?? now,
       updatedAt: now,
     });
+    await notify(ctx, visitBooked(lead, visitAt, visitLabel));
     return { ...lead, visitAt, visitLabel };
   },
 });

@@ -40,6 +40,8 @@ export async function loadLounge() {
 /** Everything the front door shows: who is signed in, leads, guests and bookings. */
 export async function loadAdmin() {
   const staff = await gate();
+  // Raise any notification that has come up since the last look (the cron does this too).
+  await convexServer().mutation(api.tasks.sync, { secret: leadsSecret() });
   // Everyone's bell can hold a lead Kuldeep assigned to them, so leads are read for all;
   // only the To do items built from them reach a screen that isn't Kuldeep's or Nikhilesh's.
   const [leads, lounge, marks] = await Promise.all([

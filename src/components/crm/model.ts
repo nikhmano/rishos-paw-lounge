@@ -75,6 +75,11 @@ export type TaskMark = {
   assignedBy?: string;
   title?: string;
   detail?: string;
+  kind?: "guest" | "lead" | "money";
+  tone?: string;
+  href?: string;
+  phone?: string;
+  createdAt?: number;
 };
 
 export type CareLog = {

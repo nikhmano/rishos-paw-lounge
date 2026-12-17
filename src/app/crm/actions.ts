@@ -57,8 +57,6 @@ export async function markTask(
         done: change.done,
         deleted: change.deleted,
         assignedTo: change.assignedTo,
-        title: change.title?.slice(0, 200),
-        detail: change.detail?.slice(0, 300),
       }),
     full,
   );
