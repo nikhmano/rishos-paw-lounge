@@ -124,6 +124,32 @@ export function LeadsView({ leads, now, initialOpen }: { leads: Lead[]; now: num
   const upcoming = leads.filter((l) => l.status === "visit_booked" && (l.visitAt ?? 0) > now).length;
   const stays = leads.filter((l) => l.status === "stay_booked" && l.updatedAt >= monthStart).length;
 
+  // Who to contact first: parents waiting for a call, then visits soonest first, then no-shows
+  // to rebook, visits whose time has passed, parents who visited but haven't booked a stay.
+  // Booked stays and lost leads sink to the bottom.
+  const ordered = [...leads].sort((a, b) => {
+    const rank = (l: Lead) =>
+      l.status === "details"
+        ? 0
+        : l.status === "visit_booked" && (l.visitAt ?? 0) >= now
+          ? 1
+          : l.status === "no_show"
+            ? 2
+            : l.status === "visit_booked"
+              ? 3
+              : l.status === "visited"
+                ? 4
+                : l.status === "stay_booked"
+                  ? 5
+                  : 6;
+    const ra = rank(a);
+    const rb = rank(b);
+    if (ra !== rb) return ra - rb;
+    // Upcoming visits: soonest first. Everything else: newest first.
+    if (ra === 1) return (a.visitAt ?? 0) - (b.visitAt ?? 0);
+    return b._creationTime - a._creationTime;
+  });
+
   return (
     <>
       <div className="grid shrink-0 grid-cols-4 border-b border-(--a-line)">
@@ -136,7 +162,7 @@ export function LeadsView({ leads, now, initialOpen }: { leads: Lead[]; now: num
       <SheetOrCards
         sheet={
           <DataGrid
-            rows={leads}
+            rows={ordered}
             columns={columns}
             rowId={(l) => l._id}
             onOpen={(l) => setOpenId(l._id)}
@@ -146,7 +172,7 @@ export function LeadsView({ leads, now, initialOpen }: { leads: Lead[]; now: num
         }
         cards={
           <PhoneList
-            rows={leads}
+            rows={ordered}
             rowId={(l) => l._id}
             onOpen={(l) => setOpenId(l._id)}
             placeholder="Search pets, parents, phones"
