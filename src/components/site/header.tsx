@@ -139,9 +139,17 @@ export function Header() {
         layout
         transition={spring}
         aria-label="Main"
-        onPointerEnter={(e) => e.pointerType === "mouse" && openNow()}
+        // Opens only from the middle (the paw and the section name): pointing at "Book a free visit"
+        // or brushing the edge leaves it as it is, so the button doesn't run away from the click.
+        onPointerMove={(e) => {
+          if (e.pointerType !== "mouse" || open) return;
+          if ((e.target as Element).closest("[data-island-center]")) openNow();
+        }}
+        onPointerEnter={() => window.clearTimeout(closeTimer.current)}
         onPointerLeave={closeSoon}
-        onFocus={openNow}
+        onFocus={(e) => {
+          if (!(e.target as Element).closest("[data-book]")) openNow();
+        }}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node)) closeSoon();
         }}
@@ -157,6 +165,7 @@ export function Header() {
           transition={spring}
           href={home ? "#top" : "/"}
           aria-label={home ? "Risho's Paw Lounge, back to top" : "Risho's Paw Lounge, home"}
+          data-island-center
           className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-full pr-3"
         >
           <span className="flex size-[46px] items-center justify-center rounded-full bg-sun text-navy-deep">
@@ -233,6 +242,7 @@ export function Header() {
           layout="position"
           transition={spring}
           href={to("#book")}
+          data-book
           className="btn btn-sun ml-auto hidden min-h-11 shrink-0 px-5 text-[14px] sm:inline-flex"
         >
           Book a free visit

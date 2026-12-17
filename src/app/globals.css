@@ -889,3 +889,17 @@ html.no-copy :is(input, textarea, select, [contenteditable]) {
   -webkit-user-select: text;
   user-select: text;
 }
+
+/* No rubber-band past the top or bottom of the page: scrolling up never shows a strip of page
+   colour above the hero photo. The top is painted dark as well, for browsers that still bounce. */
+html {
+  overscroll-behavior-y: none;
+}
+html.m,
+html.no-copy {
+  background-color: #0b0d12;
+}
+html.m body,
+html.no-copy body {
+  overscroll-behavior-y: none;
+}
