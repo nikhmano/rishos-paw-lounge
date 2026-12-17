@@ -121,7 +121,17 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
       value: cur.filter((x) => x.paidAt >= b.start && x.paidAt < b.end).reduce((n, x) => n + x.amount, 0),
       future: b.start > now,
     }));
-    return { total, count: cur.length, before, bars, max: Math.max(1, ...bars.map((b) => b.value)) };
+    // Running totals, so a quiet day still reads as a line that climbs when money comes in.
+    const prevBy = bars.map((b) =>
+      prev.filter((x) => x.paidAt >= b.start - len && x.paidAt < b.end - len).reduce((n, x) => n + x.amount, 0),
+    );
+    const points = bars.map((b, i) => ({
+      label: b.label,
+      value: bars.slice(0, i + 1).reduce((n, x) => n + x.value, 0),
+      prev: prevBy.slice(0, i + 1).reduce((n, x) => n + x, 0),
+      future: b.future,
+    }));
+    return { total, count: cur.length, before, points };
   }, [paid, range, now, from, to]);
 
   const change = data.before > 0 ? Math.round(((data.total - data.before) / data.before) * 100) : null;
@@ -133,14 +143,14 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
         <h2 id="earned-title" className="mr-auto text-[13px] font-medium text-(--a-muted)">
           Earned
         </h2>
-        <div className="flex flex-wrap gap-1 rounded-lg border border-(--a-line) bg-(--a-bg) p-0.5" role="group" aria-label="Period">
+        <div className="-mx-1 flex max-w-full gap-1 overflow-x-auto rounded-lg border border-(--a-line) bg-(--a-bg) p-0.5 [scrollbar-width:none] sm:mx-0" role="group" aria-label="Period">
           {RANGES.map((r) => (
             <button
               key={r.id}
               aria-pressed={range === r.id}
               onClick={() => setRange(r.id)}
               className={cn(
-                "h-7 rounded-md px-2.5 text-[12.5px] font-medium transition-colors",
+                "h-7 shrink-0 rounded-md px-2.5 text-[12.5px] font-medium whitespace-nowrap transition-colors",
                 range === r.id ? "bg-(--a-active) text-(--a-ink)" : "text-(--a-muted-2) hover:text-(--a-ink)",
               )}
             >
@@ -178,7 +188,7 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
       <div className="mt-4 flex flex-wrap items-end gap-x-8 gap-y-3">
         <div>
           <div className="flex items-center gap-2">
-            <p className="text-[40px] leading-none font-semibold tracking-[-0.03em] tabular-nums">{money(data.total)}</p>
+            <p className="text-[44px] leading-none font-semibold tracking-[-0.035em] sm:text-[52px] tabular-nums">{money(data.total)}</p>
             <button
               onClick={() => hiddenStore.set(!hidden)}
               aria-pressed={!hidden}
@@ -215,30 +225,120 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
         </dl>
       </div>
 
-      {/* Bars */}
-      <div className="mt-5 flex h-24 items-end gap-[3px]" aria-hidden>
-        {data.bars.map((b) => (
-          <div key={b.start} className="group relative flex h-full flex-1 items-end">
-            <div
-              className={cn(
-                "w-full rounded-t-[3px] transition-colors",
-                b.value > 0 && !hidden ? "bg-navy/80 group-hover:bg-navy" : b.future ? "bg-(--a-line-soft)" : "bg-(--a-line)",
-              )}
-              style={{ height: hidden ? "3px" : b.value > 0 ? `${Math.max(6, (b.value / data.max) * 100)}%` : "3px" }}
-            />
-            <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 hidden -translate-x-1/2 rounded-md bg-(--a-active) px-2 py-1 text-[11.5px] whitespace-nowrap text-(--a-ink) group-hover:block">
-              {b.label}{hidden ? "" : ` · ${rupees(b.value)}`}
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-1.5 flex justify-between text-[11px] text-(--a-faint)">
-        <span>{data.bars[0]?.label}</span>
-        <span>{data.bars[data.bars.length - 1]?.label}</span>
-      </div>
+      <Chart points={data.points} hidden={hidden} prevName={prevName} />
       <p className="mt-3 text-[11.5px] text-(--a-faint)">
         Counted from bookings marked paid in Pet management, on the day the money came in.
       </p>
     </section>
+  );
+}
+
+type Point = { label: string; value: number; prev: number; future: boolean };
+
+/** Smooth path through points (monotone-ish cubic), in a 0..W x 0..H box. */
+function smooth(pts: [number, number][]) {
+  if (!pts.length) return "";
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1];
+    const [x1, y1] = pts[i];
+    const cx = (x1 - x0) / 2;
+    d += ` C${x0 + cx},${y0} ${x1 - cx},${y1} ${x1},${y1}`;
+  }
+  return d;
+}
+
+const W = 1000;
+const H = 180;
+const PAD = 8;
+
+function Chart({ points, hidden, prevName }: { points: Point[]; hidden: boolean; prevName: string }) {
+  const [hover, setHover] = useState<number | null>(null);
+  const n = points.length;
+  const max = Math.max(1, ...points.map((p) => Math.max(p.value, p.prev))) * 1.12;
+  const x = (i: number) => (n <= 1 ? W / 2 : (i / (n - 1)) * W);
+  const y = (v: number) => (hidden ? H - PAD : H - PAD - (v / max) * (H - PAD * 2));
+  const past = points.filter((p) => !p.future);
+  const line = smooth(past.map((p, i) => [x(i), y(p.value)]));
+  const area = past.length ? `${line} L${x(past.length - 1)},${H} L${x(0)},${H} Z` : "";
+  const prevLine = smooth(points.map((p, i) => [x(i), y(p.prev)]));
+  const last = past.length - 1;
+  const h = hover ?? null;
+
+  return (
+    <div className="mt-6">
+      <div
+        className="relative h-[180px] w-full touch-none"
+        onPointerMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          setHover(Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left) / r.width) * (n - 1)))));
+        }}
+        onPointerLeave={() => setHover(null)}
+        aria-hidden
+      >
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
+          <defs>
+            <linearGradient id="earn-fill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stopColor="var(--color-sun, #f6c11d)" stopOpacity="0.28" />
+              <stop offset="1" stopColor="var(--color-sun, #f6c11d)" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {[0.25, 0.5, 0.75].map((f) => (
+            <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} stroke="var(--a-line-soft)" vectorEffect="non-scaling-stroke" />
+          ))}
+          <line x1="0" x2={W} y1={H - 0.5} y2={H - 0.5} stroke="var(--a-line)" vectorEffect="non-scaling-stroke" />
+          {!hidden && (
+            <path d={prevLine} fill="none" stroke="var(--a-muted-2)" strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="4 5" vectorEffect="non-scaling-stroke" />
+          )}
+          <path d={area} fill="url(#earn-fill)" />
+          <path d={line} fill="none" stroke="#f6c11d" strokeWidth="2.25" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          {h !== null && <line x1={x(h)} x2={x(h)} y1="0" y2={H} stroke="var(--a-muted-2)" strokeOpacity="0.5" vectorEffect="non-scaling-stroke" />}
+        </svg>
+
+        {/* "Now" dot at the end of the line, as HTML so it stays round */}
+        {last >= 0 && (
+          <span
+            className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sun shadow-[0_0_0_4px_rgb(246_193_29/0.18),0_0_18px_rgb(246_193_29/0.6)]"
+            style={{ left: `${(x(last) / W) * 100}%`, top: `${(y(past[last].value) / H) * 100}%` }}
+          />
+        )}
+
+        {h !== null && points[h] && (
+          <div
+            className="pointer-events-none absolute top-0 z-10 min-w-[150px] rounded-lg border border-(--a-line) bg-(--a-panel) px-3 py-2 text-[12px] shadow-[0_12px_32px_rgb(0_0_0/0.6)]"
+            style={{
+              left: `${(x(h) / W) * 100}%`,
+              transform: `translateX(${h / Math.max(1, n - 1) > 0.7 ? "-100%" : h / Math.max(1, n - 1) < 0.3 ? "0" : "-50%"}) translateY(calc(-100% - 8px))`,
+            }}
+          >
+            <p className="font-medium text-(--a-ink)">{points[h].label}</p>
+            <p className="mt-1 flex items-center justify-between gap-4 text-(--a-ink-2)">
+              <span className="flex items-center gap-1.5">
+                <span className="size-2 rounded-full bg-sun" /> So far
+              </span>
+              <span className="tabular-nums">{points[h].future ? "-" : hidden ? MASK : rupees(points[h].value)}</span>
+            </p>
+            <p className="mt-0.5 flex items-center justify-between gap-4 text-(--a-muted-2)">
+              <span className="flex items-center gap-1.5">
+                <span className="h-0 w-2 border-t border-dashed border-(--a-muted-2)" /> {prevName[0].toUpperCase() + prevName.slice(1)}
+              </span>
+              <span className="tabular-nums">{hidden ? MASK : rupees(points[h].prev)}</span>
+            </p>
+          </div>
+        )}
+      </div>
+      <div className="mt-2 flex justify-between text-[11px] text-(--a-faint)">
+        <span>{points[0]?.label}</span>
+        <span className="flex items-center gap-4">
+          <span className="flex items-center gap-1.5">
+            <span className="h-0.5 w-3 rounded bg-sun" /> This period
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-0 w-3 border-t border-dashed border-(--a-muted-2)" /> {prevName[0].toUpperCase() + prevName.slice(1)}
+          </span>
+        </span>
+        <span>{points[n - 1]?.label}</span>
+      </div>
+    </div>
   );
 }

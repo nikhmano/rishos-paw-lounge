@@ -1,14 +1,18 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { ArrowRight, PawPrint, Users } from "lucide-react";
+import { ArrowRight, CalendarCheck, LogIn, LogOut as Leaving, PawPrint, Users } from "lucide-react";
+import poolPhoto from "@/assets/photos/pool.webp";
+import lawnPhoto from "@/assets/photos/park.webp";
 import { loadAdmin } from "@/lib/server/crm-data";
 import { clerkConfigured } from "@/lib/server/clerk-config";
-import { IST } from "@/components/crm/model";
+import { IST, istDayStart } from "@/components/crm/model";
 import { Earnings } from "./earnings";
 import { SignOut } from "./sign-out";
+import { Clock } from "./clock";
 
-export const metadata: Metadata = { title: { absolute: "Admin | Risho's Paw Lounge" } };
+export const metadata: Metadata = { title: { absolute: "Home | Risho's Paw Lounge" } };
 export const instant = false;
 
 /** The front door of the admin: greeting, money in, then pick the CRM or pet management. */
@@ -34,6 +38,14 @@ async function Home() {
     .map((s) => ({ amount: s.amount!, paidAt: s.paidAt! }));
   const toCall = leads.filter((l) => l.status === "details").length;
   const inHouse = stays.filter((s) => s.status === "checked_in").length;
+  const today = istDayStart(now);
+  const isToday = (t: number) => t >= today && t < today + 86_400_000;
+  const arriving = stays.filter((s) => s.status === "booked" && isToday(s.checkIn)).length;
+  const leaving = stays.filter((s) => s.status === "checked_in" && isToday(s.checkOut)).length;
+  const month = new Date(now + IST);
+  const monthStart = Date.UTC(month.getUTCFullYear(), month.getUTCMonth(), 1) - IST;
+  const visits = leads.filter((l) => l.bookedAt && l.bookedAt >= monthStart).length;
+  const monthName = new Date(now).toLocaleDateString("en-IN", { month: "long", timeZone: "Asia/Kolkata" });
   const initials = staff.name
     .split(/\s+/)
     .map((w) => w[0])
@@ -42,7 +54,7 @@ async function Home() {
     .toUpperCase();
 
   return (
-    <div className="mx-auto flex w-full max-w-[880px] flex-1 flex-col px-5 pt-10 pb-6 sm:pt-14">
+    <div className="mx-auto flex w-full max-w-[960px] flex-1 flex-col px-5 pt-10 pb-6 sm:pt-14">
       <header className="flex items-center gap-3">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sun text-[#14204f]">
           <PawPrint className="size-5" strokeWidth={2.4} aria-hidden />
@@ -52,8 +64,8 @@ async function Home() {
             {greeting(now)}, {staff.name}
           </h1>
           <p className="text-[13px] text-(--a-muted-2)">
-            {new Date(now).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" })} ·
-            Risho&apos;s Paw Lounge
+            {new Date(now).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" })} ·{" "}
+            <Clock /> · Risho&apos;s Paw Lounge
           </p>
         </div>
       </header>
@@ -62,10 +74,19 @@ async function Home() {
         <Earnings paid={paid} now={now} />
       </div>
 
+      {/* Today at a glance */}
+      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Tile href="/crm/lounge" icon={<PawPrint className="size-4" />} label="In the Lounge now" value={inHouse} />
+        <Tile href="/crm/lounge" icon={<LogIn className="size-4" />} label="Arriving today" value={arriving} />
+        <Tile href="/crm/lounge" icon={<Leaving className="size-4" />} label="Going home today" value={leaving} />
+        <Tile href="/crm/leads" icon={<CalendarCheck className="size-4" />} label={`Visits booked in ${monthName}`} value={visits} target={45} />
+      </div>
+
       <p className="mt-10 mb-3 text-[13px] font-medium text-(--a-muted)">Where do you want to work?</p>
       <div className="grid gap-4 sm:grid-cols-2">
         <Choice
           href="/crm/leads"
+          photo={lawnPhoto}
           icon={<Users className="size-5" />}
           title="CRM"
           body="Every lead from the website in one sheet. Call back, book visits, track where they came from."
@@ -73,6 +94,7 @@ async function Home() {
         />
         <Choice
           href="/crm/lounge"
+          photo={poolPhoto}
           icon={<PawPrint className="size-5" />}
           title="Pet management"
           body="The guests, their bookings and suites, check-in and check-out, payments and the daily care log."
@@ -87,7 +109,7 @@ async function Home() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13.5px] font-semibold">{staff.name}</p>
-          <p className="text-[12px] text-(--a-muted-2)">{staff.role}</p>
+          <p className="text-[12px] text-(--a-muted-2)">Risho&apos;s Paw Lounge</p>
         </div>
         <SignOut clerk={clerkConfigured} />
       </footer>
@@ -95,18 +117,69 @@ async function Home() {
   );
 }
 
-function Choice({ href, icon, title, body, stat }: { href: string; icon: React.ReactNode; title: string; body: string; stat: string }) {
+function Tile({ href, icon, label, value, target }: { href: string; icon: React.ReactNode; label: string; value: number; target?: number }) {
+  const pct = target ? Math.min(1, value / target) : 0;
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-2xl border border-(--a-line) bg-(--a-panel) p-6 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-navy/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+      className="group relative overflow-hidden rounded-xl border border-(--a-line) bg-(--a-panel) p-4 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-(--a-muted-2)/40"
     >
-      <span className="flex size-10 items-center justify-center rounded-lg bg-(--a-accent-soft) text-navy">{icon}</span>
-      <h2 className="mt-5 text-[19px] font-semibold tracking-[-0.01em]">{title}</h2>
-      <p className="mt-1.5 text-[13.5px] leading-relaxed text-(--a-muted)">{body}</p>
-      <div className="mt-6 flex items-center justify-between border-t border-(--a-line-soft) pt-4">
-        <span className="text-[12.5px] font-medium text-(--a-muted-2)">{stat}</span>
-        <ArrowRight className="size-4 text-(--a-faint) transition-transform group-hover:translate-x-1 group-hover:text-navy" aria-hidden />
+      <span className="flex items-center gap-2 text-[12.5px] text-(--a-muted-2)">
+        <span className="text-(--a-faint) transition-colors group-hover:text-sun">{icon}</span>
+        {label}
+      </span>
+      <p className="mt-3 flex items-baseline gap-1.5">
+        <span className="text-[30px] leading-none font-semibold tracking-[-0.03em] tabular-nums">{value}</span>
+        {target && <span className="text-[13px] text-(--a-faint) tabular-nums">/ {target}</span>}
+      </p>
+      {target && (
+        <span className="mt-3 block h-1 overflow-hidden rounded-full bg-(--a-line)">
+          <span className="block h-full rounded-full bg-sun" style={{ width: `${Math.max(2, pct * 100)}%` }} />
+        </span>
+      )}
+    </Link>
+  );
+}
+
+function Choice({
+  href,
+  photo,
+  icon,
+  title,
+  body,
+  stat,
+}: {
+  href: string;
+  photo: StaticImageData;
+  icon: React.ReactNode;
+  title: string;
+  body: string;
+  stat: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-2xl border border-(--a-line) bg-(--a-panel) transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-sun/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun"
+    >
+      <Image
+        src={photo}
+        alt=""
+        fill
+        sizes="(min-width: 640px) 480px, 100vw"
+        placeholder="blur"
+        className="object-cover object-[50%_40%] opacity-70 transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.03] group-hover:opacity-85"
+      />
+      <span className="absolute inset-0 bg-[linear-gradient(to_top,#000_18%,rgb(0_0_0/0.75)_48%,rgb(0_0_0/0.05)_100%)]" />
+      <div className="relative p-6">
+        <span className="flex size-10 items-center justify-center rounded-lg bg-white/10 text-white backdrop-blur-md ring-1 ring-white/15">{icon}</span>
+        <h2 className="mt-4 text-[22px] font-semibold tracking-[-0.015em] text-white">{title}</h2>
+        <p className="mt-1.5 max-w-[40ch] text-[13.5px] leading-relaxed text-white/70">{body}</p>
+        <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+          <span className="text-[12.5px] font-medium text-white/65">{stat}</span>
+          <span className="flex size-8 items-center justify-center rounded-full bg-white/10 text-white transition-colors group-hover:bg-sun group-hover:text-[#14204f]">
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </div>
       </div>
     </Link>
   );
