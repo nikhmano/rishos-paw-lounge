@@ -46,3 +46,6 @@ next-env.d.ts
 /.clerk/
 .wrangler/
 .open-next/
+
+# Local Netlify folder
+.netlify
