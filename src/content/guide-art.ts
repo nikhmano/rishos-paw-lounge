@@ -136,10 +136,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_persian_hero_webp,
-     "l": 0,
-     "t": 11.6,
-     "w": 100,
-     "h": 88.4
+     "l": 16.27,
+     "t": 49.35,
+     "w": 57.34,
+     "h": 50.65
     }
    ]
   },
@@ -171,10 +171,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_persian_veg_webp,
-     "l": 2.03,
-     "t": 0,
-     "w": 95.94,
-     "h": 100
+     "l": 8.12,
+     "t": 12.71,
+     "w": 83.76,
+     "h": 87.29
     }
    ]
   },
@@ -243,10 +243,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_persian_peek_webp,
-     "l": 0,
-     "t": 5.77,
-     "w": 100,
-     "h": 94.23
+     "l": 6.97,
+     "t": 10.85,
+     "w": 83.82,
+     "h": 78.98
     }
    ]
   },
@@ -294,10 +294,10 @@ export const breedArt: Record<string, BreedArt> = {
     },
     {
      "f": a_persian_vet_webp,
-     "l": 11.68,
-     "t": 0,
-     "w": 80.56,
-     "h": 100
+     "l": 7.7,
+     "t": 1.3,
+     "w": 79.52,
+     "h": 98.7
     }
    ]
   },
@@ -323,10 +323,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_persian_groom1_webp,
-      "l": 0,
-      "t": 14.58,
-      "w": 100,
-      "h": 85.42
+      "l": 0.9,
+      "t": 25.26,
+      "w": 87.29,
+      "h": 74.57
      }
     ]
    },
@@ -366,10 +366,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_persian_health_webp,
-     "l": 18.56,
-     "t": 0,
-     "w": 62.89,
-     "h": 100
+     "l": 17.86,
+     "t": 7.77,
+     "w": 55.29,
+     "h": 87.91
     }
    ]
   },
@@ -396,10 +396,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_indie_cat_hero_webp,
-     "l": 13.98,
-     "t": 0,
-     "w": 72.05,
-     "h": 100
+     "l": 36.04,
+     "t": 50.66,
+     "w": 35.55,
+     "h": 49.34
     }
    ]
   },
@@ -431,10 +431,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_indie_cat_veg_webp,
-     "l": 0,
-     "t": 31.98,
-     "w": 100,
-     "h": 68.02
+     "l": 3.62,
+     "t": 34.45,
+     "w": 96.38,
+     "h": 65.55
     }
    ]
   },
@@ -503,10 +503,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_indie_cat_peek_webp,
-     "l": 0,
-     "t": 25.07,
-     "w": 100,
-     "h": 74.93
+     "l": 0.88,
+     "t": 22.9,
+     "w": 97.59,
+     "h": 73.13
     }
    ]
   },
@@ -554,10 +554,10 @@ export const breedArt: Record<string, BreedArt> = {
     },
     {
      "f": a_indie_cat_vet_webp,
-     "l": 1.04,
-     "t": 42,
-     "w": 97.92,
-     "h": 58
+     "l": 6.65,
+     "t": 45.5,
+     "w": 86.69,
+     "h": 51.35
     }
    ]
   },
@@ -584,9 +584,9 @@ export const breedArt: Record<string, BreedArt> = {
      {
       "f": a_indie_cat_groom1_webp,
       "l": 0,
-      "t": 18.16,
-      "w": 100,
-      "h": 81.84
+      "t": 23.67,
+      "w": 93.2,
+      "h": 76.33
      }
     ]
    },
@@ -597,10 +597,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_indie_cat_groom2_webp,
-      "l": 3.17,
-      "t": 0,
-      "w": 93.67,
-      "h": 100
+      "l": 20.98,
+      "t": 21.46,
+      "w": 73.57,
+      "h": 78.54
      }
     ]
    },
@@ -626,10 +626,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_indie_cat_health_webp,
-     "l": 19.21,
-     "t": 0,
-     "w": 61.57,
-     "h": 100
+     "l": 14.5,
+     "t": 1.04,
+     "w": 60.04,
+     "h": 97.51
     }
    ]
   },
@@ -656,10 +656,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_siberian_husky_hero_webp,
-     "l": 17.52,
-     "t": 0,
-     "w": 64.96,
-     "h": 100
+     "l": 31.27,
+     "t": 46.09,
+     "w": 35.03,
+     "h": 53.91
     }
    ]
   },
@@ -691,10 +691,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_siberian_husky_veg_webp,
-     "l": 13.65,
-     "t": 0,
-     "w": 72.71,
-     "h": 100
+     "l": 19.82,
+     "t": 9.17,
+     "w": 59.68,
+     "h": 82.08
     }
    ]
   },
@@ -764,9 +764,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_siberian_husky_peek_webp,
      "l": 0,
-     "t": 10.25,
-     "w": 100,
-     "h": 89.75
+     "t": 10.7,
+     "w": 94.63,
+     "h": 84.92
     }
    ]
   },
@@ -842,10 +842,10 @@ export const breedArt: Record<string, BreedArt> = {
     },
     {
      "f": a_siberian_husky_vet_webp,
-     "l": 16.54,
-     "t": 9.67,
-     "w": 66.91,
-     "h": 90.33
+     "l": 21.23,
+     "t": 6.38,
+     "w": 64.98,
+     "h": 87.72
     }
    ]
   },
@@ -871,10 +871,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_siberian_husky_groom1_webp,
-      "l": 0,
-      "t": 15.74,
-      "w": 100,
-      "h": 84.26
+      "l": 14.05,
+      "t": 32.57,
+      "w": 67.65,
+      "h": 56.92
      }
     ]
    },
@@ -899,10 +899,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_siberian_husky_groom3_webp,
-      "l": 6.31,
-      "t": 0,
-      "w": 87.39,
-      "h": 100
+      "l": 6.38,
+      "t": 1,
+      "w": 85.63,
+      "h": 97.99
      }
     ]
    }
@@ -914,10 +914,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_siberian_husky_health_webp,
-     "l": 2.2,
-     "t": 0,
-     "w": 95.59,
-     "h": 100
+     "l": 14.95,
+     "t": 22.95,
+     "w": 73.53,
+     "h": 76.87
     }
    ]
   },
@@ -944,10 +944,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_shih_tzu_hero_webp,
-     "l": 0,
-     "t": 13.57,
-     "w": 100,
-     "h": 86.43
+     "l": 23.29,
+     "t": 53.81,
+     "w": 53.42,
+     "h": 46.19
     }
    ]
   },
@@ -979,10 +979,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_shih_tzu_veg_webp,
-     "l": 0,
-     "t": 8.88,
-     "w": 100,
-     "h": 91.12
+     "l": 2.1,
+     "t": 12.71,
+     "w": 95.8,
+     "h": 87.29
     }
    ]
   },
@@ -1051,10 +1051,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_shih_tzu_peek_webp,
-     "l": 0,
-     "t": 38.04,
-     "w": 100,
-     "h": 61.96
+     "l": 31.01,
+     "t": 65.28,
+     "w": 56.01,
+     "h": 34.72
     }
    ]
   },
@@ -1130,10 +1130,10 @@ export const breedArt: Record<string, BreedArt> = {
     },
     {
      "f": a_shih_tzu_vet_webp,
-     "l": 16.22,
-     "t": 0,
-     "w": 67.57,
-     "h": 100
+     "l": 17.13,
+     "t": 2.04,
+     "w": 66.07,
+     "h": 97.78
     }
    ]
   },
@@ -1159,10 +1159,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_shih_tzu_groom1_webp,
-      "l": 0,
-      "t": 8.17,
-      "w": 100,
-      "h": 91.83
+      "l": 21.73,
+      "t": 40.61,
+      "w": 64.71,
+      "h": 59.39
      }
     ]
    },
@@ -1202,9 +1202,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_shih_tzu_health_webp,
-     "l": 22.47,
+     "l": 22.49,
      "t": 0,
-     "w": 55.06,
+     "w": 55.03,
      "h": 100
     }
    ]
@@ -1232,10 +1232,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_pomeranian_hero_webp,
-     "l": 7.07,
-     "t": 0,
-     "w": 85.87,
-     "h": 100
+     "l": 27.65,
+     "t": 48.31,
+     "w": 44.39,
+     "h": 51.69
     }
    ]
   },
@@ -1267,10 +1267,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_pomeranian_veg_webp,
-     "l": 0,
-     "t": 8.88,
-     "w": 100,
-     "h": 91.12
+     "l": 2.1,
+     "t": 12.71,
+     "w": 95.8,
+     "h": 87.29
     }
    ]
   },
@@ -1340,9 +1340,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_pomeranian_peek_webp,
      "l": 0,
-     "t": 22.72,
+     "t": 22.74,
      "w": 100,
-     "h": 77.28
+     "h": 77.26
     }
    ]
   },
@@ -1418,10 +1418,10 @@ export const breedArt: Record<string, BreedArt> = {
     },
     {
      "f": a_pomeranian_vet_webp,
-     "l": 0,
-     "t": 10.41,
-     "w": 100,
-     "h": 89.59
+     "l": 10.34,
+     "t": 29.36,
+     "w": 78.67,
+     "h": 70.46
     }
    ]
   },
@@ -1447,10 +1447,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_pomeranian_groom1_webp,
-      "l": 0,
-      "t": 35.2,
-      "w": 100,
-      "h": 64.8
+      "l": 9.32,
+      "t": 47.29,
+      "w": 79.71,
+      "h": 51.65
      }
     ]
    },
@@ -1461,10 +1461,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_pomeranian_groom2_webp,
-      "l": 11.84,
-      "t": 0,
-      "w": 76.32,
-      "h": 100
+      "l": 20.41,
+      "t": 2.54,
+      "w": 74.38,
+      "h": 97.46
      }
     ]
    },
@@ -1475,10 +1475,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_pomeranian_groom3_webp,
-      "l": 0,
-      "t": 13.18,
-      "w": 100,
-      "h": 86.82
+      "l": 0.97,
+      "t": 14.03,
+      "w": 99.03,
+      "h": 85.97
      }
     ]
    }
@@ -1490,9 +1490,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_pomeranian_health_webp,
-     "l": 11.93,
+     "l": 11.94,
      "t": 0,
-     "w": 76.13,
+     "w": 76.11,
      "h": 100
     }
    ]
@@ -1520,10 +1520,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_labrador_retriever_hero_webp,
-     "l": 21.09,
-     "t": 0,
-     "w": 57.82,
-     "h": 100
+     "l": 34.34,
+     "t": 37.14,
+     "w": 36.35,
+     "h": 62.86
     }
    ]
   },
@@ -1555,10 +1555,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_labrador_retriever_veg_webp,
-     "l": 0,
-     "t": 8.88,
-     "w": 100,
-     "h": 91.12
+     "l": 2.1,
+     "t": 12.71,
+     "w": 95.8,
+     "h": 87.29
     }
    ]
   },
@@ -1628,9 +1628,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_labrador_retriever_peek_webp,
      "l": 0,
-     "t": 28.72,
-     "w": 100,
-     "h": 71.28
+     "t": 27.08,
+     "w": 99.15,
+     "h": 70.68
     }
    ]
   },
@@ -1707,9 +1707,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_labrador_retriever_vet_webp,
      "l": 4.57,
-     "t": 18.97,
-     "w": 76.92,
-     "h": 81.03
+     "t": 6.52,
+     "w": 88.78,
+     "h": 93.48
     }
    ]
   },
@@ -1735,10 +1735,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_labrador_retriever_groom1_webp,
-      "l": 0,
-      "t": 67.63,
-      "w": 100,
-      "h": 32.37
+      "l": 15.33,
+      "t": 77.06,
+      "w": 68.68,
+      "h": 22.21
      }
     ]
    },
@@ -1749,10 +1749,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_labrador_retriever_groom2_webp,
-      "l": 8.87,
-      "t": 0,
-      "w": 82.26,
-      "h": 100
+      "l": 15.2,
+      "t": 51.73,
+      "w": 39.71,
+      "h": 48.27
      }
     ]
    },
@@ -1763,10 +1763,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_labrador_retriever_groom3_webp,
-      "l": 0,
-      "t": 21.94,
-      "w": 100,
-      "h": 78.06
+      "l": 8.11,
+      "t": 42.27,
+      "w": 73.96,
+      "h": 57.73
      }
     ]
    }
@@ -1778,10 +1778,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_labrador_retriever_health_webp,
-     "l": 24.09,
-     "t": 0,
-     "w": 51.82,
-     "h": 100
+     "l": 37.09,
+     "t": 2.81,
+     "w": 50.34,
+     "h": 97.19
     }
    ]
   },
@@ -1808,10 +1808,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_beagle_hero_webp,
-     "l": 12.29,
-     "t": 0,
-     "w": 75.42,
-     "h": 100
+     "l": 28.17,
+     "t": 63.16,
+     "w": 27.79,
+     "h": 36.84
     }
    ]
   },
@@ -1843,10 +1843,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_beagle_veg_webp,
-     "l": 0,
-     "t": 8.88,
-     "w": 100,
-     "h": 91.12
+     "l": 2.1,
+     "t": 12.71,
+     "w": 95.8,
+     "h": 87.29
     }
    ]
   },
@@ -1915,10 +1915,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_beagle_peek_webp,
-     "l": 0,
-     "t": 51.49,
-     "w": 100,
-     "h": 48.51
+     "l": 1.59,
+     "t": 56.52,
+     "w": 86.42,
+     "h": 41.93
     }
    ]
   },
@@ -1994,10 +1994,10 @@ export const breedArt: Record<string, BreedArt> = {
     },
     {
      "f": a_beagle_vet_webp,
-     "l": 0,
-     "t": 31.7,
-     "w": 97.62,
-     "h": 68.3
+     "l": 11.09,
+     "t": 42.23,
+     "w": 82.58,
+     "h": 57.77
     }
    ]
   },
@@ -2023,10 +2023,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_beagle_groom1_webp,
-      "l": 0,
-      "t": 39.06,
-      "w": 100,
-      "h": 60.94
+      "l": 10.47,
+      "t": 51,
+      "w": 80.4,
+      "h": 49
      }
     ]
    },
@@ -2051,10 +2051,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_beagle_groom3_webp,
-      "l": 0,
-      "t": 49,
-      "w": 100,
-      "h": 51
+      "l": 0.83,
+      "t": 56.77,
+      "w": 84.85,
+      "h": 43.23
      }
     ]
    }
@@ -2066,10 +2066,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_beagle_health_webp,
-     "l": 19.67,
-     "t": 0,
-     "w": 60.66,
-     "h": 100
+     "l": 25.75,
+     "t": 19.2,
+     "w": 48.67,
+     "h": 80.24
     }
    ]
   },
@@ -2096,10 +2096,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_rottweiler_hero_webp,
-     "l": 6.16,
-     "t": 0,
-     "w": 87.68,
-     "h": 100
+     "l": 33.5,
+     "t": 59.68,
+     "w": 35.33,
+     "h": 40.32
     }
    ]
   },
@@ -2131,10 +2131,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_rottweiler_veg_webp,
-     "l": 0,
-     "t": 8.88,
-     "w": 100,
-     "h": 91.12
+     "l": 2.1,
+     "t": 12.71,
+     "w": 95.8,
+     "h": 87.29
     }
    ]
   },
@@ -2203,10 +2203,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_rottweiler_peek_webp,
-     "l": 0,
-     "t": 25.62,
-     "w": 100,
-     "h": 74.38
+     "l": 24.5,
+     "t": 54.3,
+     "w": 54.84,
+     "h": 40.76
     }
    ]
   },
@@ -2282,9 +2282,9 @@ export const breedArt: Record<string, BreedArt> = {
     },
     {
      "f": a_rottweiler_vet_webp,
-     "l": 28.83,
+     "l": 28.84,
      "t": 1.61,
-     "w": 42.34,
+     "w": 42.33,
      "h": 98.39
     }
    ]
@@ -2311,10 +2311,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_rottweiler_groom1_webp,
-      "l": 0,
-      "t": 43.86,
-      "w": 100,
-      "h": 56.14
+      "l": 10.54,
+      "t": 53.35,
+      "w": 83.09,
+      "h": 46.65
      }
     ]
    },
@@ -2339,10 +2339,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_rottweiler_groom3_webp,
-      "l": 13.7,
-      "t": 0,
-      "w": 72.6,
-      "h": 100
+      "l": 16.75,
+      "t": 6.15,
+      "w": 68.13,
+      "h": 93.85
      }
     ]
    }
@@ -2354,10 +2354,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_rottweiler_health_webp,
-     "l": 22.4,
-     "t": 0,
-     "w": 55.21,
-     "h": 100
+     "l": 26.37,
+     "t": 2.6,
+     "w": 51.92,
+     "h": 94.05
     }
    ]
   },
@@ -2384,10 +2384,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_german_shepherd_hero_webp,
-     "l": 0,
-     "t": 17.4,
-     "w": 100,
-     "h": 82.6
+     "l": 26.59,
+     "t": 66.25,
+     "w": 40.88,
+     "h": 33.75
     }
    ]
   },
@@ -2419,10 +2419,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_german_shepherd_veg_webp,
-     "l": 0,
-     "t": 8.88,
-     "w": 100,
-     "h": 91.12
+     "l": 2.1,
+     "t": 12.71,
+     "w": 95.8,
+     "h": 87.29
     }
    ]
   },
@@ -2491,10 +2491,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_german_shepherd_peek_webp,
-     "l": 0,
-     "t": 2.31,
-     "w": 100,
-     "h": 97.69
+     "l": 14.1,
+     "t": 15.7,
+     "w": 85.71,
+     "h": 83.73
     }
    ]
   },
@@ -2570,10 +2570,10 @@ export const breedArt: Record<string, BreedArt> = {
     },
     {
      "f": a_german_shepherd_vet_webp,
-     "l": 21.66,
-     "t": 0,
-     "w": 56.69,
-     "h": 100
+     "l": 22.21,
+     "t": 0.38,
+     "w": 56.49,
+     "h": 99.62
     }
    ]
   },
@@ -2599,10 +2599,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_german_shepherd_groom1_webp,
-      "l": 0,
-      "t": 52.47,
-      "w": 100,
-      "h": 47.53
+      "l": 10.99,
+      "t": 69.19,
+      "w": 64.87,
+      "h": 30.81
      }
     ]
    },
@@ -2613,10 +2613,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_german_shepherd_groom2_webp,
-      "l": 0,
-      "t": 42.49,
-      "w": 100,
-      "h": 57.51
+      "l": 14.41,
+      "t": 54.34,
+      "w": 79.28,
+      "h": 45.66
      }
     ]
    },
@@ -2642,10 +2642,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_german_shepherd_health_webp,
-     "l": 7.82,
-     "t": 0,
-     "w": 84.36,
-     "h": 100
+     "l": 14.96,
+     "t": 15.89,
+     "w": 69.25,
+     "h": 82.12
     }
    ]
   },
@@ -2672,10 +2672,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_indian_pariah_hero_webp,
-     "l": 15.06,
-     "t": 0,
-     "w": 69.87,
-     "h": 100
+     "l": 30.8,
+     "t": 44.83,
+     "w": 38.53,
+     "h": 55.17
     }
    ]
   },
@@ -2707,10 +2707,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_indian_pariah_veg_webp,
-     "l": 0,
-     "t": 8.88,
-     "w": 100,
-     "h": 91.12
+     "l": 2.1,
+     "t": 12.71,
+     "w": 95.8,
+     "h": 87.29
     }
    ]
   },
@@ -2779,10 +2779,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_indian_pariah_peek_webp,
-     "l": 0,
-     "t": 5.19,
-     "w": 100,
-     "h": 94.81
+     "l": 3.62,
+     "t": 9.15,
+     "w": 95.82,
+     "h": 90.85
     }
    ]
   },
@@ -2858,10 +2858,10 @@ export const breedArt: Record<string, BreedArt> = {
     },
     {
      "f": a_indian_pariah_vet_webp,
-     "l": 7.69,
-     "t": 21.65,
-     "w": 84.62,
-     "h": 78.35
+     "l": 6.65,
+     "t": 18.24,
+     "w": 86.69,
+     "h": 80.28
     }
    ]
   },
@@ -2887,10 +2887,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_indian_pariah_groom1_webp,
-      "l": 0,
-      "t": 28.65,
-      "w": 100,
-      "h": 71.35
+      "l": 25.34,
+      "t": 64.65,
+      "w": 49.54,
+      "h": 35.35
      }
     ]
    },
@@ -2901,9 +2901,9 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_indian_pariah_groom2_webp,
-      "l": 2.66,
+      "l": 2.61,
       "t": 0,
-      "w": 94.69,
+      "w": 94.79,
       "h": 100
      }
     ]
@@ -2915,10 +2915,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_indian_pariah_groom3_webp,
-      "l": 0,
-      "t": 27.51,
-      "w": 100,
-      "h": 72.49
+      "l": 0.53,
+      "t": 47.32,
+      "w": 72.68,
+      "h": 52.68
      }
     ]
    }
@@ -2930,10 +2930,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_indian_pariah_health_webp,
-     "l": 6.86,
-     "t": 0,
-     "w": 86.27,
-     "h": 100
+     "l": 8.6,
+     "t": 4.11,
+     "w": 80.34,
+     "h": 93.12
     }
    ]
   },
@@ -2960,10 +2960,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_golden_retriever_hero_webp,
-     "l": 12.53,
-     "t": 0,
-     "w": 74.94,
-     "h": 100
+     "l": 23.74,
+     "t": 47.66,
+     "w": 39.21,
+     "h": 52.34
     }
    ]
   },
@@ -2995,10 +2995,10 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_golden_retriever_veg_webp,
-     "l": 0,
-     "t": 8.88,
-     "w": 100,
-     "h": 91.12
+     "l": 2.1,
+     "t": 12.71,
+     "w": 95.8,
+     "h": 87.29
     }
    ]
   },
@@ -3146,10 +3146,10 @@ export const breedArt: Record<string, BreedArt> = {
     },
     {
      "f": a_golden_retriever_vet_webp,
-     "l": 4.37,
-     "t": 11.63,
-     "w": 91.48,
-     "h": 88.37
+     "l": 6.65,
+     "t": 14.82,
+     "w": 86.69,
+     "h": 83.79
     }
    ]
   },
@@ -3175,10 +3175,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_golden_retriever_groom1_webp,
-      "l": 16.38,
-      "t": 0,
-      "w": 67.24,
-      "h": 100
+      "l": 15.27,
+      "t": 4.56,
+      "w": 62.77,
+      "h": 93.31
      }
     ]
    },
@@ -3189,10 +3189,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_golden_retriever_groom2_webp,
-      "l": 6.5,
-      "t": 0,
-      "w": 87,
-      "h": 100
+      "l": 15.73,
+      "t": 18.23,
+      "w": 66.14,
+      "h": 76.02
      }
     ]
    },
@@ -3203,10 +3203,10 @@ export const breedArt: Record<string, BreedArt> = {
     "layers": [
      {
       "f": a_golden_retriever_groom3_webp,
-      "l": 0,
-      "t": 52.57,
-      "w": 100,
-      "h": 47.43
+      "l": 2.94,
+      "t": 54.9,
+      "w": 95.1,
+      "h": 45.1
      }
     ]
    }
@@ -3220,7 +3220,7 @@ export const breedArt: Record<string, BreedArt> = {
      "f": a_golden_retriever_health_webp,
      "l": 30.94,
      "t": 0,
-     "w": 38.13,
+     "w": 38.12,
      "h": 100
     }
    ]

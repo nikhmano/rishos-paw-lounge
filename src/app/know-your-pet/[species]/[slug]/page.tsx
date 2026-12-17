@@ -197,11 +197,21 @@ function About({ b, art }: { b: Breed; art: BreedArt }) {
 
         <div className="relative mt-8 lg:mt-6 lg:min-h-[480px]">
           {/* The Figma's cut-out sits over the cards and the panel */}
+          {/* Phones: the photo alone, full width */}
+          <Image
+            src={art.hero.layers[art.hero.layers.length - 1].f}
+            alt={b.photoAlt}
+            priority
+            quality={90}
+            sizes="(max-width: 520px) 100vw, 420px"
+            className="mx-auto h-auto w-full max-w-[420px] lg:hidden"
+          />
           <div
-            className="pointer-events-none mx-auto w-full max-w-[520px] lg:absolute lg:top-[-12px] lg:z-10 lg:mx-0 lg:max-w-none lg:[left:var(--l)] lg:[width:var(--w)]"
+            aria-hidden
+            className="pointer-events-none mx-auto hidden w-full max-w-[520px] lg:absolute lg:block lg:top-[-12px] lg:z-10 lg:mx-0 lg:max-w-none lg:[left:var(--l)] lg:[width:var(--w)]"
             style={{ "--l": `${heroLeft}%`, "--w": `${heroWidth}%` } as React.CSSProperties}
           >
-            <Art art={art.hero} alt={b.photoAlt} priority vw={100} className="w-full" />
+            <Art art={art.hero} alt="" priority vw={100} className="w-full" />
           </div>
 
           <div className="mt-6 grid gap-8 lg:mt-0 lg:grid-cols-[39%_1fr_34.4%] lg:items-start lg:pt-10">
