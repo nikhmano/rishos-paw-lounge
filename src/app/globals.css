@@ -971,3 +971,21 @@ html:has(.admin) body {
     opacity: 0;
   }
 }
+
+/* Side panels (a lead, a guest, a form): slide in from the right, contents follow. */
+@keyframes panel-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes panel-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes panel-body {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

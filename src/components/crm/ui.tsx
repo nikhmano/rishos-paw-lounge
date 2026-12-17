@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Tone } from "./model";
@@ -57,24 +57,49 @@ export function Panel({
   footer?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  // The panel slides out before the parent removes it.
+  const [closing, setClosing] = useState(false);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setClosing(false);
+  }
+  const close = useCallback(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return onClose();
+    setClosing(true);
+    window.setTimeout(onClose, 280);
+  }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
-    const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const key = (e: KeyboardEvent) => e.key === "Escape" && close();
     document.addEventListener("keydown", key);
     ref.current?.focus();
     return () => document.removeEventListener("keydown", key);
-  }, [open, onClose]);
+  }, [open, close]);
 
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[60] flex justify-end">
-      <button aria-label="Close" onClick={onClose} className="absolute inset-0 bg-black/20" />
+      <button
+        aria-label="Close"
+        onClick={close}
+        className={cn(
+          "absolute inset-0 bg-black/40 motion-safe:animate-[fade-in_320ms_ease-out_both]",
+          closing && "opacity-0 transition-opacity duration-[280ms]",
+        )}
+      />
       <div
         ref={ref}
         tabIndex={-1}
         role="dialog"
         aria-modal
-        className="relative flex h-full w-full max-w-[520px] flex-col bg-(--a-bg) shadow-[-20px_0_60px_-20px_rgb(0_0_0/0.3)] outline-none"
+        className={cn(
+          "relative flex h-full w-full max-w-[520px] flex-col bg-(--a-bg) shadow-[-20px_0_60px_-20px_rgb(0_0_0/0.5)] outline-none",
+          closing
+            ? "motion-safe:animate-[panel-out_280ms_cubic-bezier(0.4,0,1,1)_both]"
+            : "motion-safe:animate-[panel-in_460ms_cubic-bezier(0.32,0.72,0,1)_both]",
+        )}
       >
         <div className="flex items-start gap-3 border-b border-(--a-line) px-6 py-5">
           <div className="min-w-0 flex-1">
@@ -82,15 +107,21 @@ export function Panel({
             {subtitle && <div className="mt-1 text-[13px] text-(--a-muted)">{subtitle}</div>}
           </div>
           <button
-            onClick={onClose}
+            onClick={close}
             aria-label="Close"
             className="flex size-8 items-center justify-center rounded-md text-(--a-muted) hover:bg-(--a-hover)"
           >
             <X className="size-4" />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain px-6 py-5">{children}</div>
-        {footer && <div className="flex justify-end gap-2 border-t border-(--a-line) px-6 py-3.5">{footer}</div>}
+        <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain px-6 py-5 motion-safe:animate-[panel-body_520ms_cubic-bezier(0.22,1,0.36,1)_120ms_both]">
+          {children}
+        </div>
+        {footer && (
+          <div className="flex justify-end gap-2 border-t border-(--a-line) px-6 py-3.5 motion-safe:animate-[panel-body_520ms_cubic-bezier(0.22,1,0.36,1)_200ms_both]">
+            {footer}
+          </div>
+        )}
       </div>
     </div>
   );
