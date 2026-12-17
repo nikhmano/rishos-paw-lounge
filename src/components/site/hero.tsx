@@ -10,9 +10,9 @@ import {
 } from "lucide-react";
 import pool from "@/assets/photos/pool-and-lawn.webp";
 import vet from "@/assets/photos/vet-dr-poornima.webp";
+import frenchie from "@/assets/photos/hero-frenchie.webp";
 import { business } from "@/content/site";
 import { PawTrail } from "@/components/motion/paw-trail";
-import { PuppyDoodle } from "@/components/site/puppy-doodle";
 
 /**
  * Full-bleed hero: the pool and lawn fill the screen, the headline sits on it.
@@ -44,35 +44,34 @@ export function Hero() {
       </div>
       <PawTrail targetId="top" />
 
-      {/* A puppy doodle invites parents to Know your pet (breed care guides) */}
+      {/* The lounge's own puppy invites parents to Know your pet (breed care guides), on the same frosted glass as the hero's other chips */}
       <Link
         href="/know-your-pet"
         data-hero-in="2"
         aria-label="Know your pet: breed care guides"
-        className="group absolute top-[calc(var(--header-h)+1rem)] right-[max(var(--gutter),calc((100%-var(--wrap))/2))] z-[3] flex items-center gap-3 lg:top-[calc(var(--header-h)+2.5rem)]"
+        className="group absolute top-[calc(var(--header-h)+1rem)] right-[max(var(--gutter),calc((100%-var(--wrap))/2))] z-[3] flex items-center gap-3 rounded-full bg-[rgb(10_14_30/0.42)] py-1.5 pr-5 pl-1.5 text-white ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-[rgb(10_14_30/0.55)] lg:top-[calc(var(--header-h)+2.5rem)] lg:gap-3.5 lg:pr-6"
       >
-        <span className="relative order-2 size-[68px] shrink-0 lg:size-[92px]">
-          <span
-            className="absolute -inset-1.5 rounded-full bg-sun/30 blur-md transition-opacity duration-300 group-hover:opacity-100 lg:opacity-70"
-            aria-hidden
+        <span className="relative size-12 shrink-0 overflow-hidden rounded-full ring-2 ring-sun lg:size-14">
+          <Image
+            src={frenchie}
+            alt=""
+            fill
+            quality={95}
+            sizes="(min-width: 1024px) 112px, 96px"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.06]"
           />
-          <PuppyDoodle className="relative size-full rounded-full ring-[3px] ring-sun transition-transform duration-300 motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-[1.04]" />
         </span>
-        <span className="relative order-1 rounded-2xl rounded-br-md bg-white px-4 py-2.5 text-navy shadow-[0_12px_40px_rgb(0_0_0/0.35)] transition-transform duration-300 group-hover:-translate-y-0.5 lg:px-5 lg:py-3.5">
-          <span className="block font-display text-[17px] leading-tight font-semibold lg:text-[22px]">
+        <span className="leading-tight">
+          <span className="block font-display text-[17px] lg:text-[19px]">
             Know your pet
           </span>
-          <span className="mt-0.5 flex items-center gap-1 text-[12.5px] text-navy/70 lg:text-[14px]">
+          <span className="mt-0.5 flex items-center gap-1 text-[12.5px] text-white/70 lg:text-[13.5px]">
             Breed care guides
             <ArrowRight
               className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
               aria-hidden
             />
           </span>
-          <span
-            className="absolute top-1/2 -right-1.5 size-3 -translate-y-1/2 rotate-45 bg-white"
-            aria-hidden
-          />
         </span>
       </Link>
 
