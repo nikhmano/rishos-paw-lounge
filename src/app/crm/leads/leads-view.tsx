@@ -354,10 +354,13 @@ function LeadPanel({ lead, onClose }: { lead: Lead | null; onClose: () => void }
             ),
           ],
           ["Came in", fmtDateTime(lead._creationTime)],
-          ["Landing page", lead.page],
-          ["Source", [lead.utmSource, lead.utmMedium].filter(Boolean).join(" / ") || "Direct"],
-          ["Campaign", lead.utmCampaign],
-          ["Ad", lead.utmContent],
+          // Leads the team added by hand have no landing page; their Source says how they came.
+          ...(lead.page.startsWith("inbound: ") ? [] : [["Landing page", lead.page] as [string, string]]),
+          [
+            "Source",
+            [lead.utmSource, lead.utmMedium].filter(Boolean).join(" / ") ||
+              (lead.page.startsWith("inbound: ") ? lead.page.slice(9) : "Direct"),
+          ],
         ]}
       />
 

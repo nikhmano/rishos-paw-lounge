@@ -75,16 +75,23 @@ export const addInbound = mutation({
       .first();
     if (existing && now - existing._creationTime < 30 * DAY)
       return { leadId: existing._id, duplicate: true };
+    // A walk-in has already visited: the visit is now, and there is no one to call back.
+    const walkIn = source === "Walk-in";
     const leadId = await ctx.db.insert("leads", {
       ...lead,
       email: email ?? "",
       page: `inbound: ${source}`,
-      status: visitAt ? "visit_booked" : "details",
-      ...(visitAt ? { visitAt, visitLabel, bookedAt: now } : {}),
+      status: walkIn ? "visited" : visitAt ? "visit_booked" : "details",
+      ...(walkIn
+        ? { visitAt: now, visitLabel: "Walked in", bookedAt: now }
+        : visitAt
+          ? { visitAt, visitLabel, bookedAt: now }
+          : {}),
       updatedAt: now,
     });
     const made = (await ctx.db.get(leadId))!;
-    await notify(
+    if (!walkIn)
+      await notify(
       ctx,
       visitAt ? visitBooked(made, visitAt, visitLabel) : callBack(made),
     );

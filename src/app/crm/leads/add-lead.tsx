@@ -79,7 +79,7 @@ export function AddLead() {
           <Field label="Email" className="col-span-2">
             <input name="email" type="email" maxLength={120} className={inputCls} />
           </Field>
-          <Field label="Visit booked for (leave empty if not yet)" className="col-span-2">
+          <Field label="Visit booked for (walk-ins count as visited now; else leave empty if not yet)" className="col-span-2">
             <input name="visit" type="datetime-local" className={inputCls} />
           </Field>
           <Field label="Notes" className="col-span-2">
