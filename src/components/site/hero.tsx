@@ -22,9 +22,10 @@ export function Hero() {
           alt="Two dogs on the green lawn beside the dog pool at Risho's Paw Lounge"
           fill
           priority
+          quality={90}
           placeholder="blur"
           sizes="100vw"
-          className="object-cover object-[62%_50%] lg:object-[50%_55%]"
+          className="object-cover object-[30%_60%] lg:object-[50%_60%]"
         />
         {/* Shade: dark at the foot for the headline, a little at the top for the nav. */}
         <div
@@ -72,7 +73,7 @@ export function Hero() {
               data-hero-title
               className="mt-5 text-[clamp(2.5rem,5.6vw,5.4rem)] leading-[0.98] font-medium tracking-[-0.02em] [text-wrap:balance] [text-shadow:0_2px_30px_rgb(0_0_0/0.25)]"
             >
-              Pet boarding in Kengeri with a pool, a lawn and <em className="shimmer italic">a vet on site.</em>
+              Pet boarding in Kengeri with a pool and <em className="shimmer italic">a dedicated play area.</em>
             </h1>
           </div>
 

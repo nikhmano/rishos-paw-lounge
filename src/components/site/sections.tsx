@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { ArrowUpRight, HeartHandshake, Star, Stethoscope } from "lucide-react";
-import entrance from "@/assets/photos/entrance-lawn.webp";
 import sideLawn from "@/assets/photos/side-lawn-palms.webp";
 import kennel from "@/assets/photos/kennel-hall.webp";
 import vet from "@/assets/photos/vet-dr-poornima.webp";
 import randhir from "@/assets/photos/randhir-maney.webp";
 import pool from "@/assets/photos/pool-and-lawn.webp";
+import poolClose from "@/assets/photos/pool.webp";
+import park from "@/assets/photos/park.webp";
 import playYard from "@/assets/photos/play-yard-mural.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
 import { PhotoLine, type HungPhoto } from "@/components/site/photo-line";
@@ -23,11 +24,11 @@ const facilities = [
 ];
 
 const placePhotos: HungPhoto[] = [
-  { src: pool, alt: "The dog pool beside the lawn, with a paw print painted on the pool deck", name: "Pool + Park" },
+  { src: poolClose, alt: "The dog pool with a paw print painted on its floor and a dog on the deck", name: "Pool" },
+  { src: park, alt: "The park under the palms, with paw-shaped stepping stones on the grass", name: "Park" },
   { src: sideLawn, alt: "A side lawn lined with plants, lanterns and tall coconut palms", name: "Main lawn" },
   { src: playYard, alt: "The covered play yard with an agility ramp and a painted mural", name: "Play yard" },
   { src: kennel, alt: "The bright kennel hall with a skylight and rows of individual suites", name: "Kennel hall" },
-  { src: entrance, alt: "The entrance walkway with green turf, white picket fences and a red tiled roof", name: "The way in" },
 ];
 
 export function ThePlace() {

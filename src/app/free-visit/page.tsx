@@ -45,7 +45,7 @@ export default function FreeVisitPage() {
       <main id="main">
         {/* First screen: the promise on the left, the form on the right (under the headline on phones) */}
         <section id="top" data-tone="dark" className="relative overflow-hidden bg-navy-deep text-white">
-          <Image src={pool} alt="" fill priority sizes="100vw" className="object-cover object-[60%_55%]" />
+          <Image src={pool} alt="" fill priority quality={90} sizes="100vw" className="object-cover object-[50%_60%]" />
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(14_22_60/0.94)_0%,rgb(14_22_60/0.82)_45%,rgb(14_22_60/0.55)_100%)]" />
           <div className="wrap relative pt-6 pb-16 sm:pb-20 lg:pb-24">
             <div className="flex items-center justify-between gap-4">
