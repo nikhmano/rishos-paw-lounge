@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import pool from "@/assets/photos/pool-and-lawn.webp";
 import vet from "@/assets/photos/vet-dr-poornima.webp";
+import pom from "@/assets/breeds/pomeranian.webp";
 import { business } from "@/content/site";
 import { PawTrail } from "@/components/motion/paw-trail";
 
@@ -43,11 +44,11 @@ export function Hero() {
       </div>
       <PawTrail targetId="top" />
 
-      {/* Dr Poornima, our vet, invites parents to Know your pet (breed guides) */}
+      {/* A Pomeranian invites parents to Know your pet (breed care guides) */}
       <Link
         href="/know-your-pet"
         data-hero-in="2"
-        aria-label={`Know your pet, with ${business.vet}, our vet`}
+        aria-label="Know your pet: breed care guides"
         className="group absolute top-[calc(var(--header-h)+1rem)] right-[max(var(--gutter),calc((100%-var(--wrap))/2))] z-[3] flex items-center gap-3 lg:top-[calc(var(--header-h)+2.5rem)]"
       >
         <span className="relative order-2 size-[68px] shrink-0 lg:size-[92px]">
@@ -56,16 +57,12 @@ export function Hero() {
             aria-hidden
           />
           <Image
-            src={vet}
+            src={pom}
             alt=""
             fill
             quality={95}
             sizes="(min-width: 1024px) 184px, 136px"
-            className="rounded-full object-cover object-[50%_18%] ring-[3px] ring-sun transition-transform duration-300 group-hover:scale-[1.04]"
-          />
-          <span
-            className="absolute right-0.5 bottom-0.5 size-4 rounded-full bg-emerald-400 ring-[3px] ring-[#0b0d12] lg:right-1.5 lg:bottom-1.5"
-            aria-hidden
+            className="rounded-full bg-white object-cover object-[50%_30%] ring-[3px] ring-sun transition-transform duration-300 group-hover:scale-[1.04]"
           />
         </span>
         <span className="relative order-1 rounded-2xl rounded-br-md bg-white px-4 py-2.5 text-navy shadow-[0_12px_40px_rgb(0_0_0/0.35)] transition-transform duration-300 group-hover:-translate-y-0.5 lg:px-5 lg:py-3.5">
@@ -73,7 +70,7 @@ export function Hero() {
             Know your pet
           </span>
           <span className="mt-0.5 flex items-center gap-1 text-[12.5px] text-navy/70 lg:text-[14px]">
-            with {business.vet}
+            Breed care guides
             <ArrowRight
               className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
               aria-hidden
