@@ -33,11 +33,11 @@ export function GuideTabs({ tabs }: { tabs: readonly (readonly [string, string])
   return (
     <nav
       aria-label="On this page"
-      className="sticky top-[calc(var(--header-h)+10px)] z-20 flex justify-center px-[var(--gutter)] py-3"
+      className="sticky top-[calc(var(--header-h)+10px)] z-20 flex justify-center px-[var(--gutter)] py-2"
     >
       <ul
         ref={row}
-        className="relative flex max-w-full gap-1.5 overflow-x-auto rounded-full bg-white/85 p-1.5 shadow-[0_10px_30px_-18px_rgb(18_28_74/0.45)] ring-1 ring-navy/10 backdrop-blur-md [scrollbar-width:none]"
+        className="relative flex max-w-full gap-2 overflow-x-auto rounded-xl bg-white/90 p-1.5 backdrop-blur-md [scrollbar-width:none]"
       >
         {tabs.map(([id, label]) => (
           <li key={id} className="shrink-0">
@@ -46,8 +46,8 @@ export function GuideTabs({ tabs }: { tabs: readonly (readonly [string, string])
               data-tab={id}
               aria-current={active === id ? "location" : undefined}
               className={cn(
-                "flex min-h-10 items-center rounded-full px-4 text-[14.5px] font-medium whitespace-nowrap transition-colors",
-                active === id ? "bg-navy text-white" : "text-navy-deep hover:bg-sun/25",
+                "flex min-h-11 items-center rounded-lg px-3 text-[17px] whitespace-nowrap transition-colors",
+                active === id ? "bg-[#F66C51] font-medium text-white" : "bg-[#FEEFEC] text-[#F66C51]/60 hover:text-[#F66C51]",
               )}
             >
               {label}
