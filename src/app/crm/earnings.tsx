@@ -138,12 +138,12 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
   const prevName = { today: "yesterday", week: "last week", month: "last month", year: "last year", custom: "the period before" }[range];
 
   return (
-    <section className="w-full rounded-2xl border border-(--a-line) bg-(--a-panel) p-5 sm:p-6" aria-labelledby="earned-title">
+    <section className="w-full rounded-2xl border border-(--a-line) bg-(--a-panel) p-5 @xl:p-6" aria-labelledby="earned-title">
       <div className="flex flex-wrap items-center gap-2">
         <h2 id="earned-title" className="mr-auto text-[13px] font-medium text-(--a-muted)">
           Earned
         </h2>
-        <div className="-mx-1 flex max-w-full gap-1 overflow-x-auto rounded-lg border border-(--a-line) bg-(--a-bg) p-0.5 [scrollbar-width:none] sm:mx-0" role="group" aria-label="Period">
+        <div className="-mx-1 flex max-w-full gap-1 overflow-x-auto rounded-lg border border-(--a-line) bg-(--a-bg) p-0.5 [scrollbar-width:none] @xl:mx-0" role="group" aria-label="Period">
           {RANGES.map((r) => (
             <button
               key={r.id}
@@ -188,7 +188,7 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
       <div className="mt-4 flex flex-wrap items-end gap-x-8 gap-y-3">
         <div>
           <div className="flex items-center gap-2">
-            <p className="text-[44px] leading-none font-semibold tracking-[-0.035em] sm:text-[52px] tabular-nums">{money(data.total)}</p>
+            <p className="text-[44px] leading-none font-semibold tracking-[-0.035em] @xl:text-[52px] tabular-nums">{money(data.total)}</p>
             <button
               onClick={() => hiddenStore.set(!hidden)}
               aria-pressed={!hidden}

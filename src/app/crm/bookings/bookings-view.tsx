@@ -9,6 +9,7 @@ import { DataGrid, type Column } from "@/components/crm/data-grid";
 import { PrimaryButton, Tag } from "@/components/crm/ui";
 import { useLoungePanels } from "@/components/crm/lounge-forms";
 import { PaymentCell, StayActions } from "@/components/crm/guest-panel";
+import { PhoneList, SheetOrCards } from "@/components/crm/phone-list";
 import {
   PET_TYPE,
   STAY_KIND,
@@ -146,8 +147,68 @@ export function BookingsView({ pets, stays, logs, now }: { pets: Pet[]; stays: S
     },
   ];
 
+  const cards = (
+    <PhoneList
+      rows={[...rows].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.checkIn - b.checkIn)}
+      rowId={(s) => s._id}
+      onOpen={(s) => openGuest(s.petId)}
+      placeholder="Search guest or suite"
+      search={(s) => [s.pet?.name, s.pet?.parentName, s.suite].filter(Boolean).join(" ")}
+      empty="No bookings here."
+      chips={[
+        { id: "now", label: "Coming and in", test: (s) => s.status === "booked" || s.status === "checked_in" },
+        { id: "in", label: "In the Lounge", test: (s) => s.status === "checked_in" },
+        { id: "done", label: "Gone home", test: (s) => s.status === "checked_out" },
+        { id: "all", label: "All", test: () => true },
+      ]}
+      action={
+        <PrimaryButton onClick={() => newBooking()} className="h-11 w-11 justify-center rounded-xl px-0" aria-label="New booking">
+          <Plus className="size-5" />
+        </PrimaryButton>
+      }
+      card={(s) => (
+        <div>
+          <div className="flex items-start gap-3">
+            <span className="flex size-10 text-[15px] shrink-0 items-center justify-center rounded-xl bg-sun/15 font-bold text-sun uppercase">{s.pet?.name.slice(0, 1)}</span>
+            <div className="min-w-0 flex-1">
+              <p className="flex items-center gap-2">
+                <span className="truncate text-[16px] font-semibold">{s.pet?.name ?? "Removed"}</span>
+                <Tag tone={STAY_STATUS[s.status].tone}>{STAY_STATUS[s.status].label}</Tag>
+              </p>
+              <p className="mt-0.5 text-[13px] text-(--a-muted-2)">
+                {STAY_KIND[s.kind]}
+                {s.suite ? ` · ${s.suite}` : ""} · {stayLength(s)}
+              </p>
+            </div>
+          </div>
+          <dl className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-(--a-bg) px-3 py-2.5 text-[12.5px]">
+            <div>
+              <dt className="text-(--a-muted-2)">In</dt>
+              <dd className="mt-0.5 font-medium">{fmtDateTime(s.checkIn)}</dd>
+            </div>
+            <div>
+              <dt className="text-(--a-muted-2)">Out</dt>
+              <dd className="mt-0.5 font-medium">{fmtDateTime(s.checkOut)}</dd>
+            </div>
+          </dl>
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-[12.5px]">
+            <StayActions stay={s} size="md" />
+            {full && (
+              <span className="ml-auto">
+                <PaymentCell stay={s} />
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+    />
+  );
+
   return (
     <>
+      <SheetOrCards
+        cards={cards}
+        sheet={
       <DataGrid
         rows={rows}
         columns={full ? columns : columns.filter((c) => !MONEY.has(c.id))}
@@ -159,6 +220,8 @@ export function BookingsView({ pets, stays, logs, now }: { pets: Pet[]; stays: S
           <PrimaryButton onClick={() => newBooking()}>
             <Plus className="size-3.5" /> New booking
           </PrimaryButton>
+        }
+      />
         }
       />
       {panels}

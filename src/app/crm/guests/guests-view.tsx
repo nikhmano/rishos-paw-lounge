@@ -6,6 +6,7 @@ import { DataGrid, type Column } from "@/components/crm/data-grid";
 import { PrimaryButton, Tag } from "@/components/crm/ui";
 import { useLoungePanels } from "@/components/crm/lounge-forms";
 import { VaccineTag } from "@/components/crm/guest-panel";
+import { PhoneList, SheetOrCards } from "@/components/crm/phone-list";
 import {
   PET_TYPE,
   ageFrom,
@@ -138,8 +139,52 @@ export function GuestsView({
     },
   ];
 
+  const cards = (
+    <PhoneList
+      rows={rows}
+      rowId={(p) => p._id}
+      onOpen={(p) => openGuest(p._id)}
+      placeholder="Search guests, parents, phones"
+      search={(p) => [p.name, p.breed, p.parentName, p.phone].filter(Boolean).join(" ")}
+      empty="No guests yet."
+      chips={[
+        { id: "all", label: "All", test: () => true },
+        { id: "in", label: "In the Lounge", test: (p) => Boolean(p.live) },
+        { id: "booked", label: "Booked", test: (p) => !p.live && Boolean(p.next) },
+        { id: "vax", label: "Vaccines due", test: (p) => ["lapsed", "soon"].includes(vaccineState(p.vaccinatedUntil, now)) },
+      ]}
+      action={
+        <PrimaryButton onClick={newGuest} className="h-11 w-11 justify-center rounded-xl px-0" aria-label="New guest">
+          <Plus className="size-5" />
+        </PrimaryButton>
+      }
+      card={(p) => (
+        <div className="flex items-start gap-3">
+          <span className="flex size-10 text-[15px] shrink-0 items-center justify-center rounded-xl bg-sun/15 font-bold text-sun uppercase">{p.name.slice(0, 1)}</span>
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-2">
+              <span className="truncate text-[16px] font-semibold">{p.name}</span>
+              {p.live && <Tag tone="green">In{p.live.suite ? ` · ${p.live.suite}` : ""}</Tag>}
+              {!p.live && p.next && <Tag tone="navy">Booked</Tag>}
+            </p>
+            <p className="mt-0.5 truncate text-[13px] text-(--a-muted-2)">
+              {[p.breed || PET_TYPE[p.type], p.parentName].filter(Boolean).join(" · ")}
+            </p>
+            <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[12.5px] text-(--a-muted)">
+              <VaccineTag until={p.vaccinatedUntil} now={now} />
+              {p.next && !p.live && <span>Next: {fmtDateTime(p.next.checkIn)}</span>}
+            </div>
+          </div>
+        </div>
+      )}
+    />
+  );
+
   return (
     <>
+      <SheetOrCards
+        cards={cards}
+        sheet={
       <DataGrid
         rows={rows}
         columns={columns}
@@ -151,6 +196,8 @@ export function GuestsView({
           <PrimaryButton onClick={newGuest}>
             <Plus className="size-3.5" /> New guest
           </PrimaryButton>
+        }
+      />
         }
       />
       {panels}

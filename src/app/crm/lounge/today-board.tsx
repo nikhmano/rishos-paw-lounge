@@ -41,7 +41,7 @@ export function TodayBoard({ pets, stays, logs, now }: { pets: Pet[]; stays: Sta
 
   return (
     <div className="min-h-0 flex-1 overflow-auto">
-      <div className="grid grid-cols-2 border-b border-(--a-line) lg:grid-cols-4">
+      <div className="grid grid-cols-2 border-b border-(--a-line) @5xl:grid-cols-4">
         <Stat label="In the Lounge now" value={inHouse.length} />
         <Stat label="Arriving today" value={arriving.length} />
         <Stat label="Going home today" value={leaving.length} />
@@ -80,7 +80,7 @@ export function TodayBoard({ pets, stays, logs, now }: { pets: Pet[]; stays: Sta
         </div>
       )}
 
-      <div className="grid gap-5 p-5 xl:grid-cols-3">
+      <div className="grid gap-5 p-5 @6xl:grid-cols-3">
         <Column title="Arriving today" count={arriving.length} empty="No arrivals left today.">
           {arriving.map((s) => (
             <Row key={s._id} stay={s} pet={pet.get(s.petId)} onOpen={() => openGuest(s.petId)}
@@ -113,7 +113,7 @@ export function TodayBoard({ pets, stays, logs, now }: { pets: Pet[]; stays: Sta
             No guests checked in. Check someone in from Arriving today or Bookings.
           </p>
         ) : (
-          <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
+          <div className="grid gap-3 @3xl:grid-cols-2 @7xl:grid-cols-3">
             {inHouse.map((s) => {
               const p = pet.get(s.petId);
               if (!p) return null;
@@ -176,7 +176,7 @@ export function TodayBoard({ pets, stays, logs, now }: { pets: Pet[]; stays: Sta
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="border-r border-(--a-line) px-5 py-3.5 last:border-r-0 max-lg:even:border-r-0 max-lg:[&:nth-child(-n+2)]:border-b">
+    <div className="border-r border-(--a-line) px-5 py-3.5 last:border-r-0 @max-5xl:even:border-r-0 @max-5xl:[&:nth-child(-n+2)]:border-b">
       <p className="text-[12px] font-medium text-(--a-muted-2)">{label}</p>
       <p className="mt-0.5 text-[22px] font-semibold tracking-[-0.01em] tabular-nums">{value}</p>
     </div>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { CalendarRange, ChevronsUpDown, PawPrint, Sun, Users, type LucideIcon } from "lucide-react";
+import { CalendarRange, ChevronsUpDown, House, PawPrint, Sun, Users, type LucideIcon } from "lucide-react";
 import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";
 
@@ -28,23 +28,88 @@ const APPS: App[] = [
   },
 ];
 
+/** Bottom tabs on a phone: home, then every screen this person may open. */
+function tabsFor(full: boolean) {
+  return [
+    { href: "/crm", label: "Home", icon: House },
+    ...(full ? APPS[0].items : []),
+    ...APPS[1].items,
+  ];
+}
+
+function BottomTabs({ path, full, className }: { path: string; full: boolean; className?: string }) {
+  const tabs = tabsFor(full);
+  return (
+    <nav
+      aria-label="Screens"
+      className={cn("shrink-0 border-t border-(--a-line) bg-(--a-bg)/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl", className)}
+    >
+      <ul className="flex">
+        {tabs.map((t) => {
+          const on = t.href === "/crm" ? path === "/crm" : path.startsWith(t.href);
+          return (
+            <li key={t.href} className="flex-1">
+              <Link
+                href={t.href}
+                aria-current={on ? "page" : undefined}
+                className={cn(
+                  "flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
+                  on ? "text-(--a-ink)" : "text-(--a-muted-2)",
+                )}
+              >
+                <span className={cn("flex h-7 w-12 items-center justify-center rounded-full transition-colors", on && "bg-sun/15 text-sun")}>
+                  <t.icon className="size-[19px]" strokeWidth={on ? 2.2 : 1.8} aria-hidden />
+                </span>
+                {t.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+const ROOT =
+  "admin flex h-dvh flex-col bg-(--a-bg) font-sans text-(--a-ink) antialiased [&_:is(h1,h2,h3)]:font-sans [&_:is(h1,h2,h3)]:tracking-[-0.01em]";
+const toaster = <Toaster theme="dark" position="top-center" toastOptions={{ className: "text-[13px]" }} />;
+
 /**
- * App frame. /crm is the front door (pick CRM or Pet management); inside an app,
- * a quiet sidebar shows only that app's screens, with a switcher back to the door.
+ * App frame, phone first.
+ * - The team (everyone but Kuldeep and Nikhilesh): a phone app on every screen. On a laptop it
+ *   stays a phone-width column in the middle, with its own bottom tabs.
+ * - Kuldeep and Nikhilesh: the same phone app on a phone; on a laptop, a sidebar and full sheets.
+ * Screens size themselves by the frame's width (container queries), not the window's.
  */
-export function Shell({ children, banner }: { children: ReactNode; banner?: ReactNode }) {
+export function Shell({ children, full, signedIn }: { children: ReactNode; full: boolean; signedIn: boolean }) {
   const path = usePathname();
+  const signIn = path.startsWith("/crm/sign-in");
   const app = APPS.find((a) => a.items.some((it) => path.startsWith(it.href)));
 
-  return (
-    <div className="admin flex h-dvh flex-col bg-(--a-bg) font-sans text-(--a-ink) antialiased [&_:is(h1,h2,h3)]:font-sans [&_:is(h1,h2,h3)]:tracking-[-0.01em]">
-      {banner}
-      {!app ? (
-        <div className="relative flex min-h-0 flex-1 flex-col">
-          {children}
+  if (signIn || !signedIn)
+    return (
+      <div className={ROOT}>
+        <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+        {toaster}
+      </div>
+    );
+
+  if (!full)
+    return (
+      <div className={cn(ROOT, "bg-[radial-gradient(60%_50%_at_50%_0%,#0e1530_0%,#000_70%)]")}>
+        {/* transform makes this column the box that fixed panels and toasts sit in */}
+        <div className="mx-auto flex min-h-0 w-full max-w-[460px] flex-1 flex-col bg-(--a-bg) [transform:translateZ(0)] min-[480px]:border-x min-[480px]:border-(--a-line)">
+          <div className="@container flex min-h-0 flex-1 flex-col">{children}</div>
+          <BottomTabs path={path} full={false} />
+          {toaster}
         </div>
-      ) : (
-        <div className="flex min-h-0 flex-1">
+      </div>
+    );
+
+  return (
+    <div className={ROOT}>
+      <div className="flex min-h-0 flex-1">
+        {app && (
           <aside className="hidden w-[232px] shrink-0 flex-col border-r border-(--a-line) bg-(--a-panel) md:flex">
             <Link
               href="/crm"
@@ -84,34 +149,11 @@ export function Shell({ children, banner }: { children: ReactNode; banner?: Reac
               </Link>
             </div>
           </aside>
-
-          <div className="flex min-w-0 flex-1 flex-col">
-            {/* Phone: switcher and the app's screens across the top */}
-            <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-(--a-line) px-2 py-2 md:hidden" aria-label={app.name}>
-              <Link href="/crm" className="flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13.5px] font-semibold">
-                {app.name}
-                <ChevronsUpDown className="size-3.5 text-(--a-faint)" aria-hidden />
-              </Link>
-              <span className="my-2 w-px shrink-0 bg-(--a-line)" aria-hidden />
-              {app.items.map((it) => (
-                <Link
-                  key={it.href}
-                  href={it.href}
-                  className={cn(
-                    "flex h-9 shrink-0 items-center gap-2 rounded-md px-3 text-[13.5px] font-medium",
-                    path.startsWith(it.href) ? "bg-(--a-active)" : "text-(--a-muted)",
-                  )}
-                >
-                  <it.icon className="size-4" aria-hidden />
-                  {it.label}
-                </Link>
-              ))}
-            </nav>
-            {children}
-          </div>
-        </div>
-      )}
-      <Toaster theme="dark" position="top-center" toastOptions={{ className: "text-[13px]" }} />
+        )}
+        <div className="@container flex min-w-0 flex-1 flex-col">{children}</div>
+      </div>
+      <BottomTabs path={path} full className="md:hidden" />
+      {toaster}
     </div>
   );
 }

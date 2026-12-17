@@ -72,13 +72,13 @@ async function Home() {
   const me = memberById(staff.id);
 
   return (
-    <div className="mx-auto flex w-full max-w-[960px] flex-1 flex-col px-5 pt-10 pb-6 sm:pt-14">
+    <div className="mx-auto flex w-full max-w-[960px] flex-1 flex-col px-5 pt-10 pb-6 @xl:pt-14">
       <header className="flex items-center gap-3">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sun text-[#14204f]">
           <PawPrint className="size-5" strokeWidth={2.4} aria-hidden />
         </span>
         <div>
-          <h1 className="text-[24px] leading-tight font-semibold tracking-[-0.02em] sm:text-[28px]">
+          <h1 className="text-[24px] leading-tight font-semibold tracking-[-0.02em] @xl:text-[28px]">
             {greeting(now)}, {staff.name}
           </h1>
           <p className="text-[13px] text-(--a-muted-2)">
@@ -101,7 +101,7 @@ async function Home() {
 
       {/* Today at a glance */}
       <div
-        className={`grid grid-cols-2 gap-3 ${staff.full ? "mt-4 lg:grid-cols-4" : "mt-8 lg:grid-cols-3"}`}
+        className={`grid gap-3 ${staff.full ? "mt-4 grid-cols-2 @5xl:grid-cols-4" : "mt-8 grid-cols-3"}`}
       >
         <Tile
           href="/crm/lounge"
@@ -135,7 +135,7 @@ async function Home() {
       <p className="mt-10 mb-3 text-[13px] font-medium text-(--a-muted)">
         Where do you want to work?
       </p>
-      <div className={staff.full ? "grid gap-4 sm:grid-cols-2" : "grid gap-4"}>
+      <div className={staff.full ? "grid gap-4 @xl:grid-cols-2" : "grid gap-4"}>
         {staff.full && (
           <Choice
             href="/crm/leads"

@@ -45,8 +45,12 @@ Price list for the email: `src/content/pricing.ts` (empty until the client suppl
 Pitch-black theme (Attio-like): colours are `--a-*` tokens on `.admin` in globals.css; never hard-code greys there. One sheet engine for every table:
 `src/components/crm/data-grid.tsx` (Sheets-style sort, filter by values/condition, search, hide/resize columns,
 cell select + copy, CSV). Convex tables: `pets`, `stays` (suite clash check), `careLogs` in `convex/lounge.ts`.
-Clerk login, plus `CRM_ALLOWED_EMAILS` allowlist checked in `src/lib/server/staff.ts`.
-Without Clerk keys it shows a setup notice. `CRM_DEV_BYPASS=1` previews it locally (dev only).
+Team sign-in (`/crm/sign-in`): pick a name from `src/components/crm/team.ts`, type the shared `CRM_PASSWORD`;
+a signed cookie (`src/lib/server/staff.ts`, secret `CRM_SESSION_SECRET` or `LEADS_SERVER_SECRET`).
+Kuldeep and Nikhilesh (`full: true`) see earnings, the CRM and booking money; the server strips money for everyone else.
+Never show the word "admin" on screen.
+Phone first: the team always gets a phone-width app with bottom tabs (even on a laptop); Kuldeep and Nikhilesh get
+the same on a phone and a sidebar + sheets on a laptop. Screens size by the frame (`@container`, `@3xl:` = wide), not the window.
 
 ## Stack notes
 - Next.js 16: Cache Components are ON. Anything per-request (Date.now, auth, DB reads) must sit

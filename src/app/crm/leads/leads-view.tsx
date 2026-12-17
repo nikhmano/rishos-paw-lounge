@@ -9,6 +9,7 @@ import { DataGrid, type Column } from "@/components/crm/data-grid";
 import { Facts, GhostButton, Panel, PrimaryButton, Tag, inputCls } from "@/components/crm/ui";
 import { IST, LEAD_STATUS, PET_TYPE, fmtDateTime, type Lead, waLink } from "@/components/crm/model";
 import { leadToGuest, updateLead } from "../actions";
+import { PhoneList, SheetOrCards } from "@/components/crm/phone-list";
 
 const source = (l: Lead) => l.utmSource || "Direct";
 
@@ -123,7 +124,7 @@ export function LeadsView({ leads, now, target }: { leads: Lead[]; now: number; 
 
   return (
     <>
-      <div className="grid shrink-0 grid-cols-2 border-b border-(--a-line) lg:grid-cols-4">
+      <div className="grid shrink-0 grid-cols-2 border-b border-(--a-line) @5xl:grid-cols-4">
         <Stat label={`${monthName}: visits booked`} value={`${counted} / ${target}`}>
           <span className="mt-2 block h-1.5 w-full max-w-48 overflow-hidden rounded-full bg-(--a-active)">
             <span className="block h-full rounded-full bg-navy" style={{ width: `${pct}%` }} />
@@ -134,13 +135,70 @@ export function LeadsView({ leads, now, target }: { leads: Lead[]; now: number; 
         <Stat label={`Stays booked in ${monthName}`} value={stays} />
       </div>
 
-      <DataGrid
-        rows={leads}
-        columns={columns}
-        rowId={(l) => l._id}
-        onOpen={(l) => setOpenId(l._id)}
-        fileName="leads"
-        empty="No leads yet. They appear here the moment someone fills the form."
+      <SheetOrCards
+        sheet={
+          <DataGrid
+            rows={leads}
+            columns={columns}
+            rowId={(l) => l._id}
+            onOpen={(l) => setOpenId(l._id)}
+            fileName="leads"
+            empty="No leads yet. They appear here the moment someone fills the form."
+          />
+        }
+        cards={
+          <PhoneList
+            rows={leads}
+            rowId={(l) => l._id}
+            onOpen={(l) => setOpenId(l._id)}
+            placeholder="Search pets, parents, phones"
+            search={(l) => [l.petName, l.parentName, l.phone, l.email].filter(Boolean).join(" ")}
+            empty="No leads here yet."
+            chips={[
+              { id: "all", label: "All", test: () => true },
+              { id: "call", label: "To call back", test: (l) => l.status === "details" },
+              { id: "visit", label: "Visit booked", test: (l) => l.status === "visit_booked" },
+              { id: "stay", label: "Stay booked", test: (l) => l.status === "stay_booked" },
+            ]}
+            card={(l) => (
+              <div>
+                <div className="flex items-start gap-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sun/15 text-[15px] font-bold text-sun uppercase">
+                    {l.petName.slice(0, 1)}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-2">
+                      <span className="truncate text-[16px] font-semibold">{l.petName}</span>
+                      <Tag tone={LEAD_STATUS[l.status]?.tone ?? "grey"}>{LEAD_STATUS[l.status]?.label ?? l.status}</Tag>
+                    </p>
+                    <p className="mt-0.5 truncate text-[13px] text-(--a-muted-2)">
+                      {[l.parentName, PET_TYPE[l.petType] ?? l.petType].filter(Boolean).join(" · ")}
+                    </p>
+                    {l.visitAt && <p className="mt-1.5 text-[12.5px] text-(--a-muted)">Visit: {fmtDateTime(l.visitAt)}</p>}
+                  </div>
+                </div>
+                {l.phone && (
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <a
+                      href={`tel:${l.phone}`}
+                      className="flex h-11 items-center justify-center gap-2 rounded-xl border border-(--a-line) text-[14px] font-medium"
+                    >
+                      <Phone className="size-4" /> Call
+                    </a>
+                    <a
+                      href={waLink(l.phone, `Hi ${l.parentName ?? ""}, this is Risho's Paw Lounge.`)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex h-11 items-center justify-center gap-2 rounded-xl border border-(--a-line) text-[14px] font-medium"
+                    >
+                      <MessageCircle className="size-4" /> WhatsApp
+                    </a>
+                  </div>
+                )}
+              </div>
+            )}
+          />
+        }
       />
 
       <LeadPanel lead={open} onClose={() => setOpenId(null)} />
@@ -150,7 +208,7 @@ export function LeadsView({ leads, now, target }: { leads: Lead[]; now: number; 
 
 function Stat({ label, value, hint, children }: { label: string; value: React.ReactNode; hint?: string; children?: React.ReactNode }) {
   return (
-    <div className="border-r border-(--a-line) px-5 py-3.5 last:border-r-0 max-lg:even:border-r-0 max-lg:[&:nth-child(-n+2)]:border-b">
+    <div className="border-r border-(--a-line) px-5 py-3.5 last:border-r-0 @max-5xl:even:border-r-0 @max-5xl:[&:nth-child(-n+2)]:border-b">
       <p className="text-[12px] font-medium text-(--a-muted-2)">{label}</p>
       <p className="mt-0.5 text-[22px] font-semibold tracking-[-0.01em] text-(--a-ink) tabular-nums">{value}</p>
       {hint && <p className="text-[11.5px] text-(--a-faint)">{hint}</p>}

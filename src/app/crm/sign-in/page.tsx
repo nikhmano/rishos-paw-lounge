@@ -46,7 +46,7 @@ export default function SignInPage() {
       </div>
 
       {/* The form */}
-      <div className="flex items-center justify-center px-5 py-10 sm:px-10">
+      <div className="flex items-start justify-center px-5 pt-6 pb-10 sm:px-10 lg:items-center lg:py-10">
         <div className="w-full max-w-[380px]">
           <span className="flex size-12 items-center justify-center rounded-2xl bg-sun text-[#14204f] shadow-[0_0_40px_rgb(246_193_29/0.25)]">
             <PawPrint className="size-6" strokeWidth={2.4} aria-hidden />
