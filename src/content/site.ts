@@ -221,3 +221,10 @@ export const aiAgentPrompt = [
   "",
   "Start by greeting me and asking how you can help with my pet.",
 ].join("\n");
+
+/** What happens when someone books a free visit (home page and /free-visit). */
+export const visitSteps: [string, string][] = [
+  ["Pick a time", "Any day, any hour. We're open for visits round the clock."],
+  ["Get the price list", "It lands in your inbox the moment you book."],
+  ["Walk around with your pet", "Fifteen minutes on the lawn, in the suites, at the pool. No obligation."],
+];

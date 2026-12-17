@@ -6,16 +6,11 @@ import pool from "@/assets/photos/pool-and-lawn.webp";
 import entrance from "@/assets/photos/entrance-lawn.webp";
 import kennel from "@/assets/photos/kennel-hall.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
-import { business, fullAddress, whatsappLink } from "@/content/site";
+import { business, fullAddress, visitSteps, whatsappLink } from "@/content/site";
 import { CopyPrompt } from "@/components/site/copy-prompt";
 
 /* ---------- Book a visit ---------- */
 
-const visitSteps = [
-  ["Pick a time", "Any day, any hour. We're open for visits round the clock."],
-  ["Get the price list", "It lands in your inbox the moment you book."],
-  ["Walk around with your pet", "Fifteen minutes on the lawn, in the suites, at the pool. No obligation."],
-];
 
 export function BookVisit() {
   return (

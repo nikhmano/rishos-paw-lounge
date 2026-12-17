@@ -9,7 +9,8 @@ import { cn } from "@/lib/utils";
 /** Phone-only action bar: appears after the hero, steps aside while the form is on screen. */
 export function MobileBar() {
   const [show, setShow] = useState(false);
-  const home = usePathname() === "/";
+  const pathname = usePathname();
+  const home = pathname === "/" || pathname === "/free-visit";
 
   useEffect(() => {
     const hero = document.getElementById("top");
