@@ -75,8 +75,8 @@ function MemberPicker({ value, onChange, invalid }: { value: string; onChange: (
         }}
         onKeyDown={onKey}
         className={cn(
-          "flex h-14 w-full items-center gap-3 rounded-xl border bg-(--a-panel) px-3 text-left transition-colors outline-none",
-          open ? "border-sun/60" : invalid ? "border-(--a-danger)/60" : "border-(--a-line) hover:border-(--a-muted-2)/50",
+          "flex h-14 w-full items-center gap-3 rounded-xl border bg-black/45 px-3 text-left backdrop-blur-md transition-colors outline-none",
+          open ? "border-sun/60" : invalid ? "border-(--a-danger)/60" : "border-white/12 hover:border-white/25",
           "focus-visible:border-sun/60 focus-visible:ring-4 focus-visible:ring-sun/10",
         )}
       >
@@ -165,7 +165,7 @@ export function SignInForm() {
           aria-label="Team password"
           aria-invalid={err === "That password isn't right." || undefined}
           aria-describedby={err ? "sign-in-error" : undefined}
-          className="h-14 w-full rounded-xl border border-(--a-line) bg-(--a-panel) pr-12 pl-4 text-[15px] transition-colors outline-none placeholder:text-(--a-muted-2) hover:border-(--a-muted-2)/50 focus:border-sun/60 focus:ring-4 focus:ring-sun/10 aria-invalid:border-(--a-danger)/60"
+          className="h-14 w-full rounded-xl border border-white/12 bg-black/45 pr-12 pl-4 backdrop-blur-md text-[15px] transition-colors outline-none placeholder:text-(--a-muted-2) hover:border-(--a-muted-2)/50 focus:border-sun/60 focus:ring-4 focus:ring-sun/10 aria-invalid:border-(--a-danger)/60"
         />
         <button
           type="button"
