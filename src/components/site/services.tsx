@@ -37,7 +37,7 @@ export function Services() {
           ))}
         </div>
 
-        <ul className="relative mt-14 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="relative -mx-[var(--gutter)] mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-4 [scrollbar-width:none] sm:mx-0 sm:mt-14 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-x-5 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5 [&::-webkit-scrollbar]:hidden">
           {/* One rope for the whole row on desktop; each string hangs from it. */}
           <svg
             aria-hidden
@@ -78,7 +78,7 @@ function BoardingPass({ id, n, name, body }: { id: string; n: number; name: stri
     <a href="#book" className="pass-wrap group block h-full transition-transform duration-500 ease-[cubic-bezier(0.3,0.7,0.2,1)] hover:-translate-y-1.5">
       <article className={`pass flex h-full overflow-hidden ${night ? "pass-night" : "pass-day"} ${ink}`}>
         {/* Main part */}
-        <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden p-6 sm:p-8">
+        <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden p-5 sm:p-8">
           {night ? (
             <>
               {STARS.map(([x, y, r], i) => (
@@ -130,13 +130,13 @@ function BoardingPass({ id, n, name, body }: { id: string; n: number; name: stri
 
         {/* Tear-off stub */}
         <div
-          className={`pass-stub relative flex w-[92px] shrink-0 flex-col items-center justify-between border-l-2 border-dashed py-6 sm:w-[124px] ${
+          className={`pass-stub relative flex w-16 shrink-0 flex-col items-center justify-between border-l-2 border-dashed py-5 sm:w-[124px] sm:py-6 ${
             night ? "border-white/25 bg-sun text-navy-deep" : "border-navy/25 bg-navy text-white"
           }`}
         >
-          <span className="text-[10px] font-semibold tracking-[0.2em] uppercase opacity-70 [writing-mode:vertical-rl]">Passenger</span>
-          <span className="font-display text-[20px] font-semibold italic [writing-mode:vertical-rl] sm:text-[24px]">Your pet</span>
-          <span className={`barcode h-14 w-10 sm:w-14 ${night ? "" : "barcode-light"}`} aria-hidden />
+          <span className="hidden text-[10px] font-semibold tracking-[0.2em] uppercase opacity-70 [writing-mode:vertical-rl] sm:block">Passenger</span>
+          <span className="font-display text-[17px] font-semibold italic [writing-mode:vertical-rl] sm:text-[24px]">Your pet</span>
+          <span className={`barcode h-12 w-8 sm:h-14 sm:w-14 ${night ? "" : "barcode-light"}`} aria-hidden />
         </div>
       </article>
     </a>
@@ -204,7 +204,7 @@ function Field({ k, v, night }: { k: string; v: string; night: boolean }) {
 function LuggageTag({ id, name, body, tilt, sun }: { id: string; name: string; body: string; tilt: number; sun: boolean }) {
   const Icon = tagIcons[id] ?? PawPrint;
   return (
-    <li className="relative pt-9">
+    <li className="relative w-[80%] shrink-0 snap-center pt-9 sm:w-auto">
       {/* The string, from the rope down to the tag's hole */}
       <svg className="pointer-events-none absolute top-0 left-6 h-11 w-8 overflow-visible" viewBox="0 0 32 44" aria-hidden>
         <path d="M6 0 C 6 16, 22 18, 14 42" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white/60" />

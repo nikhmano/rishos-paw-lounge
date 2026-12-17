@@ -113,7 +113,7 @@ export function DayTimeline() {
   return (
     <section ref={box} id="a-day-here" aria-labelledby="day-title" className="section on-photo lg:py-[clamp(3.5rem,9vh,8rem)]!">
       <SectionPhoto src={entrance} position="50% 60%" />
-      <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div className="wrap grid gap-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8">
         <div className="lg:col-span-5">
           <p className="eyebrow text-navy">A day here</p>
           <h2 id="day-title" className="h2 mt-4">
@@ -122,73 +122,10 @@ export function DayTimeline() {
           <p className="lede mt-6 max-w-md">
             The same routine for every guest, kept the way you keep it at home. Pick any time and see where they&apos;d be.
           </p>
-          {/* Any time of day */}
-          <div className="mt-8 rounded-[18px] bg-white/85 p-4 text-navy-deep ring-1 ring-navy/10 backdrop-blur-sm sm:p-5">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <label htmlFor="day-time" className="text-[15px] font-semibold">
-                Pick any time:
-              </label>
-              <input
-                id="day-time"
-                type="time"
-                value={clock(mins ?? Math.round(hourOf(day[active].time) * 60))}
-                onChange={(e) => {
-                  const [hh, mm] = e.target.value.split(":").map(Number);
-                  if (!Number.isNaN(hh)) choose(hh * 60 + (mm || 0));
-                }}
-                className="h-11 rounded-full border border-navy/20 bg-cream px-4 font-display text-[20px] font-semibold tabular-nums text-navy-deep outline-none focus-visible:ring-2 focus-visible:ring-sun"
-              />
-              <button
-                type="button"
-                onClick={thisTimeTomorrow}
-                aria-pressed={tomorrow}
-                className="btn-tomorrow group"
-              >
-                <SunMoon className="size-4 transition-transform duration-500 group-hover:rotate-180" strokeWidth={2.2} aria-hidden />
-                This time tomorrow
-              </button>
-            </div>
-            <input
-              type="range"
-              min={0}
-              max={1430}
-              step={10}
-              value={mins ?? Math.round(hourOf(day[active].time) * 60)}
-              onChange={(e) => choose(Number(e.target.value))}
-              aria-label="Drag through the day"
-              className="day-range mt-4 w-full"
-            />
-            <div className="mt-1 flex justify-between text-[11px] font-semibold tracking-[0.15em] text-navy/50 uppercase" aria-hidden>
-              <span>Midnight</span>
-              <span>Noon</span>
-              <span>Midnight</span>
-            </div>
-            <div className="mt-4 border-t border-dashed border-navy/20 pt-4" aria-live="polite">
-              <p className="text-[13px] font-semibold tracking-[0.12em] text-navy/60 uppercase">
-                {tomorrow
-                  ? `This time tomorrow (${clock(mins ?? 0)}), your dog would be at`
-                  : `At ${clock(mins ?? Math.round(hourOf(day[active].time) * 60))}, your dog would be at`}
-              </p>
-              {/* Every answer sits in the same cell, so the box is always as tall as the longest one. */}
-              <div className="mt-1 grid">
-                {day.map((d, i) => (
-                  <div
-                    key={d.time}
-                    aria-hidden={i !== active}
-                    className="col-start-1 row-start-1 transition-opacity duration-300 ease-out"
-                    style={{ opacity: i === active ? 1 : 0 }}
-                  >
-                    <p className="font-display text-[24px] leading-tight font-medium text-navy-deep">{d.title}</p>
-                    <p className="mt-1 text-[15px] leading-relaxed text-muted-ink">{d.body}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* The lawn, lit by the hour */}
-        <div className="lg:col-span-7 lg:flex lg:flex-col">
+        <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col">
           <div
             className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-navy-deep shadow-[0_30px_60px_-30px_rgb(18_28_74/0.55)] ring-1 ring-navy/10 lg:aspect-auto lg:flex-1"
             role="img"
@@ -293,6 +230,73 @@ export function DayTimeline() {
             </div>
           </div>
         </div>
+
+        {/* Any time of day: under the photo on phones, so the slider sits right below what it changes */}
+        <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
+          <div className="rounded-[18px] bg-white/85 p-4 text-navy-deep ring-1 ring-navy/10 backdrop-blur-sm sm:p-5">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <label htmlFor="day-time" className="text-[15px] font-semibold">
+                Pick any time:
+              </label>
+              <input
+                id="day-time"
+                type="time"
+                value={clock(mins ?? Math.round(hourOf(day[active].time) * 60))}
+                onChange={(e) => {
+                  const [hh, mm] = e.target.value.split(":").map(Number);
+                  if (!Number.isNaN(hh)) choose(hh * 60 + (mm || 0));
+                }}
+                className="h-11 rounded-full border border-navy/20 bg-cream px-4 font-display text-[20px] font-semibold tabular-nums text-navy-deep outline-none focus-visible:ring-2 focus-visible:ring-sun"
+              />
+              <button
+                type="button"
+                onClick={thisTimeTomorrow}
+                aria-pressed={tomorrow}
+                className="btn-tomorrow group"
+              >
+                <SunMoon className="size-4 transition-transform duration-500 group-hover:rotate-180" strokeWidth={2.2} aria-hidden />
+                This time tomorrow
+              </button>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={1430}
+              step={10}
+              value={mins ?? Math.round(hourOf(day[active].time) * 60)}
+              onChange={(e) => choose(Number(e.target.value))}
+              aria-label="Drag through the day"
+              className="day-range mt-4 w-full"
+            />
+            <div className="mt-1 flex justify-between text-[11px] font-semibold tracking-[0.15em] text-navy/50 uppercase" aria-hidden>
+              <span>Midnight</span>
+              <span>Noon</span>
+              <span>Midnight</span>
+            </div>
+            <div className="mt-4 border-t border-dashed border-navy/20 pt-4" aria-live="polite">
+              <p className="text-[13px] font-semibold tracking-[0.12em] text-navy/60 uppercase">
+                {tomorrow
+                  ? `This time tomorrow (${clock(mins ?? 0)}), your dog would be at`
+                  : `At ${clock(mins ?? Math.round(hourOf(day[active].time) * 60))}, your dog would be at`}
+              </p>
+              {/* Every answer sits in the same cell, so the box is always as tall as the longest one. */}
+              <div className="mt-1 grid">
+                {day.map((d, i) => (
+                  <div
+                    key={d.time}
+                    aria-hidden={i !== active}
+                    className="col-start-1 row-start-1 transition-opacity duration-300 ease-out"
+                    style={{ opacity: i === active ? 1 : 0 }}
+                  >
+                    <p className="font-display text-[24px] leading-tight font-medium text-navy-deep">{d.title}</p>
+                    <p className="mt-1 text-[15px] leading-relaxed text-muted-ink">{d.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
   );

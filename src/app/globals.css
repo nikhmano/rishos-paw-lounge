@@ -590,7 +590,7 @@ html.m:not(.m-live) [data-hero-title] {
 }
 /* Two half-circle notches where the stub tears off, top and bottom. */
 .pass {
-  --stub: 92px;
+  --stub: 64px;
   border-radius: 18px;
   -webkit-mask:
     radial-gradient(circle 11px at calc(100% - var(--stub)) 0, #0000 97%, #000) top / 100% 51% no-repeat,

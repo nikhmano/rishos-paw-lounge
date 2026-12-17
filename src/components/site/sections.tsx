@@ -195,14 +195,14 @@ export function Reviews() {
         </div>
 
         {/* The wall */}
-        <ul className="columns-1 gap-4 sm:columns-2 lg:col-span-8">
+        <ul className="-mx-[var(--gutter)] flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-[var(--gutter)] pb-4 [scrollbar-width:none] sm:mx-0 sm:block sm:columns-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:col-span-8 [&::-webkit-scrollbar]:hidden">
           {reviews.map((r, i) => {
             const tone = REVIEW_TONES[[0, 1, 2, 1, 2, 0][i % 6]];
             const dark = tone.includes("bg-navy");
             return (
               <li
                 key={r.name}
-                className={`group relative mb-4 break-inside-avoid overflow-hidden rounded-[22px] p-6 shadow-[0_20px_40px_-26px_rgb(18_28_74/0.5)] ring-1 ring-navy/10 transition-transform duration-500 ease-[cubic-bezier(0.3,0.7,0.2,1)] hover:-translate-y-1 ${tone}`}
+                className={`group relative w-[84%] shrink-0 snap-center break-inside-avoid overflow-hidden rounded-[22px] p-6 sm:mb-4 sm:w-auto shadow-[0_20px_40px_-26px_rgb(18_28_74/0.5)] ring-1 ring-navy/10 transition-transform duration-500 ease-[cubic-bezier(0.3,0.7,0.2,1)] hover:-translate-y-1 ${tone}`}
               >
                 <span
                   aria-hidden
