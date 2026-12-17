@@ -9,7 +9,7 @@ import suresh from "@/assets/photos/pet-handler-suresh.webp";
 import pool from "@/assets/photos/pool-and-lawn.webp";
 import poolClose from "@/assets/photos/pool.webp";
 import park from "@/assets/photos/park.webp";
-import playYard from "@/assets/photos/play-yard-mural.webp";
+import agility from "@/assets/photos/agility-area.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
 import { PhotoLine, type HungPhoto } from "@/components/site/photo-line";
 import { business, reviews } from "@/content/site";
@@ -29,7 +29,7 @@ const placePhotos: HungPhoto[] = [
   { src: poolClose, alt: "The dog pool with a paw print painted on its floor and a dog on the deck", name: "Pool" },
   { src: park, alt: "The park under the palms, with paw-shaped stepping stones on the grass", name: "5000 Sqft playyard" },
   { src: sideLawn, alt: "A side lawn lined with plants, lanterns and tall coconut palms", name: "Entrance facade" },
-  { src: playYard, alt: "The covered play yard with an agility ramp and a painted mural", name: "Agility area" },
+  { src: agility, alt: "The covered agility area: blue floor, ramps, paw prints and a painted cat on the wall", name: "Agility area" },
   { src: kennel, alt: "The bright kennel hall with a skylight and rows of individual suites", name: "Kennel hall" },
 ];
 
