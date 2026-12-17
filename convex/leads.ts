@@ -73,10 +73,40 @@ export const addInbound = mutation({
       .withIndex("by_phone", (q) => q.eq("phone", lead.phone))
       .order("desc")
       .first();
-    if (existing && now - existing._creationTime < 30 * DAY)
-      return { leadId: existing._id, duplicate: true };
     // A walk-in has already visited: the visit is now, and there is no one to call back.
     const walkIn = source === "Walk-in";
+    if (existing && now - existing._creationTime < 30 * DAY) {
+      // Same parent again: keep one lead, but move it on with what just happened.
+      const early =
+        existing.status === "details" ||
+        existing.status === "visit_booked" ||
+        existing.status === "no_show" ||
+        existing.status === "lost";
+      if (walkIn && early)
+        await ctx.db.patch(existing._id, {
+          status: "visited",
+          visitAt: now,
+          visitLabel: "Walked in",
+          bookedAt: existing.bookedAt ?? now,
+          updatedAt: now,
+        });
+      else if (
+        visitAt &&
+        (existing.status === "details" ||
+          existing.status === "lost" ||
+          existing.status === "no_show")
+      ) {
+        await ctx.db.patch(existing._id, {
+          status: "visit_booked",
+          visitAt,
+          visitLabel,
+          bookedAt: existing.bookedAt ?? now,
+          updatedAt: now,
+        });
+        await notify(ctx, visitBooked(existing, visitAt, visitLabel));
+      }
+      return { leadId: existing._id, duplicate: true };
+    }
     const leadId = await ctx.db.insert("leads", {
       ...lead,
       email: email ?? "",
@@ -92,9 +122,9 @@ export const addInbound = mutation({
     const made = (await ctx.db.get(leadId))!;
     if (!walkIn)
       await notify(
-      ctx,
-      visitAt ? visitBooked(made, visitAt, visitLabel) : callBack(made),
-    );
+        ctx,
+        visitAt ? visitBooked(made, visitAt, visitLabel) : callBack(made),
+      );
     return { leadId, duplicate: false };
   },
 });

@@ -18,6 +18,12 @@ const source = (l: Lead) => l.utmSource || "Direct";
 export function LeadsView({ leads, now, initialOpen }: { leads: Lead[]; now: number; initialOpen?: string }) {
   const me = useMyName();
   const [openId, setOpenId] = useState<string | null>(initialOpen ?? null);
+  // A new ?open= (after Add lead, or from a notification) opens that lead even if this screen is already up.
+  const [seenOpen, setSeenOpen] = useState(initialOpen);
+  if (initialOpen !== seenOpen) {
+    setSeenOpen(initialOpen);
+    if (initialOpen) setOpenId(initialOpen);
+  }
   const [, start] = useTransition();
   const open = leads.find((l) => l._id === openId) ?? null;
 

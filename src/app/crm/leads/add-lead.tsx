@@ -4,8 +4,18 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
-import { Field, GhostButton, Panel, PrimaryButton, inputCls } from "@/components/crm/ui";
-import { LEAD_SOURCES, fmtDateTime, fromLocalInput } from "@/components/crm/model";
+import {
+  Field,
+  GhostButton,
+  Panel,
+  PrimaryButton,
+  inputCls,
+} from "@/components/crm/ui";
+import {
+  LEAD_SOURCES,
+  fmtDateTime,
+  fromLocalInput,
+} from "@/components/crm/model";
 import { addLead } from "../actions";
 
 /** "Add lead": for parents who call, walk in or message instead of using the website. */
@@ -22,7 +32,12 @@ export function AddLead() {
         Add lead
       </PrimaryButton>
 
-      <Panel open={open} onClose={() => setOpen(false)} title="New lead" subtitle="A parent who called, walked in or messaged.">
+      <Panel
+        open={open}
+        onClose={() => setOpen(false)}
+        title="New lead"
+        subtitle="A parent who called, walked in or messaged."
+      >
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -30,7 +45,8 @@ export function AddLead() {
             const get = (k: string) => String(fd.get(k) ?? "").trim();
             const visit = get("visit");
             const visitAt = visit ? fromLocalInput(visit) : undefined;
-            if (visit && !Number.isFinite(visitAt)) return setError("Check the visit date and time.");
+            if (visit && !Number.isFinite(visitAt))
+              return setError("Check the visit date and time.");
             setError("");
             start(async () => {
               const r = await addLead({
@@ -45,7 +61,12 @@ export function AddLead() {
                 notes: get("notes"),
               });
               if (!r.ok) return setError(r.error);
-              if ("duplicate" in r && r.duplicate) toast.message("This number is already a lead. Opening it.");
+              if ("duplicate" in r && r.duplicate)
+                toast.message(
+                  get("source") === "Walk-in"
+                    ? "This number is already a lead. Marked as visited and opened."
+                    : "This number is already a lead. Opening it.",
+                );
               else toast.success(`${get("parentName")} added`);
               setOpen(false);
               router.push(`/crm/leads?open=${r.id}`);
@@ -54,20 +75,43 @@ export function AddLead() {
           className="grid grid-cols-2 gap-x-3 gap-y-3.5"
         >
           <Field label="Parent's name *" className="col-span-2">
-            <input name="parentName" required maxLength={80} autoComplete="off" className={inputCls} />
+            <input
+              name="parentName"
+              required
+              maxLength={80}
+              autoComplete="off"
+              className={inputCls}
+            />
           </Field>
           <Field label="Phone *">
-            <input name="phone" required type="tel" inputMode="tel" maxLength={20} className={inputCls} />
+            <input
+              name="phone"
+              required
+              type="tel"
+              inputMode="tel"
+              maxLength={20}
+              className={inputCls}
+            />
           </Field>
           <Field label="Came in by">
-            <select name="source" defaultValue="Phone call" className={inputCls}>
+            <select
+              name="source"
+              defaultValue="Phone call"
+              className={inputCls}
+            >
               {LEAD_SOURCES.map((s) => (
                 <option key={s}>{s}</option>
               ))}
             </select>
           </Field>
           <Field label="Pet's name *">
-            <input name="petName" required maxLength={60} autoComplete="off" className={inputCls} />
+            <input
+              name="petName"
+              required
+              maxLength={60}
+              autoComplete="off"
+              className={inputCls}
+            />
           </Field>
           <Field label="Pet">
             <select name="petType" defaultValue="dog" className={inputCls}>
@@ -77,20 +121,37 @@ export function AddLead() {
             </select>
           </Field>
           <Field label="Email" className="col-span-2">
-            <input name="email" type="email" maxLength={120} className={inputCls} />
+            <input
+              name="email"
+              type="email"
+              maxLength={120}
+              className={inputCls}
+            />
           </Field>
-          <Field label="Visit booked for (walk-ins count as visited now; else leave empty if not yet)" className="col-span-2">
+          <Field
+            label="Visit booked for (walk-ins count as visited now; else leave empty if not yet)"
+            className="col-span-2"
+          >
             <input name="visit" type="datetime-local" className={inputCls} />
           </Field>
           <Field label="Notes" className="col-span-2">
-            <textarea name="notes" rows={3} maxLength={2000} className={`${inputCls} h-auto py-2`} />
+            <textarea
+              name="notes"
+              rows={3}
+              maxLength={2000}
+              className={`${inputCls} h-auto py-2`}
+            />
           </Field>
-          {error && <p className="col-span-2 text-[13px] text-[#ff8f8f]">{error}</p>}
+          {error && (
+            <p className="col-span-2 text-[13px] text-[#ff8f8f]">{error}</p>
+          )}
           <div className="col-span-2 flex justify-end gap-2 pt-1">
             <GhostButton type="button" onClick={() => setOpen(false)}>
               Cancel
             </GhostButton>
-            <PrimaryButton disabled={pending}>{pending ? "Saving…" : "Add lead"}</PrimaryButton>
+            <PrimaryButton disabled={pending}>
+              {pending ? "Saving…" : "Add lead"}
+            </PrimaryButton>
           </div>
         </form>
       </Panel>
