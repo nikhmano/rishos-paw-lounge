@@ -1,5 +1,8 @@
 "use client";
 
+import { useFullAccess } from "@/components/crm/access";
+
+const MONEY = new Set(["amount", "paid", "paidOn"]);
 import { useMemo } from "react";
 import { Plus } from "lucide-react";
 import { DataGrid, type Column } from "@/components/crm/data-grid";
@@ -27,6 +30,7 @@ export function BookingsView({ pets, stays, logs, now }: { pets: Pet[]; stays: S
   const byId = useMemo(() => new Map(pets.map((p) => [p._id, p])), [pets]);
   const rows = useMemo<Row[]>(() => stays.map((s) => ({ ...s, pet: byId.get(s.petId) })), [stays, byId]);
 
+  const full = useFullAccess();
   const columns: Column<Row>[] = [
     {
       id: "guest",
@@ -146,7 +150,7 @@ export function BookingsView({ pets, stays, logs, now }: { pets: Pet[]; stays: S
     <>
       <DataGrid
         rows={rows}
-        columns={columns}
+        columns={full ? columns : columns.filter((c) => !MONEY.has(c.id))}
         rowId={(s) => s._id}
         onOpen={(s) => openGuest(s.petId)}
         fileName="bookings"

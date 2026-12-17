@@ -1,5 +1,6 @@
 "use client";
 
+import { useFullAccess } from "./access";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { createStay, savePet } from "@/app/crm/actions";
@@ -149,6 +150,7 @@ export function StayForm({
   now: number;
   onClose: () => void;
 }) {
+  const full = useFullAccess();
   const [pending, start] = useTransition();
   const [error, setError] = useState("");
   const [kind, setKind] = useState<"boarding" | "daycare">("boarding");
@@ -220,10 +222,12 @@ export function StayForm({
         <Field label="Check-out *">
           <input key={`out-${kind}`} type="datetime-local" name="checkOut" required defaultValue={defOut} className={inputCls} />
         </Field>
-        <Field label="Amount (₹)">
-          <input name="amount" inputMode="numeric" placeholder="Leave empty if not agreed yet" className={inputCls} />
-        </Field>
-        <Field label="Suite">
+        {full && (
+          <Field label="Amount (₹)">
+            <input name="amount" inputMode="numeric" placeholder="Leave empty if not agreed yet" className={inputCls} />
+          </Field>
+        )}
+        <Field label="Suite" className={full ? undefined : "col-span-2"}>
           <input name="suite" list="suites" placeholder="e.g. Suite 4, Cat lounge" className={inputCls} />
           <datalist id="suites">
             {suites.map((s) => (

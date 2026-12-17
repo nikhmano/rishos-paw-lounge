@@ -4,46 +4,51 @@ import { connection } from "next/server";
 import { api } from "../../../convex/_generated/api";
 import { convexServer, leadsSecret } from "./convex";
 import { requireStaff } from "./staff";
-import { clerkConfigured } from "./clerk-config";
 import type { CareLog, Lead, Pet, Stay } from "@/components/crm/model";
 
 /** Staff only, per request. Sends anyone else to sign in. */
 async function gate() {
   await connection(); // never prerendered
   const staff = await requireStaff();
-  if (!staff) redirect(clerkConfigured ? "/crm/sign-in" : "/");
+  if (!staff) redirect("/crm/sign-in");
   return staff;
 }
 
+/** Money stays with Kuldeep and Nikhilesh: strip it before it reaches anyone else's screen. */
+const forStaff = (stays: Stay[], full: boolean) =>
+  full ? stays : stays.map((s) => ({ ...s, amount: undefined, paidAt: undefined }));
+
 export async function loadLeads() {
-  await gate();
+  const staff = await gate();
+  if (!staff.full) redirect("/crm");
   const leads = (await convexServer().query(api.leads.list, { secret: leadsSecret() })) as unknown as Lead[];
   return { leads, now: Date.now() };
 }
 
 export async function loadLounge() {
-  await gate();
+  const staff = await gate();
   const data = await convexServer().query(api.lounge.overview, { secret: leadsSecret() });
   return {
     pets: data.pets as unknown as Pet[],
-    stays: data.stays as unknown as Stay[],
+    stays: forStaff(data.stays as unknown as Stay[], staff.full),
     logs: data.logs as unknown as CareLog[],
+    full: staff.full,
     now: Date.now(),
   };
 }
 
-/** Everything the admin front door shows: who is signed in, leads, guests and bookings. */
+/** Everything the front door shows: who is signed in, leads, guests and bookings. */
 export async function loadAdmin() {
   const staff = await gate();
   const [leads, lounge] = await Promise.all([
-    convexServer().query(api.leads.list, { secret: leadsSecret() }),
+    staff.full ? convexServer().query(api.leads.list, { secret: leadsSecret() }) : [],
     convexServer().query(api.lounge.overview, { secret: leadsSecret() }),
   ]);
   return {
     staff,
     leads: leads as unknown as Lead[],
     pets: lounge.pets as unknown as Pet[],
-    stays: lounge.stays as unknown as Stay[],
+    stays: forStaff(lounge.stays as unknown as Stay[], staff.full),
     now: Date.now(),
   };
 }

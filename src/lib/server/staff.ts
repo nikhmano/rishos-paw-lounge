@@ -1,21 +1,43 @@
 import "server-only";
-import { auth, currentUser } from "@clerk/nextjs/server";
-import { clerkConfigured, crmDevBypass } from "./clerk-config";
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { cookies } from "next/headers";
+import { memberById } from "@/components/crm/team";
 
-/** Signed in AND on the CRM_ALLOWED_EMAILS list (comma-separated). An empty list allows any signed-in user, for local development only. */
+/**
+ * Team sign-in: pick your name, type the shared password (CRM_PASSWORD).
+ * The session is a signed cookie: "<member>.<expires>.<signature>".
+ */
+export const SESSION_COOKIE = "rpl_staff";
+export const SESSION_DAYS = 30;
+
+const secret = () => process.env.CRM_SESSION_SECRET || process.env.LEADS_SERVER_SECRET || "";
+export const loginConfigured = () => Boolean(process.env.CRM_PASSWORD && secret());
+
+const sign = (payload: string) => createHmac("sha256", secret()).update(payload).digest("base64url");
+
+const same = (a: string, b: string) => {
+  const x = createHmac("sha256", "cmp").update(a).digest();
+  const y = createHmac("sha256", "cmp").update(b).digest();
+  return timingSafeEqual(x, y);
+};
+
+export const passwordOk = (typed: string) => loginConfigured() && same(typed, process.env.CRM_PASSWORD!);
+
+export function sessionFor(memberId: string) {
+  const expires = Date.now() + SESSION_DAYS * 86_400_000;
+  const payload = `${memberId}.${expires}`;
+  return `${payload}.${sign(payload)}`;
+}
+
+/** The signed-in team member, or null. */
 export async function requireStaff() {
-  if (crmDevBypass) return { userId: "local-preview", email: "local@preview", name: "Kuldeep" };
-  if (!clerkConfigured) return null;
-  const { userId } = await auth();
-  if (!userId) return null;
-  const user = await currentUser();
-  const allowed = (process.env.CRM_ALLOWED_EMAILS ?? "")
-    .split(",")
-    .map((s) => s.trim().toLowerCase())
-    .filter(Boolean);
-  const emails = user?.emailAddresses.map((e) => e.emailAddress.toLowerCase()) ?? [];
-  if (allowed.length && !emails.some((e) => allowed.includes(e))) return null;
-  if (!allowed.length && process.env.NODE_ENV === "production") return null;
-  const name = user?.firstName || user?.fullName || emails[0]?.split("@")[0] || "there";
-  return { userId, email: emails[0], name };
+  if (!loginConfigured()) return null;
+  const raw = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (!raw) return null;
+  const [id, exp, sig] = raw.split(".");
+  if (!id || !exp || !sig || !same(sig, sign(`${id}.${exp}`))) return null;
+  if (Number(exp) < Date.now()) return null;
+  const member = memberById(id);
+  if (!member) return null;
+  return { id: member.id, name: member.name, role: member.role, full: Boolean(member.full) };
 }

@@ -14,9 +14,10 @@ const STATUSES = ["details", "visit_booked", "visited", "stay_booked", "no_show"
 export type LeadStatus = (typeof STATUSES)[number];
 
 /** Run a staff-only Convex call; turn its errors into a message the screen can show. */
-async function staffCall(fn: (secret: string) => Promise<unknown>): Promise<Result> {
+async function staffCall(fn: (secret: string) => Promise<unknown>, needFull = false): Promise<Result> {
   const staff = await requireStaff();
   if (!staff) return { ok: false, error: "Please sign in again." };
+  if (needFull && !staff.full) return { ok: false, error: "Only Kuldeep or Nikhilesh can do that." };
   try {
     const out = await fn(leadsSecret());
     refresh();
@@ -47,11 +48,12 @@ export async function updateLead(leadId: string, patch: { status?: string; notes
       status,
       notes: patch.notes?.slice(0, 2000),
     }),
+    true,
   );
 }
 
 export async function leadToGuest(leadId: string) {
-  return staffCall((secret) => convexServer().mutation(api.leads.toPet, { secret, leadId: leadId as Id<"leads"> }));
+  return staffCall((secret) => convexServer().mutation(api.leads.toPet, { secret, leadId: leadId as Id<"leads"> }), true);
 }
 
 /* ---------------------------------------------------------------- guests */
@@ -109,6 +111,8 @@ export async function createStay(input: z.input<typeof staySchema>): Promise<Res
   const parsed = staySchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the form." };
   const { petId, ...rest } = parsed.data;
+  const staff = await requireStaff();
+  if (!staff?.full) rest.amount = undefined; // the team books stays; money is set by Kuldeep or Nikhilesh
   return staffCall((secret) =>
     convexServer().mutation(api.lounge.createStay, { secret, petId: petId as Id<"pets">, ...rest }),
   );
@@ -127,8 +131,10 @@ const stayPatch = z.object({
 export async function updateStay(stayId: string, patch: z.input<typeof stayPatch>): Promise<Result> {
   const parsed = stayPatch.safeParse(patch);
   if (!parsed.success) return { ok: false, error: "Check the booking." };
-  return staffCall((secret) =>
-    convexServer().mutation(api.lounge.updateStay, { secret, stayId: stayId as Id<"stays">, ...parsed.data }),
+  const money = parsed.data.amount !== undefined || parsed.data.paid !== undefined;
+  return staffCall(
+    (secret) => convexServer().mutation(api.lounge.updateStay, { secret, stayId: stayId as Id<"stays">, ...parsed.data }),
+    money,
   );
 }
 
@@ -151,7 +157,7 @@ export async function addCareLog(input: z.input<typeof logSchema>): Promise<Resu
       secret,
       petId: petId as Id<"pets">,
       stayId: stayId as Id<"stays"> | undefined,
-      by: staff?.email && staff.email !== "local@preview" ? staff.email : undefined,
+      by: staff?.name,
       ...rest,
     }),
   );

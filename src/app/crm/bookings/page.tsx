@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { CalendarRange } from "lucide-react";
 import { loadLounge } from "@/lib/server/crm-data";
+import { AccessScope } from "@/components/crm/access";
 import { PageHead } from "@/components/crm/ui";
 import { BookingsView } from "./bookings-view";
 
@@ -20,5 +21,10 @@ export default function BookingsPage() {
 }
 
 async function Bookings() {
-  return <BookingsView {...await loadLounge()} />;
+  const { full, ...data } = await loadLounge();
+  return (
+    <AccessScope full={full}>
+      <BookingsView {...data} />
+    </AccessScope>
+  );
 }

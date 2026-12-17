@@ -1,5 +1,6 @@
 "use client";
 
+import { useFullAccess } from "./access";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import {
@@ -98,6 +99,7 @@ export function StayActions({ stay, size = "sm" }: { stay: Stay; size?: "sm" | "
 
 /** The money on a booking: add the amount, mark it paid, or undo. */
 export function PaymentCell({ stay }: { stay: Stay }) {
+  const full = useFullAccess();
   const [pending, start] = useTransition();
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(stay.amount ? String(stay.amount) : "");
@@ -110,6 +112,7 @@ export function PaymentCell({ stay }: { stay: Stay }) {
       } else toast.error(r.error);
     });
 
+  if (!full) return null;
   if (stay.status === "cancelled") return <span className="text-(--a-faint)">{stay.amount ? rupees(stay.amount) : ""}</span>;
 
   if (editing || stay.amount === undefined)

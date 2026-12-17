@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Sun } from "lucide-react";
 import { loadLounge } from "@/lib/server/crm-data";
+import { AccessScope } from "@/components/crm/access";
 import { PageHead } from "@/components/crm/ui";
 import { TodayBoard } from "./today-board";
 
@@ -20,5 +21,10 @@ export default function LoungePage() {
 }
 
 async function Today() {
-  return <TodayBoard {...await loadLounge()} />;
+  const { full, ...data } = await loadLounge();
+  return (
+    <AccessScope full={full}>
+      <TodayBoard {...data} />
+    </AccessScope>
+  );
 }

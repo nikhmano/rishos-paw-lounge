@@ -32,10 +32,8 @@ const APPS: App[] = [
  * App frame. /crm is the front door (pick CRM or Pet management); inside an app,
  * a quiet sidebar shows only that app's screens, with a switcher back to the door.
  */
-export function Shell({ children, user, banner }: { children: ReactNode; user?: ReactNode; banner?: ReactNode }) {
+export function Shell({ children, banner }: { children: ReactNode; banner?: ReactNode }) {
   const path = usePathname();
-  if (path.startsWith("/crm/sign-in")) return <>{children}</>;
-
   const app = APPS.find((a) => a.items.some((it) => path.startsWith(it.href)));
 
   return (
@@ -81,7 +79,6 @@ export function Shell({ children, user, banner }: { children: ReactNode; user?: 
               })}
             </nav>
             <div className="flex items-center gap-2 border-t border-(--a-line) px-4 py-3 text-[12.5px] text-(--a-muted-2)">
-              {user}
               <Link href="/" className="ml-auto hover:text-navy">
                 Website
               </Link>

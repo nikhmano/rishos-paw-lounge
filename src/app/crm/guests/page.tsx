@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { PawPrint } from "lucide-react";
 import { loadLounge } from "@/lib/server/crm-data";
+import { AccessScope } from "@/components/crm/access";
 import { PageHead } from "@/components/crm/ui";
 import { GuestsView } from "./guests-view";
 
@@ -22,5 +23,10 @@ export default function GuestsPage({ searchParams }: PageProps<"/crm/guests">) {
 async function Guests({ searchParams }: { searchParams: PageProps<"/crm/guests">["searchParams"] }) {
   const [data, sp] = await Promise.all([loadLounge(), searchParams]);
   const open = typeof sp.open === "string" ? sp.open : undefined;
-  return <GuestsView {...data} initialOpen={open} />;
+  const { full, ...rest } = data;
+  return (
+    <AccessScope full={full}>
+      <GuestsView {...rest} initialOpen={open} />
+    </AccessScope>
+  );
 }
