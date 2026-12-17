@@ -8,7 +8,7 @@ import Image, { type StaticImageData } from "next/image";
 export function SectionPhoto({ src, position = "50% 50%" }: { src: StaticImageData; position?: string }) {
   return (
     <div className="section-photo" aria-hidden>
-      <Image src={src} alt="" fill placeholder="blur" sizes="100vw" className="object-cover" style={{ objectPosition: position }} />
+      <Image src={src} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: position }} />
     </div>
   );
 }

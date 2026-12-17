@@ -130,7 +130,6 @@ export function WhySwitch() {
               src={playYard}
               alt="The covered play yard with an agility ramp and a mural that reads Play. Run. Wag. Repeat."
               fill
-              placeholder="blur"
               sizes="(min-width: 1024px) 38vw, 100vw"
               className="object-cover"
             />

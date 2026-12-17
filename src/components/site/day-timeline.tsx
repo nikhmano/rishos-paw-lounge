@@ -135,7 +135,6 @@ export function DayTimeline() {
               src={lawn}
               alt=""
               fill
-              placeholder="blur"
               sizes="(min-width: 1024px) 55vw, 100vw"
               className="object-cover"
               style={{ objectPosition: "60% 45%", filter: light.filter, transition: "filter 1.1s ease" }}

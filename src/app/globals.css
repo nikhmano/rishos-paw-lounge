@@ -248,18 +248,6 @@
 
 /* ---------- Motion layer support (see src/components/motion) ---------- */
 
-/* Lenis */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
 /* Hero pieces wait for the intro; shown anyway after 2.5 s if JavaScript never runs. */
 html.m [data-hero-in],
 html.m [data-hero-title] {
