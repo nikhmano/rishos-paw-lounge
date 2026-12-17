@@ -40,8 +40,11 @@ Price list for the email: `src/content/pricing.ts` (empty until the client suppl
 - Convex functions require `LEADS_SERVER_SECRET`; the browser never talks to Convex directly.
 - UTM tags + fbclid are captured on landing (sessionStorage) and stored with the lead.
 
-### CRM
-`/crm`, Clerk login, plus `CRM_ALLOWED_EMAILS` allowlist checked in `src/lib/server/staff.ts`.
+### CRM + Lounge manager
+`/crm` (Leads), `/crm/lounge` (Today), `/crm/guests`, `/crm/bookings`. One sheet engine for every table:
+`src/components/crm/data-grid.tsx` (Sheets-style sort, filter by values/condition, search, hide/resize columns,
+cell select + copy, CSV). Convex tables: `pets`, `stays` (suite clash check), `careLogs` in `convex/lounge.ts`.
+Clerk login, plus `CRM_ALLOWED_EMAILS` allowlist checked in `src/lib/server/staff.ts`.
 Without Clerk keys it shows a setup notice. `CRM_DEV_BYPASS=1` previews it locally (dev only).
 
 ## Stack notes

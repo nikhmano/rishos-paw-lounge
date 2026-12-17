@@ -12,6 +12,26 @@ export const leadStatus = v.union(
 
 export const petType = v.union(v.literal("dog"), v.literal("cat"), v.literal("other"));
 
+export const stayKind = v.union(v.literal("boarding"), v.literal("daycare"));
+
+export const stayStatus = v.union(
+  v.literal("booked"),
+  v.literal("checked_in"),
+  v.literal("checked_out"),
+  v.literal("cancelled"),
+);
+
+export const logKind = v.union(
+  v.literal("meal"),
+  v.literal("walk"),
+  v.literal("swim"),
+  v.literal("play"),
+  v.literal("meds"),
+  v.literal("potty"),
+  v.literal("vet"),
+  v.literal("note"),
+);
+
 export default defineSchema({
   leads: defineTable({
     parentName: v.string(),
@@ -34,7 +54,57 @@ export default defineSchema({
     fbclid: v.optional(v.string()),
     bookedAt: v.optional(v.number()),
     updatedAt: v.number(),
+    /** Set once the lead has been added to the Lounge as a guest. */
+    petId: v.optional(v.id("pets")),
   })
     .index("by_status", ["status"])
     .index("by_phone", ["phone"]),
+
+  /** Every guest the Lounge has looked after, with the parent's contact. */
+  pets: defineTable({
+    name: v.string(),
+    type: petType,
+    breed: v.optional(v.string()),
+    sex: v.optional(v.union(v.literal("male"), v.literal("female"))),
+    birthDate: v.optional(v.string()), // YYYY-MM-DD
+    weight: v.optional(v.string()),
+    parentName: v.string(),
+    phone: v.string(),
+    email: v.optional(v.string()),
+    vaccinatedUntil: v.optional(v.string()), // YYYY-MM-DD, core vaccines
+    diet: v.optional(v.string()),
+    medical: v.optional(v.string()),
+    behaviour: v.optional(v.string()),
+    notes: v.optional(v.string()),
+    leadId: v.optional(v.id("leads")),
+    updatedAt: v.number(),
+  }).index("by_phone", ["phone"]),
+
+  /** A booking: a boarding stay or a day-care day. */
+  stays: defineTable({
+    petId: v.id("pets"),
+    kind: stayKind,
+    suite: v.optional(v.string()),
+    checkIn: v.number(), // planned arrival (ms)
+    checkOut: v.number(), // planned departure (ms)
+    status: stayStatus,
+    arrivedAt: v.optional(v.number()),
+    leftAt: v.optional(v.number()),
+    notes: v.optional(v.string()),
+    updatedAt: v.number(),
+  })
+    .index("by_pet", ["petId"])
+    .index("by_status", ["status"]),
+
+  /** What happened during a stay: meals, walks, swims, meds, notes. */
+  careLogs: defineTable({
+    petId: v.id("pets"),
+    stayId: v.optional(v.id("stays")),
+    kind: logKind,
+    note: v.optional(v.string()),
+    by: v.optional(v.string()),
+    at: v.number(),
+  })
+    .index("by_pet", ["petId"])
+    .index("by_at", ["at"]),
 });

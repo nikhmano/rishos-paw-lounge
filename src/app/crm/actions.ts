@@ -1,22 +1,155 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { ConvexError } from "convex/values";
+import { z } from "zod";
 import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { convexServer, leadsSecret } from "@/lib/server/convex";
 import { requireStaff } from "@/lib/server/staff";
 
+export type Result = { ok: true; id?: string } | { ok: false; error: string };
+
 const STATUSES = ["details", "visit_booked", "visited", "stay_booked", "no_show", "lost"] as const;
 export type LeadStatus = (typeof STATUSES)[number];
 
+/** Run a staff-only Convex call; turn its errors into a message the screen can show. */
+async function staffCall(fn: (secret: string) => Promise<unknown>): Promise<Result> {
+  const staff = await requireStaff();
+  if (!staff) return { ok: false, error: "Please sign in again." };
+  try {
+    const out = await fn(leadsSecret());
+    refresh();
+    return { ok: true, id: typeof out === "string" ? out : undefined };
+  } catch (e) {
+    if (e instanceof ConvexError) return { ok: false, error: String(e.data) };
+    console.error(e);
+    return { ok: false, error: "That didn't save. Try again." };
+  }
+}
+
+const clip = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .optional()
+    .transform((s) => (s ? s : undefined));
+
+/* ---------------------------------------------------------------- leads */
+
 export async function updateLead(leadId: string, patch: { status?: string; notes?: string }) {
-  if (!(await requireStaff())) throw new Error("Not allowed");
   const status = STATUSES.find((s) => s === patch.status);
-  await convexServer().mutation(api.leads.update, {
-    secret: leadsSecret(),
-    leadId: leadId as Id<"leads">,
-    status,
-    notes: patch.notes?.slice(0, 2000),
-  });
-  refresh();
+  return staffCall((secret) =>
+    convexServer().mutation(api.leads.update, {
+      secret,
+      leadId: leadId as Id<"leads">,
+      status,
+      notes: patch.notes?.slice(0, 2000),
+    }),
+  );
+}
+
+export async function leadToGuest(leadId: string) {
+  return staffCall((secret) => convexServer().mutation(api.leads.toPet, { secret, leadId: leadId as Id<"leads"> }));
+}
+
+/* ---------------------------------------------------------------- guests */
+
+const date = z
+  .string()
+  .trim()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .optional()
+  .or(z.literal("").transform(() => undefined));
+
+const petSchema = z.object({
+  name: z.string().trim().min(1, "Add the pet's name").max(60),
+  type: z.enum(["dog", "cat", "other"]),
+  breed: clip(80),
+  sex: z
+    .enum(["male", "female", ""])
+    .optional()
+    .transform((s) => (s ? s : undefined)),
+  birthDate: date,
+  weight: clip(20),
+  parentName: z.string().trim().min(1, "Add the parent's name").max(80),
+  phone: z.string().trim().min(6, "Add a phone number").max(20),
+  email: clip(120),
+  vaccinatedUntil: date,
+  diet: clip(1000),
+  medical: clip(1000),
+  behaviour: clip(1000),
+  notes: clip(2000),
+});
+
+export async function savePet(petId: string | null, form: Record<string, string>): Promise<Result> {
+  const parsed = petSchema.safeParse(form);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the form." };
+  return staffCall((secret) =>
+    petId
+      ? convexServer().mutation(api.lounge.updatePet, { secret, petId: petId as Id<"pets">, ...parsed.data })
+      : convexServer().mutation(api.lounge.createPet, { secret, ...parsed.data }),
+  );
+}
+
+/* ---------------------------------------------------------------- bookings */
+
+const staySchema = z.object({
+  petId: z.string().min(1, "Pick a guest"),
+  kind: z.enum(["boarding", "daycare"]),
+  suite: clip(40),
+  checkIn: z.number().finite(),
+  checkOut: z.number().finite(),
+  notes: clip(2000),
+});
+
+export async function createStay(input: z.input<typeof staySchema>): Promise<Result> {
+  const parsed = staySchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the form." };
+  const { petId, ...rest } = parsed.data;
+  return staffCall((secret) =>
+    convexServer().mutation(api.lounge.createStay, { secret, petId: petId as Id<"pets">, ...rest }),
+  );
+}
+
+const stayPatch = z.object({
+  status: z.enum(["booked", "checked_in", "checked_out", "cancelled"]).optional(),
+  suite: z.string().trim().max(40).optional(),
+  checkIn: z.number().finite().optional(),
+  checkOut: z.number().finite().optional(),
+  notes: z.string().trim().max(2000).optional(),
+});
+
+export async function updateStay(stayId: string, patch: z.input<typeof stayPatch>): Promise<Result> {
+  const parsed = stayPatch.safeParse(patch);
+  if (!parsed.success) return { ok: false, error: "Check the booking." };
+  return staffCall((secret) =>
+    convexServer().mutation(api.lounge.updateStay, { secret, stayId: stayId as Id<"stays">, ...parsed.data }),
+  );
+}
+
+/* ---------------------------------------------------------------- care log */
+
+const logSchema = z.object({
+  petId: z.string().min(1),
+  stayId: z.string().optional(),
+  kind: z.enum(["meal", "walk", "swim", "play", "potty", "meds", "vet", "note"]),
+  note: clip(500),
+});
+
+export async function addCareLog(input: z.input<typeof logSchema>): Promise<Result> {
+  const parsed = logSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Check the entry." };
+  const staff = await requireStaff();
+  const { petId, stayId, ...rest } = parsed.data;
+  return staffCall((secret) =>
+    convexServer().mutation(api.lounge.addLog, {
+      secret,
+      petId: petId as Id<"pets">,
+      stayId: stayId as Id<"stays"> | undefined,
+      by: staff?.email && staff.email !== "local@preview" ? staff.email : undefined,
+      ...rest,
+    }),
+  );
 }

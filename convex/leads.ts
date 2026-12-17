@@ -1,18 +1,7 @@
 import { mutation, query } from "./_generated/server";
 import { ConvexError, v } from "convex/values";
 import { leadStatus, petType } from "./schema";
-
-/**
- * Every function here is called only from the Next.js server, never from the
- * browser. The shared secret keeps the public Convex URL from being used to
- * read or write leads directly.
- */
-function assertServer(secret: string) {
-  const expected = process.env.LEADS_SERVER_SECRET;
-  if (!expected || secret !== expected) {
-    throw new ConvexError("Not allowed");
-  }
-}
+import { assertServer } from "./guard";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -98,9 +87,36 @@ export const update = mutation({
   },
   handler: async (ctx, { secret, leadId, status, notes }) => {
     assertServer(secret);
-    const patch: Record<string, unknown> = { updatedAt: Date.now() };
-    if (status) patch.status = status;
-    if (notes !== undefined) patch.notes = notes;
-    await ctx.db.patch(leadId, patch);
+    const lead = await ctx.db.get(leadId);
+    if (!lead) throw new ConvexError("Lead not found");
+    await ctx.db.patch(leadId, {
+      updatedAt: Date.now(),
+      ...(status ? { status } : {}),
+      ...(notes !== undefined ? { notes } : {}),
+    });
+  },
+});
+
+/** Add a lead to the Lounge as a guest (once). Returns the pet's id. */
+export const toPet = mutation({
+  args: { secret: v.string(), leadId: v.id("leads") },
+  handler: async (ctx, { secret, leadId }) => {
+    assertServer(secret);
+    const lead = await ctx.db.get(leadId);
+    if (!lead) throw new ConvexError("Lead not found");
+    if (lead.petId && (await ctx.db.get(lead.petId))) return lead.petId;
+    const now = Date.now();
+    const petId = await ctx.db.insert("pets", {
+      name: lead.petName,
+      type: lead.petType,
+      weight: lead.petWeight,
+      parentName: lead.parentName,
+      phone: lead.phone,
+      email: lead.email,
+      leadId,
+      updatedAt: now,
+    });
+    await ctx.db.patch(leadId, { petId, updatedAt: now });
+    return petId;
   },
 });

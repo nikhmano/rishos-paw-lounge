@@ -14,7 +14,7 @@ async function SignInForm() {
 
 export default function SignInPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 px-5 py-16">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-cream px-5 py-16">
       <Wordmark />
       <Suspense fallback={null}>
         <SignInForm />

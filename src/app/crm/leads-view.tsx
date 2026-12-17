@@ -1,0 +1,282 @@
+"use client";
+
+import { useMemo, useState, useTransition } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { MessageCircle, PawPrint, Phone } from "lucide-react";
+import { DataGrid, type Column } from "@/components/crm/data-grid";
+import { Facts, GhostButton, Panel, PrimaryButton, Tag, inputCls } from "@/components/crm/ui";
+import { IST, LEAD_STATUS, PET_TYPE, fmtDateTime, type Lead, waLink } from "@/components/crm/model";
+import { leadToGuest, updateLead } from "./actions";
+
+const source = (l: Lead) => l.utmSource || "Direct";
+
+export function LeadsView({ leads, now, target }: { leads: Lead[]; now: number; target: number }) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [, start] = useTransition();
+  const open = leads.find((l) => l._id === openId) ?? null;
+
+  const setStatus = (l: Lead, status: string) =>
+    start(async () => {
+      const r = await updateLead(l._id, { status });
+      if (!r.ok) toast.error(r.error);
+    });
+
+  const columns = useMemo<Column<Lead>[]>(
+    () => [
+      {
+        id: "pet",
+        label: "Pet",
+        width: 170,
+        value: (l) => l.petName,
+        cell: (l) => (
+          <span className="flex items-center gap-2">
+            <span className="flex size-5 shrink-0 items-center justify-center rounded bg-sun/40 text-[10px] font-bold text-navy-deep uppercase">
+              {l.petName.slice(0, 1)}
+            </span>
+            <span className="truncate">{l.petName}</span>
+          </span>
+        ),
+      },
+      { id: "parent", label: "Parent", width: 160, value: (l) => l.parentName },
+      {
+        id: "status",
+        label: "Status",
+        width: 150,
+        type: "enum",
+        value: (l) => Object.keys(LEAD_STATUS).indexOf(l.status),
+        text: (l) => LEAD_STATUS[l.status]?.label ?? l.status,
+        cell: (l) => (
+          <span className="relative inline-flex">
+            <Tag tone={LEAD_STATUS[l.status]?.tone ?? "grey"}>{LEAD_STATUS[l.status]?.label ?? l.status}</Tag>
+            <select
+              aria-label={`Status for ${l.petName}`}
+              value={l.status}
+              onChange={(e) => setStatus(l, e.target.value)}
+              className="absolute inset-0 cursor-pointer opacity-0"
+            >
+              {Object.entries(LEAD_STATUS).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v.label}
+                </option>
+              ))}
+            </select>
+          </span>
+        ),
+      },
+      {
+        id: "visit",
+        label: "Visit",
+        width: 150,
+        type: "date",
+        value: (l) => l.visitAt,
+        text: (l) => (l.visitAt ? fmtDateTime(l.visitAt) : ""),
+      },
+      { id: "phone", label: "Phone", width: 140, value: (l) => l.phone },
+      { id: "email", label: "Email", width: 200, value: (l) => l.email },
+      { id: "type", label: "Pet type", width: 100, type: "enum", value: (l) => PET_TYPE[l.petType] ?? l.petType },
+      { id: "weight", label: "Weight", width: 100, value: (l) => l.petWeight },
+      { id: "source", label: "Source", width: 120, type: "enum", value: source },
+      { id: "campaign", label: "Campaign", width: 160, type: "enum", value: (l) => l.utmCampaign },
+      { id: "page", label: "Landing page", width: 130, type: "enum", value: (l) => l.page },
+      {
+        id: "created",
+        label: "Came in",
+        width: 150,
+        type: "date",
+        value: (l) => l._creationTime,
+        text: (l) => fmtDateTime(l._creationTime),
+      },
+      {
+        id: "guest",
+        label: "In Lounge",
+        width: 100,
+        type: "enum",
+        value: (l) => (l.petId ? "Yes" : "No"),
+      },
+      { id: "notes", label: "Notes", width: 240, value: (l) => l.notes },
+      { id: "medium", label: "Medium", width: 110, type: "enum", value: (l) => l.utmMedium, hidden: true },
+      { id: "ad", label: "Ad", width: 160, type: "enum", value: (l) => l.utmContent, hidden: true },
+      {
+        id: "updated",
+        label: "Last change",
+        width: 150,
+        type: "date",
+        value: (l) => l.updatedAt,
+        text: (l) => fmtDateTime(l.updatedAt),
+        hidden: true,
+      },
+    ],
+    [],
+  );
+
+  // Month numbers, India time.
+  const d = new Date(now + IST);
+  const monthStart = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) - IST;
+  const monthName = d.toLocaleDateString("en-IN", { month: "long", timeZone: "UTC" });
+  const counted = leads.filter((l) => l.bookedAt && l.bookedAt >= monthStart).length;
+  const toCall = leads.filter((l) => l.status === "details").length;
+  const upcoming = leads.filter((l) => l.status === "visit_booked" && (l.visitAt ?? 0) > now).length;
+  const stays = leads.filter((l) => l.status === "stay_booked" && l.updatedAt >= monthStart).length;
+  const pct = Math.min(100, Math.round((counted / target) * 100));
+
+  return (
+    <>
+      <div className="grid shrink-0 grid-cols-2 border-b border-[#ebebeb] lg:grid-cols-4">
+        <Stat label={`${monthName}: visits booked`} value={`${counted} / ${target}`}>
+          <span className="mt-2 block h-1.5 w-full max-w-48 overflow-hidden rounded-full bg-[#eeeeee]">
+            <span className="block h-full rounded-full bg-navy" style={{ width: `${pct}%` }} />
+          </span>
+        </Stat>
+        <Stat label="To call back" value={toCall} hint="Gave details, no slot yet" />
+        <Stat label="Visits coming up" value={upcoming} />
+        <Stat label={`Stays booked in ${monthName}`} value={stays} />
+      </div>
+
+      <DataGrid
+        rows={leads}
+        columns={columns}
+        rowId={(l) => l._id}
+        onOpen={(l) => setOpenId(l._id)}
+        fileName="leads"
+        empty="No leads yet. They appear here the moment someone fills the form."
+      />
+
+      <LeadPanel lead={open} onClose={() => setOpenId(null)} />
+    </>
+  );
+}
+
+function Stat({ label, value, hint, children }: { label: string; value: React.ReactNode; hint?: string; children?: React.ReactNode }) {
+  return (
+    <div className="border-r border-[#ebebeb] px-5 py-3.5 last:border-r-0 max-lg:even:border-r-0 max-lg:[&:nth-child(-n+2)]:border-b">
+      <p className="text-[12px] font-medium text-[#7a7a7a]">{label}</p>
+      <p className="mt-0.5 text-[22px] font-semibold tracking-[-0.01em] text-[#1a1a1a] tabular-nums">{value}</p>
+      {hint && <p className="text-[11.5px] text-[#9a9a9a]">{hint}</p>}
+      {children}
+    </div>
+  );
+}
+
+function LeadPanel({ lead, onClose }: { lead: Lead | null; onClose: () => void }) {
+  const router = useRouter();
+  const [notes, setNotes] = useState(lead?.notes ?? "");
+  const [shownFor, setShownFor] = useState(lead?._id);
+  const [pending, start] = useTransition();
+
+  // Reset the notes box when another lead is opened.
+  if (lead?._id !== shownFor) {
+    setShownFor(lead?._id);
+    setNotes(lead?.notes ?? "");
+  }
+  if (!lead) return null;
+
+  const first = lead.parentName.split(" ")[0];
+  const message =
+    lead.status === "details"
+      ? `Hi ${first}, this is Risho's Paw Lounge. You were booking a visit for ${lead.petName}. When would suit you to come by?`
+      : `Hi ${first}, this is Risho's Paw Lounge about ${lead.petName}'s visit${lead.visitLabel ? ` on ${lead.visitLabel}` : ""}.`;
+
+  return (
+    <Panel
+      open
+      onClose={onClose}
+      title={`${lead.petName} · ${lead.parentName}`}
+      subtitle={<Tag tone={LEAD_STATUS[lead.status]?.tone ?? "grey"}>{LEAD_STATUS[lead.status]?.label}</Tag>}
+      footer={
+        lead.petId ? (
+          <Link href={`/crm/guests?open=${lead.petId}`} className="inline-flex h-8 items-center gap-1.5 rounded-md bg-navy px-3 text-[13px] font-medium text-white">
+            <PawPrint className="size-3.5" /> Open in Lounge
+          </Link>
+        ) : (
+          <PrimaryButton
+            disabled={pending}
+            onClick={() =>
+              start(async () => {
+                const r = await leadToGuest(lead._id);
+                if (!r.ok) return void toast.error(r.error);
+                toast.success(`${lead.petName} added to the Lounge`);
+                router.push(`/crm/guests?open=${r.id}`);
+              })
+            }
+          >
+            <PawPrint className="size-3.5" /> Add to Lounge as a guest
+          </PrimaryButton>
+        )
+      }
+    >
+      <div className="flex gap-2">
+        <a href={`tel:${lead.phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#e5e5e5] px-3 text-[13px] font-medium hover:bg-[#f5f5f5]">
+          <Phone className="size-3.5" /> Call
+        </a>
+        <a
+          href={waLink(lead.phone, message)}
+          target="_blank"
+          rel="noopener"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#e5e5e5] px-3 text-[13px] font-medium hover:bg-[#f5f5f5]"
+        >
+          <MessageCircle className="size-3.5" /> WhatsApp
+        </a>
+      </div>
+
+      <h3 className="mt-6 mb-2 text-[12px] font-semibold tracking-wide text-[#8a8a8a] uppercase">Status</h3>
+      <div className="flex flex-wrap gap-1.5">
+        {Object.entries(LEAD_STATUS).map(([k, v]) => (
+          <button
+            key={k}
+            disabled={pending}
+            onClick={() =>
+              start(async () => {
+                const r = await updateLead(lead._id, { status: k });
+                if (!r.ok) toast.error(r.error);
+              })
+            }
+            className={lead.status === k ? "rounded-md ring-2 ring-navy/40" : "rounded-md opacity-70 hover:opacity-100"}
+          >
+            <Tag tone={v.tone}>{v.label}</Tag>
+          </button>
+        ))}
+      </div>
+
+      <h3 className="mt-6 mb-2 text-[12px] font-semibold tracking-wide text-[#8a8a8a] uppercase">Details</h3>
+      <Facts
+        rows={[
+          ["Pet", `${lead.petName} (${PET_TYPE[lead.petType] ?? lead.petType}${lead.petWeight ? `, ${lead.petWeight}` : ""})`],
+          ["Parent", lead.parentName],
+          ["Phone", lead.phone],
+          ["Email", lead.email],
+          ["Visit", lead.visitLabel ?? (lead.visitAt ? fmtDateTime(lead.visitAt) : "")],
+          ["Came in", fmtDateTime(lead._creationTime)],
+          ["Landing page", lead.page],
+          ["Source", [lead.utmSource, lead.utmMedium].filter(Boolean).join(" / ") || "Direct"],
+          ["Campaign", lead.utmCampaign],
+          ["Ad", lead.utmContent],
+        ]}
+      />
+
+      <h3 className="mt-6 mb-2 text-[12px] font-semibold tracking-wide text-[#8a8a8a] uppercase">Notes</h3>
+      <textarea
+        value={notes}
+        onChange={(e) => setNotes(e.target.value)}
+        rows={5}
+        placeholder="Called, asked about the pool…"
+        className={`${inputCls} h-auto py-2`}
+      />
+      <div className="mt-2 flex justify-end">
+        <GhostButton
+          disabled={pending || notes === (lead.notes ?? "")}
+          onClick={() =>
+            start(async () => {
+              const r = await updateLead(lead._id, { notes });
+              if (r.ok) toast.success("Notes saved");
+              else toast.error(r.error);
+            })
+          }
+        >
+          Save notes
+        </GhostButton>
+      </div>
+    </Panel>
+  );
+}

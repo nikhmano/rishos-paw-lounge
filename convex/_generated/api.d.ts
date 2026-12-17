@@ -8,7 +8,9 @@
  * @module
  */
 
+import type * as guard from "../guard.js";
 import type * as leads from "../leads.js";
+import type * as lounge from "../lounge.js";
 
 import type {
   ApiFromModules,
@@ -17,7 +19,9 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  guard: typeof guard;
   leads: typeof leads;
+  lounge: typeof lounge;
 }>;
 
 /**
