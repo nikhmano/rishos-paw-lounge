@@ -2,7 +2,14 @@
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Check, ChevronDown, Eye, EyeOff, LoaderCircle } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Eye,
+  EyeOff,
+  LoaderCircle,
+} from "lucide-react";
 import { TEAM, initialsOf, type Member } from "@/components/crm/team";
 import { cn } from "@/lib/utils";
 import { signIn, type SignInState } from "./actions";
@@ -10,16 +17,34 @@ import { signIn, type SignInState } from "./actions";
 function Avatar({ m, size = 32 }: { m: Member; size?: number }) {
   return (
     <span
-      className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-(--a-accent-soft) text-[12px] font-semibold text-navy ring-1 ring-white/10"
+      className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/[0.08] text-[13px] font-semibold tracking-[0.02em] text-white/80 ring-1 ring-white/15"
       style={{ width: size, height: size }}
     >
-      {m.photo ? <Image src={m.photo} alt="" fill sizes={`${size}px`} className="object-cover object-top" /> : initialsOf(m.name)}
+      {m.photo ? (
+        <Image
+          src={m.photo}
+          alt=""
+          fill
+          sizes={`${size}px`}
+          className="object-cover object-top"
+        />
+      ) : (
+        initialsOf(m.name)
+      )}
     </span>
   );
 }
 
 /** Name picker: a real listbox (arrow keys, Enter, Escape, type a letter to jump). */
-function MemberPicker({ value, onChange, invalid }: { value: string; onChange: (id: string) => void; invalid: boolean }) {
+function MemberPicker({
+  value,
+  onChange,
+  invalid,
+}: {
+  value: string;
+  onChange: (id: string) => void;
+  invalid: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const wrap = useRef<HTMLDivElement>(null);
@@ -28,7 +53,8 @@ function MemberPicker({ value, onChange, invalid }: { value: string; onChange: (
 
   useEffect(() => {
     if (!open) return;
-    const close = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false);
+    const close = (e: PointerEvent) =>
+      !wrap.current?.contains(e.target as Node) && setOpen(false);
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
   }, [open]);
@@ -42,16 +68,26 @@ function MemberPicker({ value, onChange, invalid }: { value: string; onChange: (
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       if (!open) {
-        setActive(Math.max(0, TEAM.findIndex((m) => m.id === value)));
+        setActive(
+          Math.max(
+            0,
+            TEAM.findIndex((m) => m.id === value),
+          ),
+        );
         return setOpen(true);
       }
-      setActive((i) => (i + (e.key === "ArrowDown" ? 1 : TEAM.length - 1)) % TEAM.length);
+      setActive(
+        (i) =>
+          (i + (e.key === "ArrowDown" ? 1 : TEAM.length - 1)) % TEAM.length,
+      );
     } else if ((e.key === "Enter" || e.key === " ") && open) {
       e.preventDefault();
       choose(active);
     } else if (e.key === "Escape") setOpen(false);
     else if (/^[a-z]$/i.test(e.key)) {
-      const i = TEAM.findIndex((m) => m.name.toLowerCase().startsWith(e.key.toLowerCase()));
+      const i = TEAM.findIndex((m) =>
+        m.name.toLowerCase().startsWith(e.key.toLowerCase()),
+      );
       if (i < 0) return;
       if (open) setActive(i);
       else onChange(TEAM[i].id);
@@ -70,13 +106,22 @@ function MemberPicker({ value, onChange, invalid }: { value: string; onChange: (
         aria-label="Your name"
         aria-invalid={invalid || undefined}
         onClick={() => {
-          setActive(Math.max(0, TEAM.findIndex((m) => m.id === value)));
+          setActive(
+            Math.max(
+              0,
+              TEAM.findIndex((m) => m.id === value),
+            ),
+          );
           setOpen((o) => !o);
         }}
         onKeyDown={onKey}
         className={cn(
           "flex h-14 w-full items-center gap-3 rounded-xl border bg-black/45 px-3 text-left backdrop-blur-md transition-colors outline-none",
-          open ? "border-sun/60" : invalid ? "border-(--a-danger)/60" : "border-white/12 hover:border-white/25",
+          open
+            ? "border-sun/60"
+            : invalid
+              ? "border-(--a-danger)/60"
+              : "border-white/12 hover:border-white/25",
           "focus-visible:border-sun/60 focus-visible:ring-4 focus-visible:ring-sun/10",
         )}
       >
@@ -84,53 +129,116 @@ function MemberPicker({ value, onChange, invalid }: { value: string; onChange: (
           <>
             <Avatar m={picked} />
             <span className="min-w-0 flex-1">
-              <span className="block text-[15px] font-medium">{picked.name}</span>
-              {picked.role && <span className="block text-[12px] text-(--a-muted-2)">{picked.role}</span>}
+              <span className="block text-[15px] font-medium">
+                {picked.name}
+              </span>
+              {picked.role && (
+                <span className="block text-[12px] text-(--a-muted-2)">
+                  {picked.role}
+                </span>
+              )}
             </span>
           </>
         ) : (
-          <span className="flex-1 pl-1 text-[15px] text-(--a-muted-2)">Who&apos;s signing in?</span>
+          <span className="flex-1 pl-1 text-[15px] text-(--a-muted-2)">
+            Who&apos;s signing in?
+          </span>
         )}
-        <ChevronDown className={cn("size-4 text-(--a-muted-2) transition-transform", open && "rotate-180")} aria-hidden />
+        <ChevronDown
+          className={cn(
+            "size-4 text-(--a-muted-2) transition-transform",
+            open && "rotate-180",
+          )}
+          aria-hidden
+        />
       </button>
 
-      <ul
-        id={list}
-        role="listbox"
-        aria-label="Team"
+      {/* Phone: dim the screen behind the sheet; a tap on it closes */}
+      {open && (
+        <div
+          aria-hidden
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-[2px] transition-opacity duration-200 starting:opacity-0 lg:hidden"
+        />
+      )}
+
+      {/* Phone: a sheet from the bottom. Laptop: a panel under the field. */}
+      <div
         className={cn(
-          "absolute inset-x-0 top-[calc(100%+6px)] z-20 origin-top overflow-hidden rounded-xl border border-(--a-line) bg-(--a-panel) p-1.5 shadow-[0_24px_60px_rgb(0_0_0/0.7)] transition-[opacity,transform] duration-150",
-          open ? "scale-100 opacity-100 starting:scale-[0.98] starting:opacity-0" : "hidden",
+          "z-40 border-white/10 bg-[#121212]/95 shadow-[0_-20px_60px_rgb(0_0_0/0.6)] backdrop-blur-xl",
+          "fixed inset-x-0 bottom-0 rounded-t-[28px] border-t px-3 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] starting:translate-y-full",
+          "lg:absolute lg:inset-x-0 lg:top-[calc(100%+8px)] lg:bottom-auto lg:rounded-2xl lg:border lg:p-1.5 lg:shadow-[0_24px_60px_rgb(0_0_0/0.7)] lg:transition-[opacity,transform] lg:duration-150 lg:starting:translate-y-0 lg:starting:scale-[0.98] lg:starting:opacity-0",
+          !open && "hidden",
         )}
       >
-        {TEAM.map((m, i) => (
-          <li
-            key={m.id}
-            id={`${list}-${i}`}
-            role="option"
-            aria-selected={m.id === value}
-            onPointerEnter={() => setActive(i)}
-            onClick={() => choose(i)}
-            className={cn(
-              "flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2",
-              i === active && "bg-(--a-hover)",
-            )}
-          >
-            <Avatar m={m} size={30} />
-            <span className="min-w-0 flex-1">
-              <span className="block text-[14px] font-medium">{m.name}</span>
-              {m.role && <span className="block text-[11.5px] text-(--a-muted-2)">{m.role}</span>}
-            </span>
-            {m.id === value && <Check className="size-4 text-sun" aria-hidden />}
-          </li>
-        ))}
-      </ul>
+        <div className="lg:hidden">
+          <span
+            aria-hidden
+            className="mx-auto block h-1 w-10 rounded-full bg-white/20"
+          />
+          <p className="px-3 pt-4 pb-2 text-[17px] font-semibold tracking-[-0.01em] text-white">
+            Who&apos;s signing in?
+          </p>
+        </div>
+        <ul id={list} role="listbox" aria-label="Team" className="space-y-0.5">
+          {TEAM.map((m, i) => {
+            const isPicked = m.id === value;
+            return (
+              <li
+                key={m.id}
+                id={`${list}-${i}`}
+                role="option"
+                aria-selected={isPicked}
+                onPointerEnter={() => setActive(i)}
+                onClick={() => choose(i)}
+                className={cn(
+                  "flex cursor-pointer items-center gap-3.5 rounded-2xl px-3 py-2.5 transition-colors lg:gap-3 lg:rounded-xl lg:px-2.5 lg:py-2",
+                  isPicked
+                    ? "bg-sun/[0.09]"
+                    : i === active && "lg:bg-white/[0.06]",
+                  "active:bg-white/[0.08]",
+                )}
+              >
+                <span className="lg:hidden">
+                  <Avatar m={m} size={44} />
+                </span>
+                <span className="hidden lg:block">
+                  <Avatar m={m} size={34} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span
+                    className={cn(
+                      "block text-[16px] font-medium lg:text-[14px]",
+                      isPicked ? "text-sun" : "text-white",
+                    )}
+                  >
+                    {m.name}
+                  </span>
+                  {m.role && (
+                    <span className="block text-[13px] text-white/50 lg:text-[12px]">
+                      {m.role}
+                    </span>
+                  )}
+                </span>
+                {isPicked && (
+                  <span className="flex size-6 items-center justify-center rounded-full bg-sun text-[#14204f]">
+                    <Check className="size-3.5" strokeWidth={3} aria-hidden />
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </div>
   );
 }
 
 export function SignInForm() {
-  const [state, action, pending] = useActionState<SignInState, FormData>(signIn, {});
+  const [state, action, pending] = useActionState<SignInState, FormData>(
+    signIn,
+    {},
+  );
   const [member, setMember] = useState(state.member ?? "");
   const [show, setShow] = useState(false);
   const [tries, setTries] = useState(0);
@@ -173,11 +281,19 @@ export function SignInForm() {
           aria-label={show ? "Hide password" : "Show password"}
           className="absolute top-1/2 right-2 flex size-10 -translate-y-1/2 items-center justify-center rounded-lg text-(--a-muted-2) hover:text-(--a-ink)"
         >
-          {show ? <EyeOff className="size-[18px]" /> : <Eye className="size-[18px]" />}
+          {show ? (
+            <EyeOff className="size-[18px]" />
+          ) : (
+            <Eye className="size-[18px]" />
+          )}
         </button>
       </div>
 
-      <p id="sign-in-error" role="alert" className="min-h-5 text-[13px] text-(--a-danger)">
+      <p
+        id="sign-in-error"
+        role="alert"
+        className="min-h-5 text-[13px] text-(--a-danger)"
+      >
         {err}
       </p>
 
@@ -189,7 +305,11 @@ export function SignInForm() {
           <LoaderCircle className="size-4 animate-spin" aria-hidden />
         ) : (
           <>
-            Sign in <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            Sign in{" "}
+            <ArrowRight
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden
+            />
           </>
         )}
       </button>
