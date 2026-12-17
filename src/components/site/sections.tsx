@@ -4,6 +4,7 @@ import sideLawn from "@/assets/photos/side-lawn-palms.webp";
 import kennel from "@/assets/photos/kennel-hall.webp";
 import vet from "@/assets/photos/vet-dr-poornima.webp";
 import randhir from "@/assets/photos/randhir-maney.webp";
+import handler from "@/assets/photos/senior-pet-handler.webp";
 import pool from "@/assets/photos/pool-and-lawn.webp";
 import poolClose from "@/assets/photos/pool.webp";
 import park from "@/assets/photos/park.webp";
@@ -92,6 +93,14 @@ export function People() {
       body: "Helps anxious dogs settle in, and works on pulling, reactivity and manners.",
       tag: "Behaviour",
     },
+    {
+      icon: HeartHandshake,
+      name: "Senior pet handler",
+      photo: handler,
+      role: "Pet care",
+      body: "Looks after the guests through the day.",
+      tag: "Care",
+    },
   ];
   return (
     <section id="people" aria-labelledby="people-title" className="section on-photo lg:py-[clamp(3.5rem,9vh,8rem)]!">
@@ -131,11 +140,12 @@ export function People() {
           </ul>
         </div>
 
-        {/* The two of them, each in an arch */}
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-6">
+        {/* The three of them, each in an arch */}
+        <div className="grid grid-cols-3 gap-3 sm:gap-5 lg:col-span-6">
           {[
             { src: vet, name: business.vet, role: "In-house vet", alt: `${business.vet}, the in-house vet, smiling in scrubs with a stethoscope`, pos: "50% 30%", live: true },
             { src: randhir, name: business.behaviourist, role: "Dog psychologist", alt: `${business.behaviourist}, the dog psychologist, holding a white French bulldog puppy`, pos: "40% 35%", live: false },
+            { src: handler, name: "Senior pet handler", role: "Pet care", alt: "The senior pet handler in a Risho's Paw Lounge shirt, holding a black puppy", pos: "50% 30%", live: false },
           ].map((m) => (
             <figure key={m.name} className="group relative">
               <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[20px] bg-navy shadow-[0_30px_60px_-30px_rgb(18_28_74/0.6)] ring-4 ring-cream">
@@ -143,12 +153,12 @@ export function People() {
                   src={m.src}
                   alt={m.alt}
                   fill
-                  sizes="(min-width: 1024px) 300px, 45vw"
+                  sizes="(min-width: 1024px) 200px, 32vw"
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.3,0.7,0.2,1)] group-hover:scale-[1.03]"
                   style={{ objectPosition: m.pos }}
                 />
                 {m.live && (
-                  <span className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-cream px-3 py-1.5 text-[11.5px] font-semibold whitespace-nowrap text-navy-deep shadow-[0_10px_24px_-10px_rgb(18_28_74/0.5)]">
+                  <span className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-cream px-2.5 py-1 text-[10.5px] sm:px-3 sm:py-1.5 sm:text-[11.5px] font-semibold whitespace-nowrap text-navy-deep shadow-[0_10px_24px_-10px_rgb(18_28_74/0.5)]">
                     <span className="relative flex size-2">
                       <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/70 motion-reduce:animate-none" />
                       <span className="relative size-2 rounded-full bg-emerald-500" />
@@ -157,9 +167,9 @@ export function People() {
                   </span>
                 )}
               </div>
-              <figcaption className="mt-4 px-1">
-                <span className="block font-display text-[clamp(1.05rem,1.5vw,1.25rem)] leading-tight font-medium text-navy-deep">{m.name}</span>
-                <span className="mt-0.5 block text-[13px] text-muted-ink">{m.role}</span>
+              <figcaption className="mt-3 px-0.5 sm:mt-4">
+                <span className="block font-display text-[clamp(0.9rem,1.4vw,1.15rem)] leading-tight font-medium text-navy-deep">{m.name}</span>
+                <span className="mt-0.5 block text-[12px] text-muted-ink sm:text-[13px]">{m.role}</span>
               </figcaption>
             </figure>
           ))}
