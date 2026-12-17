@@ -73,7 +73,7 @@ export function Hero() {
               data-hero-title
               className="mt-5 text-[clamp(2.5rem,5.6vw,5.4rem)] leading-[0.98] font-medium tracking-[-0.02em] [text-wrap:balance] [text-shadow:0_2px_30px_rgb(0_0_0/0.25)]"
             >
-              Pet boarding in Kengeri with a pool and <em className="shimmer italic">a dedicated play area.</em>
+              Pet boarding in Kengeri with a pool, a lawn and <em className="shimmer italic">a vet on site.</em>
             </h1>
           </div>
 
@@ -110,7 +110,7 @@ export function Hero() {
           {(
             [
               [Stethoscope, "24/7", "vet on site"],
-              [Waves, "Pool", "and a big lawn"],
+              [Waves, "Pool", "and a dedicated play area"],
               [PawPrint, "Dogs & cats", "in separate spaces"],
             ] as const
           ).map(([Icon, k, v]) => (
