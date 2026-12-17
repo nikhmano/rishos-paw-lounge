@@ -13,7 +13,8 @@ import { Marquee } from "@/components/motion/marquee";
 
 export default function Home() {
   return (
-    <>
+    // One root, so a route change scrolls to its top and never to the footer.
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildSchema()).replace(/</g, "\\u003c") }}
@@ -36,6 +37,6 @@ export default function Home() {
       <Footer />
       <MobileBar />
       <Motion />
-    </>
+    </div>
   );
 }

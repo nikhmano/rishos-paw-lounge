@@ -79,7 +79,8 @@ const anchor = "scroll-mt-[calc(var(--header-h)+84px)]";
 
 export default function BreedGuidePage({ params }: PageProps<"/know-your-pet/[species]/[slug]">) {
   return (
-    <>
+    // One root, so a route change scrolls to its top and never to the footer.
+    <div>
       <Header />
       <main id="main" className={`bg-white ${poppins.className} [&_:is(h1,h2,h3)]:[font-family:inherit]`}>
         <Suspense fallback={<div aria-hidden className="h-[120vh]" />}>
@@ -88,7 +89,7 @@ export default function BreedGuidePage({ params }: PageProps<"/know-your-pet/[sp
       </main>
       <Footer />
       <MobileBar />
-    </>
+    </div>
   );
 }
 

@@ -31,7 +31,8 @@ export default function KnowYourPet() {
     })),
   };
   return (
-    <>
+    // One root, so a route change scrolls to its top and never to the footer.
+    <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list).replace(/</g, "\\u003c") }} />
       <Header />
       <main id="main">
@@ -54,6 +55,6 @@ export default function KnowYourPet() {
       </main>
       <Footer />
       <MobileBar />
-    </>
+    </div>
   );
 }
