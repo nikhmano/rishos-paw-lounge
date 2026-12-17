@@ -23,7 +23,23 @@ export type Lead = {
   petId?: string;
   source?: string;
   cameAt?: number;
+  calledAt?: number;
 };
+
+/** A website lead must be called within this long of filling the form. */
+export const CALL_WITHIN = 60 * 60_000;
+
+/**
+ * The call deadline of a website lead nobody has called yet (filled the form in the last day,
+ * not lost, not booked, not a guest). Leads the team added themselves have already talked.
+ */
+export function callBy(l: Lead, now: number): number | null {
+  if (l.calledAt || l.petId || l.page.startsWith("inbound: ")) return null;
+  if (l.status !== "details" && l.status !== "visit_booked") return null;
+  const came = l.cameAt ?? l._creationTime;
+  if (now - came > 24 * 60 * 60_000) return null;
+  return came + CALL_WITHIN;
+}
 
 /** When the lead came in: the time the team set, else when it was saved. */
 export const cameAt = (l: Lead) => l.cameAt ?? l._creationTime;

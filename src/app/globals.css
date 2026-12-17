@@ -989,3 +989,10 @@ html:has(.admin) body {
     transform: translateY(10px);
   }
 }
+
+/* The call timer's phone gives a small ring now and then. */
+@keyframes ring {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30%, 50% { transform: rotate(-14deg); }
+  20%, 40% { transform: rotate(14deg); }
+}

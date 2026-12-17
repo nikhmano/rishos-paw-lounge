@@ -2,7 +2,8 @@ import { mutation, query } from "./_generated/server";
 import { ConvexError, v } from "convex/values";
 import { leadStatus, petType } from "./schema";
 import { assertServer } from "./guard";
-import { callBack, notify, visitBooked } from "./tasks";
+import { CALL_WITHIN, callBack, notify, visitBooked } from "./tasks";
+import { internal } from "./_generated/api";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -43,6 +44,10 @@ export const saveDetails = mutation({
       ...lead,
       status: "details",
       updatedAt: now,
+    });
+    // An hour from now, if nobody has called, it goes into the To do bell as missed.
+    await ctx.scheduler.runAfter(CALL_WITHIN, internal.tasks.checkCall, {
+      leadId,
     });
     return { leadId, duplicate: false };
   },
@@ -207,12 +212,27 @@ export const update = mutation({
     await ctx.db.patch(leadId, {
       updatedAt: Date.now(),
       ...(status ? { status } : {}),
+      // Moving a lead on means someone has been in touch.
+      ...(status && status !== lead.status && !lead.calledAt
+        ? { calledAt: Date.now() }
+        : {}),
       ...(notes !== undefined ? { notes } : {}),
     });
   },
 });
 
 /** Add a lead to the Lounge as a guest (once). Returns the pet's id. */
+/** Someone tapped Call or WhatsApp on the lead: the first time stops its call timer. */
+export const markCalled = mutation({
+  args: { secret: v.string(), leadId: v.id("leads") },
+  handler: async (ctx, { secret, leadId }) => {
+    assertServer(secret);
+    const lead = await ctx.db.get(leadId);
+    if (!lead || lead.calledAt) return;
+    await ctx.db.patch(leadId, { calledAt: Date.now() });
+  },
+});
+
 export const toPet = mutation({
   args: { secret: v.string(), leadId: v.id("leads") },
   handler: async (ctx, { secret, leadId }) => {

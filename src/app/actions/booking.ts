@@ -7,7 +7,7 @@ import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { convexServer, leadsSecret } from "@/lib/server/convex";
 import { fbcFromClickId, sendMetaEvent } from "@/lib/server/meta-capi";
-import { sendBookingEmails } from "@/lib/server/email";
+import { sendBookingEmails, sendThanksEmail } from "@/lib/server/email";
 import { isBookable, istToEpoch, visitLabel } from "@/lib/slots";
 
 const phoneRe = /^(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/;
@@ -70,7 +70,7 @@ export async function saveDetails(input: unknown): Promise<DetailsResult> {
   const phone = normalisePhone(d.phone);
 
   try {
-    const { leadId } = await convexServer().mutation(api.leads.saveDetails, {
+    const { leadId, duplicate } = await convexServer().mutation(api.leads.saveDetails, {
       secret: leadsSecret(),
       parentName: d.parentName,
       email: d.email,
@@ -86,6 +86,9 @@ export async function saveDetails(input: unknown): Promise<DetailsResult> {
       utmTerm: a.utm_term,
       fbclid: a.fbclid,
     });
+
+    // A thank-you email, once per parent (not again if they fill the form a second time).
+    if (!duplicate) after(() => sendThanksEmail({ parentName: d.parentName, email: d.email, petName: d.petName }));
 
     const ctx = await requestContext();
     after(() =>

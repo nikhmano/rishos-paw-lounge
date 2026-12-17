@@ -21,13 +21,15 @@ import {
   LEAD_STATUS,
   PET_TYPE,
   cameAt,
+  callBy,
   fmtDateTime,
   sourceOf,
   type Lead,
   waLink,
 } from "@/components/crm/model";
 import { EditLead } from "./edit-lead";
-import { leadToGuest, updateLead } from "../actions";
+import { CallTimer } from "./call-timer";
+import { leadToGuest, markCalled, updateLead } from "../actions";
 import { PhoneList, SheetOrCards } from "@/components/crm/phone-list";
 
 const source = sourceOf;
@@ -73,6 +75,14 @@ export function LeadsView({
             <span className="truncate">{l.petName}</span>
           </span>
         ),
+      },
+      {
+        id: "call",
+        label: "Call within",
+        width: 150,
+        value: (l) => callBy(l, now) ?? Infinity,
+        text: (l) => (callBy(l, now) !== null ? "Waiting" : ""),
+        cell: (l) => (callBy(l, now) !== null ? <CallTimer by={callBy(l, now)!} now={now} /> : null),
       },
       { id: "parent", label: "Parent", width: 160, value: (l) => l.parentName },
       {
@@ -183,7 +193,7 @@ export function LeadsView({
         hidden: true,
       },
     ],
-    [],
+    [now],
   );
 
   // Month numbers, India time.
@@ -210,7 +220,9 @@ export function LeadsView({
   // A lead added to the Lounge as a guest now lives in Guests; it still counts in the numbers above.
   const ordered = leads.filter((l) => !l.petId).sort((a, b) => {
     const rank = (l: Lead) =>
-      l.status === "details"
+      callBy(l, now) !== null
+        ? -1
+        : l.status === "details"
         ? 0
         : l.status === "visit_booked" && (l.visitAt ?? 0) >= now
           ? 1
@@ -318,18 +330,29 @@ export function LeadsView({
                         Visit: {fmtDateTime(l.visitAt)}
                       </p>
                     )}
+                    {callBy(l, now) !== null && (
+                      <CallTimer by={callBy(l, now)!} now={now} className="mt-2" />
+                    )}
                   </div>
                 </div>
                 {l.phone && (
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     <a
                       href={`tel:${l.phone}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void markCalled(l._id);
+                      }}
                       className="flex h-11 items-center justify-center gap-2 rounded-xl border border-(--a-line) text-[14px] font-medium"
                     >
                       <Phone className="size-4" /> Call
                     </a>
                     <a
                       href={waLink(l.phone, hello(me))}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void markCalled(l._id);
+                      }}
                       target="_blank"
                       rel="noreferrer"
                       className="flex h-11 items-center justify-center gap-2 rounded-xl border border-(--a-line) text-[14px] font-medium"
@@ -344,7 +367,7 @@ export function LeadsView({
         }
       />
 
-      <LeadPanel lead={open} onClose={() => setOpenId(null)} />
+      <LeadPanel lead={open} now={now} onClose={() => setOpenId(null)} />
     </>
   );
 }
@@ -381,9 +404,11 @@ function Stat({
 
 function LeadPanel({
   lead,
+  now,
   onClose,
 }: {
   lead: Lead | null;
+  now: number;
   onClose: () => void;
 }) {
   const me = useMyName();
@@ -412,9 +437,12 @@ function LeadPanel({
       onClose={onClose}
       title={`${lead.petName} · ${lead.parentName}`}
       subtitle={
-        <Tag tone={LEAD_STATUS[lead.status]?.tone ?? "grey"}>
-          {LEAD_STATUS[lead.status]?.label}
-        </Tag>
+        <span className="flex flex-wrap items-center gap-2">
+          <Tag tone={LEAD_STATUS[lead.status]?.tone ?? "grey"}>
+            {LEAD_STATUS[lead.status]?.label}
+          </Tag>
+          {callBy(lead, now) !== null && <CallTimer by={callBy(lead, now)!} now={now} />}
+        </span>
       }
       footer={
         lead.petId ? (
@@ -444,12 +472,14 @@ function LeadPanel({
       <div className="flex gap-2">
         <a
           href={`tel:${lead.phone}`}
+          onClick={() => void markCalled(lead._id)}
           className="inline-flex h-8 items-center gap-1.5 rounded-md border border-(--a-line) px-3 text-[13px] font-medium hover:bg-(--a-hover)"
         >
           <Phone className="size-3.5" /> Call
         </a>
         <a
           href={waLink(lead.phone, message)}
+          onClick={() => void markCalled(lead._id)}
           target="_blank"
           rel="noopener"
           className="inline-flex h-8 items-center gap-1.5 rounded-md border border-(--a-line) px-3 text-[13px] font-medium hover:bg-(--a-hover)"

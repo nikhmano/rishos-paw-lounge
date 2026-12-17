@@ -57,6 +57,8 @@ export default defineSchema({
     /** Set by the team when they correct a lead: how it came, and when it came in. */
     source: v.optional(v.string()),
     cameAt: v.optional(v.number()),
+    /** First time someone on the team called or messaged (or moved the lead on). Stops the call timer. */
+    calledAt: v.optional(v.number()),
     /** Set once the lead has been added to the Lounge as a guest. */
     petId: v.optional(v.id("pets")),
   })

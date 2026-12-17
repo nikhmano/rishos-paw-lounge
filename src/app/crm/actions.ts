@@ -77,6 +77,15 @@ export async function updateLead(leadId: string, patch: { status?: string; notes
   );
 }
 
+/** Call or WhatsApp was tapped on a lead. No page refresh: the timer stops on the next load. */
+export async function markCalled(leadId: string) {
+  const staff = await requireStaff();
+  if (!staff) return;
+  await convexServer()
+    .mutation(api.leads.markCalled, { secret: leadsSecret(), leadId: leadId as Id<"leads"> })
+    .catch(() => {});
+}
+
 const inboundSchema = z.object({
   parentName: z.string().trim().min(1, "Add the parent's name").max(80),
   phone: z.string().trim().min(6, "Add a phone number").max(20),

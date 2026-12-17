@@ -52,7 +52,11 @@ export type Note = {
 };
 
 /** Save a notification once. If it was ever saved (even ticked or deleted), leave it alone. */
-export async function notify(ctx: MutationCtx, note: Note) {
+export async function notify(
+  ctx: MutationCtx,
+  note: Note,
+  assign?: { assignedTo: string; assignedBy: string },
+) {
   const old = await ctx.db
     .query("taskMarks")
     .withIndex("by_key", (q) => q.eq("key", note.key))
@@ -61,6 +65,7 @@ export async function notify(ctx: MutationCtx, note: Note) {
   if (!old)
     return await ctx.db.insert("taskMarks", {
       ...note,
+      ...assign,
       createdAt: now,
       updatedAt: now,
     });
@@ -77,6 +82,49 @@ export const callBack = (l: Doc<"leads">): Note => ({
   detail: `${l.petName} · left details, no visit slot yet`,
   href: `/crm/leads?open=${l._id}`,
   phone: l.phone,
+});
+
+/** The one-hour call window. The website promises a call back; this is the team's own clock. */
+export const CALL_WITHIN = 60 * 60_000;
+
+/** A website lead nobody called in the hour after it came in. */
+async function missedCall(ctx: MutationCtx, l: Doc<"leads">) {
+  const came = l.cameAt ?? l._creationTime;
+  if (l.calledAt || l.petId || l.page.startsWith("inbound: ")) return;
+  if (l.status !== "details" && l.status !== "visit_booked") return;
+  if (Date.now() < came + CALL_WITHIN) return;
+  // Whoever the call-back was handed to gets it too; Kuldeep and Nikhilesh see every notification.
+  const handed = await ctx.db
+    .query("taskMarks")
+    .withIndex("by_key", (q) => q.eq("key", `call-${l._id}`))
+    .unique();
+  await notify(
+    ctx,
+    {
+      key: `late-call-${l._id}`,
+      kind: "lead",
+      tone: "red",
+      title: `Not called in time: ${l.parentName}`,
+      detail: `${l.petName} · came in ${fmtDate(came)}, ${fmtTime(came)}. Call now.`,
+      href: `/crm/leads?open=${l._id}`,
+      phone: l.phone,
+    },
+    handed?.assignedTo
+      ? {
+          assignedTo: handed.assignedTo,
+          assignedBy: handed.assignedBy ?? "kuldeep",
+        }
+      : undefined,
+  );
+}
+
+/** Runs an hour after a website lead comes in (scheduled when it is saved). */
+export const checkCall = internalMutation({
+  args: { leadId: v.id("leads") },
+  handler: async (ctx, { leadId }) => {
+    const l = await ctx.db.get(leadId);
+    if (l) await missedCall(ctx, l);
+  },
 });
 
 export const visitBooked = (
@@ -191,6 +239,10 @@ async function sweep(ctx: MutationCtx) {
   // so someone still on the form isn't raised as a call-back.
   for (const l of leads)
     if (l._creationTime < now - 10 * 60_000) notes.push(callBack(l));
+
+  // Backup for the scheduled check: website leads still not called an hour on (last two days).
+  for (const l of [...leads, ...booked])
+    if ((l.cameAt ?? l._creationTime) > now - 2 * DAY) await missedCall(ctx, l);
 
   const day = new Date(today + IST).toISOString().slice(0, 10);
   for (const l of booked)

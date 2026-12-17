@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import "server-only";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -40,8 +41,9 @@ export async function loadLounge() {
 /** Everything the front door shows: who is signed in, leads, guests and bookings. */
 export async function loadAdmin() {
   const staff = await gate();
-  // Raise any notification that has come up since the last look (the cron does this too).
-  await convexServer().mutation(api.tasks.sync, { secret: leadsSecret() });
+  // Raise any notification that has come up since the last look, after the screen is sent so it
+  // never slows a screen down. The cron does the same every 5 minutes, and new leads raise theirs at once.
+  after(() => convexServer().mutation(api.tasks.sync, { secret: leadsSecret() }).catch(() => {}));
   // Everyone's bell can hold a lead Kuldeep assigned to them, so leads are read for all;
   // only the To do items built from them reach a screen that isn't Kuldeep's or Nikhilesh's.
   const [leads, lounge, marks] = await Promise.all([
