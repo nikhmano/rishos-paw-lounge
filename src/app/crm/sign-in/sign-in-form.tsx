@@ -234,7 +234,40 @@ function MemberPicker({
   );
 }
 
+/**
+ * How much of the screen the on-screen keyboard covers, in px.
+ * Android already shrinks the page (interactive-widget=resizes-content), so this reads 0 there;
+ * on iPhone the keyboard sits over the page, so the form is lifted by this much (CSS var --kb).
+ */
+function useKeyboardInset() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const update = () => {
+      const covered = window.innerHeight - vv.height - vv.offsetTop;
+      root.style.setProperty(
+        "--kb",
+        `${covered > 80 ? Math.round(covered) : 0}px`,
+      );
+      // iPhone also pans the whole page up; keep it still so only the form moves.
+      root.toggleAttribute("data-kb", covered > 80);
+      if (covered > 80 && window.scrollY) window.scrollTo(0, 0);
+    };
+    update();
+    vv.addEventListener("resize", update);
+    vv.addEventListener("scroll", update);
+    return () => {
+      vv.removeEventListener("resize", update);
+      vv.removeEventListener("scroll", update);
+      root.style.removeProperty("--kb");
+      root.removeAttribute("data-kb");
+    };
+  }, []);
+}
+
 export function SignInForm() {
+  useKeyboardInset();
   const [state, action, pending] = useActionState<SignInState, FormData>(
     signIn,
     {},

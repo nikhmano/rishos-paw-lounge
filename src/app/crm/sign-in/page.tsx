@@ -60,11 +60,11 @@ export default function SignInPage() {
           Laptop: bright on the left, black on the right where the form sits. */}
       <span
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.35)_0%,transparent_18%,transparent_32%,rgb(0_0_0/0.7)_52%,#000_68%)] lg:bg-[linear-gradient(to_right,transparent_0%,rgb(0_0_0/0.15)_40%,rgb(0_0_0/0.8)_58%,#000_70%),linear-gradient(to_top,rgb(0_0_0/0.7)_0%,transparent_40%)]"
+        className="absolute inset-0 transition-colors duration-200 [[data-kb]_&]:bg-black/80 [@media(max-height:500px)]:bg-black/80 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.35)_0%,transparent_18%,transparent_32%,rgb(0_0_0/0.7)_52%,#000_68%)] lg:bg-[linear-gradient(to_right,transparent_0%,rgb(0_0_0/0.15)_40%,rgb(0_0_0/0.8)_58%,#000_70%),linear-gradient(to_top,rgb(0_0_0/0.7)_0%,transparent_40%)]"
       />
 
       {/* The name, over the photo */}
-      <div className="absolute top-[max(1rem,env(safe-area-inset-top))] left-5 z-10 flex items-center gap-2.5 rounded-full border border-white/15 bg-black/30 py-1.5 pr-4 pl-1.5 backdrop-blur-md sm:left-10">
+      <div className="absolute top-[max(1rem,env(safe-area-inset-top))] left-5 z-10 flex transition-opacity duration-200 [[data-kb]_&]:pointer-events-none [[data-kb]_&]:opacity-0 [@media(max-height:500px)]:hidden items-center gap-2.5 rounded-full border border-white/15 bg-black/30 py-1.5 pr-4 pl-1.5 backdrop-blur-md sm:left-10">
         <span className="flex size-8 items-center justify-center rounded-full bg-sun text-[#14204f]">
           <PawPrint className="size-4" strokeWidth={2.4} aria-hidden />
         </span>
@@ -83,7 +83,7 @@ export default function SignInPage() {
       </div>
 
       {/* The form: at the bottom on a phone, where the thumb is; centred on a laptop */}
-      <div className="relative flex items-end justify-center px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] sm:px-10 lg:items-center lg:py-10">
+      <div className="relative flex translate-y-[calc(var(--kb,0px)*-1)] items-end justify-center px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] transition-transform duration-200 ease-out sm:px-10 lg:translate-y-0 lg:items-center lg:py-10">
         <div className="w-full max-w-[380px]">
           <h1 className="text-[30px] leading-tight font-semibold tracking-[-0.025em] text-white">
             Welcome back

@@ -1,14 +1,26 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { connection } from "next/server";
 import { Shell } from "@/components/crm/shell";
 import { requireStaff } from "@/lib/server/staff";
+
+// Android: the page shrinks above the keyboard, so fields at the bottom stay in sight.
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  width: "device-width",
+  initialScale: 1,
+  interactiveWidget: "resizes-content",
+};
 
 export const metadata: Metadata = {
   title: { default: "Risho's Paw Lounge", template: "%s | Risho's Paw Lounge" },
   robots: { index: false, follow: false },
   manifest: "/crm/app.webmanifest",
-  appleWebApp: { capable: true, title: "Paw Lounge", statusBarStyle: "black-translucent" },
+  appleWebApp: {
+    capable: true,
+    title: "Paw Lounge",
+    statusBarStyle: "black-translucent",
+  },
   icons: { apple: "/lounge-app/apple-180.png" },
 };
 
@@ -17,7 +29,11 @@ async function Frame({ children }: { children: React.ReactNode }) {
   await connection();
   const staff = await requireStaff();
   return (
-    <Shell full={Boolean(staff?.full)} signedIn={Boolean(staff)} name={staff?.name}>
+    <Shell
+      full={Boolean(staff?.full)}
+      signedIn={Boolean(staff)}
+      name={staff?.name}
+    >
       {children}
     </Shell>
   );
