@@ -48,13 +48,13 @@ export function PhotoLine({ photos, sizes }: { photos: HungPhoto[]; sizes: strin
         />
       ))}
 
-      <ul className="relative grid gap-5 sm:gap-8 lg:gap-10" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+      <ul className="relative grid gap-4 sm:gap-6" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
         {photos.map((p, i) => {
           const x = (i + 0.5) / n;
           return (
             <li key={p.name} className="flex justify-center" style={{ paddingTop: dropAt(x) }}>
               <figure
-                className="group relative w-[88%] max-w-[220px] origin-top bg-white p-2 pb-0 shadow-[0_18px_34px_-16px_rgb(18_28_74/0.45),0_2px_4px_rgb(18_28_74/0.08)] transition-transform duration-500 ease-[cubic-bezier(0.3,0.7,0.2,1)] hover:-translate-y-1.5 hover:rotate-0! sm:p-2.5 sm:pb-0"
+                className="group relative w-[94%] max-w-[232px] origin-top bg-white p-2 pb-0 shadow-[0_18px_34px_-16px_rgb(18_28_74/0.45),0_2px_4px_rgb(18_28_74/0.08)] transition-transform duration-500 ease-[cubic-bezier(0.3,0.7,0.2,1)] hover:-translate-y-1.5 hover:rotate-0! sm:p-2.5 sm:pb-0"
                 style={{ rotate: `${TILTS[i % TILTS.length]}deg` }}
               >
                 {/* The peg */}
