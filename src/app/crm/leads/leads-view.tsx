@@ -207,7 +207,8 @@ export function LeadsView({
   // Who to contact first: parents waiting for a call, then visits soonest first, then no-shows
   // to rebook, visits whose time has passed, parents who visited but haven't booked a stay.
   // Booked stays and lost leads sink to the bottom.
-  const ordered = [...leads].sort((a, b) => {
+  // A lead added to the Lounge as a guest now lives in Guests; it still counts in the numbers above.
+  const ordered = leads.filter((l) => !l.petId).sort((a, b) => {
     const rank = (l: Lead) =>
       l.status === "details"
         ? 0
