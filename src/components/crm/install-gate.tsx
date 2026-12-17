@@ -117,7 +117,7 @@ export function InstallGate({
 
   return (
     <div className={frame}>
-      <div className="flex min-h-0 flex-1 flex-col items-center overflow-x-hidden overflow-y-auto bg-[radial-gradient(70%_45%_at_50%_0%,rgb(246_193_29/0.14)_0%,transparent_70%)] px-6 pt-[max(3.5rem,env(safe-area-inset-top))] pb-10">
+      <div className="flex min-h-0 flex-1 touch-none flex-col items-center overflow-hidden overscroll-none bg-[radial-gradient(70%_45%_at_50%_0%,rgb(246_193_29/0.14)_0%,transparent_70%)] px-6 justify-center pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <div className="w-full max-w-[400px]">
           <span className="relative mx-auto block size-20 overflow-hidden rounded-[22px] shadow-[0_0_60px_rgb(246_193_29/0.35)]">
             <Image
@@ -129,7 +129,7 @@ export function InstallGate({
             />
           </span>
 
-          <h1 className="mt-8 text-center text-[26px] leading-tight font-semibold tracking-[-0.025em]">
+          <h1 className="mt-6 text-center text-[24px] leading-tight font-semibold tracking-[-0.025em]">
             {installed
               ? "Installed. Now open it."
               : "Install the Paw Lounge app"}
@@ -151,7 +151,7 @@ export function InstallGate({
                 <button
                   onClick={install}
                   disabled={installing}
-                  className="mt-9 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-sun text-[16px] font-semibold text-[#14204f] transition-transform active:scale-[0.98] disabled:opacity-70"
+                  className="mt-7 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-sun text-[16px] font-semibold text-[#14204f] transition-transform active:scale-[0.98] disabled:opacity-70"
                 >
                   {installing ? (
                     <LoaderCircle className="size-5 animate-spin" />
@@ -165,8 +165,8 @@ export function InstallGate({
               <p
                 className={
                   canPrompt
-                    ? "mt-8 mb-3 text-center text-[13px] text-(--a-muted-2)"
-                    : "mt-9 mb-3 text-center text-[13px] text-(--a-muted-2)"
+                    ? "mt-6 mb-3 text-center text-[13px] text-(--a-muted-2)"
+                    : "mt-7 mb-3 text-center text-[13px] text-(--a-muted-2)"
                 }
               >
                 {canPrompt
@@ -177,7 +177,7 @@ export function InstallGate({
                       ? "In Chrome:"
                       : "On this computer:"}
               </p>
-              <ol className="space-y-3">
+              <ol className="space-y-2.5">
                 {dev === "iphone" && (
                   <>
                     <Step n={1} icon={<Share className="size-[18px]" />}>

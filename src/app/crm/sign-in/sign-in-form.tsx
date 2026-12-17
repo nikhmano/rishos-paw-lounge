@@ -100,7 +100,7 @@ function MemberPicker({ value, onChange, invalid }: { value: string; onChange: (
         aria-label="Team"
         className={cn(
           "absolute inset-x-0 top-[calc(100%+6px)] z-20 origin-top overflow-hidden rounded-xl border border-(--a-line) bg-(--a-panel) p-1.5 shadow-[0_24px_60px_rgb(0_0_0/0.7)] transition-[opacity,transform] duration-150",
-          open ? "scale-100 opacity-100" : "pointer-events-none scale-[0.98] opacity-0",
+          open ? "scale-100 opacity-100 starting:scale-[0.98] starting:opacity-0" : "hidden",
         )}
       >
         {TEAM.map((m, i) => (

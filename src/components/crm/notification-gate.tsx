@@ -94,7 +94,7 @@ export function NotificationGate({
   if (state === "checking") return <div className="flex-1 bg-(--a-bg)" />;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto bg-[radial-gradient(70%_45%_at_50%_0%,rgb(246_193_29/0.14)_0%,transparent_70%)] px-6 pt-[max(3.5rem,env(safe-area-inset-top))] pb-10">
+    <div className="flex min-h-0 flex-1 touch-none flex-col items-center overflow-hidden overscroll-none bg-[radial-gradient(70%_45%_at_50%_0%,rgb(246_193_29/0.14)_0%,transparent_70%)] px-6 justify-center pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <div className="w-full max-w-[400px]">
         <div className="relative mx-auto flex size-24 items-center justify-center">
           <span className="absolute inset-0 animate-ping rounded-full bg-sun/15 [animation-duration:2.4s] motion-reduce:animate-none" />
@@ -107,7 +107,7 @@ export function NotificationGate({
           </span>
         </div>
 
-        <h1 className="mt-8 text-center text-[26px] leading-tight font-semibold tracking-[-0.025em]">
+        <h1 className="mt-6 text-center text-[24px] leading-tight font-semibold tracking-[-0.025em]">
           {state === "install"
             ? `${name}, add the app first`
             : state === "denied"
@@ -126,7 +126,7 @@ export function NotificationGate({
           <button
             onClick={turnOn}
             disabled={asking}
-            className="mt-9 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-sun text-[16px] font-semibold text-[#14204f] transition-transform active:scale-[0.98] disabled:opacity-70"
+            className="mt-7 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-sun text-[16px] font-semibold text-[#14204f] transition-transform active:scale-[0.98] disabled:opacity-70"
           >
             {asking ? (
               <LoaderCircle className="size-5 animate-spin" />
@@ -138,7 +138,7 @@ export function NotificationGate({
         )}
 
         {state === "install" && (
-          <ol className="mt-9 space-y-3">
+          <ol className="mt-7 space-y-3">
             <Step n={1} icon={<Share className="size-[18px]" />}>
               Tap <b className="font-semibold text-(--a-ink)">Share</b> at the
               bottom of Safari
@@ -169,7 +169,7 @@ export function NotificationGate({
 
         {state === "denied" && (
           <>
-            <ol className="mt-9 space-y-3">
+            <ol className="mt-7 space-y-3">
               {isIOS() ? (
                 <>
                   <Step n={1}>
@@ -235,7 +235,7 @@ export function Step({
   children: ReactNode;
 }) {
   return (
-    <li className="flex items-center gap-3.5 rounded-2xl border border-(--a-line) bg-(--a-panel) p-4 text-[14.5px] text-(--a-muted)">
+    <li className="flex items-center gap-3.5 rounded-2xl border border-(--a-line) bg-(--a-panel) px-4 py-3 text-[14.5px] text-(--a-muted)">
       <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-(--a-active) text-[13px] font-semibold text-(--a-ink)">
         {n}
       </span>

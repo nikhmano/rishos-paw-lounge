@@ -23,9 +23,9 @@ async function AlreadyIn() {
 
 export default function SignInPage() {
   return (
-    <main className="grid min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-(--a-bg) lg:grid-cols-[1.1fr_1fr]">
+    <main className="grid min-h-0 flex-1 touch-none grid-rows-[auto_1fr] overflow-hidden overscroll-none bg-(--a-bg) lg:touch-auto lg:grid-cols-[1.1fr_1fr] lg:grid-rows-1">
       {/* The place itself */}
-      <div className="relative h-56 overflow-hidden sm:h-72 lg:h-auto">
+      <div className="relative h-[clamp(96px,22dvh,240px)] overflow-hidden lg:h-auto">
         <Image
           src={photo}
           alt="The pool and lawn at Risho's Paw Lounge"
@@ -46,7 +46,7 @@ export default function SignInPage() {
       </div>
 
       {/* The form */}
-      <div className="flex items-start justify-center px-5 pt-6 pb-10 sm:px-10 lg:items-center lg:py-10">
+      <div className="flex items-start justify-center px-5 pt-4 pb-6 sm:px-10 lg:items-center lg:py-10">
         <div className="w-full max-w-[380px]">
           <span className="flex size-12 items-center justify-center rounded-2xl bg-sun text-[#14204f] shadow-[0_0_40px_rgb(246_193_29/0.25)]">
             <PawPrint className="size-6" strokeWidth={2.4} aria-hidden />
