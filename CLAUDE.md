@@ -51,6 +51,9 @@ Kuldeep and Nikhilesh (`full: true`) see earnings, the CRM and booking money; th
 Never show the word "admin" on screen.
 Phone first: the team always gets a phone-width app with bottom tabs (even on a laptop); Kuldeep and Nikhilesh get
 the same on a phone and a sidebar + sheets on a laptop. Screens size by the frame (`@container`, `@3xl:` = wide), not the window.
+The back office is a PWA (not an app-store app): manifest `src/app/crm/app.webmanifest/route.ts`, icons in
+`public/lounge-app/`, service worker `public/lounge-sw.js` (scope /crm). After sign-in, `notification-gate.tsx`
+keeps everyone out until notifications are allowed (iPhone: must be added to the home screen first).
 
 ## Stack notes
 - Next.js 16: Cache Components are ON. Anything per-request (Date.now, auth, DB reads) must sit
