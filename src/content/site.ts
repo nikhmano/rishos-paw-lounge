@@ -29,6 +29,7 @@ export const business = {
   rating: { value: 5.0, count: 24 },
   vet: "Dr Poornima",
   behaviourist: "Randhir Maney",
+  handler: "Kumar",
   nearbySocieties: [
     "Provident Sunworth City",
     "Provident Equinox",
@@ -205,6 +206,7 @@ export const aiAgentPrompt = [
   `Google rating: ${business.rating.value.toFixed(1)} from ${business.rating.count} reviews`,
   `In-house vet: ${business.vet}, on site 24/7`,
   `Dog psychologist / behaviourist: ${business.behaviourist}`,
+  `Senior pet handler: ${business.handler}`,
   "Visits: free, any hour, about fifteen minutes. Bringing the pet along is welcome.",
   "",
   "SERVICES",

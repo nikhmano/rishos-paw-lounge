@@ -95,9 +95,9 @@ export function People() {
     },
     {
       icon: HeartHandshake,
-      name: "Senior pet handler",
+      name: business.handler,
       photo: handler,
-      role: "Pet care",
+      role: "Senior pet handler",
       body: "Looks after the guests through the day.",
       tag: "Care",
     },
@@ -145,7 +145,7 @@ export function People() {
           {[
             { src: vet, name: business.vet, role: "In-house vet", alt: `${business.vet}, the in-house vet, smiling in scrubs with a stethoscope`, pos: "50% 30%", live: true },
             { src: randhir, name: business.behaviourist, role: "Dog psychologist", alt: `${business.behaviourist}, the dog psychologist, holding a white French bulldog puppy`, pos: "40% 35%", live: false },
-            { src: handler, name: "Senior pet handler", role: "Pet care", alt: "The senior pet handler in a Risho's Paw Lounge shirt, holding a black puppy", pos: "50% 30%", live: false },
+            { src: handler, name: business.handler, role: "Senior pet handler", alt: `${business.handler}, the senior pet handler, in a Risho's Paw Lounge shirt holding a black puppy`, pos: "50% 30%", live: false },
           ].map((m) => (
             <figure key={m.name} className="group relative">
               <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[20px] bg-navy shadow-[0_30px_60px_-30px_rgb(18_28_74/0.6)] ring-4 ring-cream">
