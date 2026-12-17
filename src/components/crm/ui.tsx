@@ -72,11 +72,19 @@ export function Panel({
 
   useEffect(() => {
     if (!open) return;
-    const key = (e: KeyboardEvent) => e.key === "Escape" && close();
+    // Escape closes only the panel on top (a payment screen over a lead closes, the lead stays).
+    const key = (e: KeyboardEvent) => {
+      const dialogs = document.querySelectorAll("[role=dialog]");
+      if (e.key === "Escape" && dialogs[dialogs.length - 1] === ref.current) close();
+    };
     document.addEventListener("keydown", key);
-    ref.current?.focus();
     return () => document.removeEventListener("keydown", key);
   }, [open, close]);
+
+  // Focus the panel once when it opens (not on every re-render, or typing inside would lose focus).
+  useEffect(() => {
+    if (open) ref.current?.focus();
+  }, [open]);
 
   if (!open) return null;
   return (

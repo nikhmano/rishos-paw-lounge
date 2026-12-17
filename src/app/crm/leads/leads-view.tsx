@@ -12,7 +12,6 @@ import {
   Facts,
   GhostButton,
   Panel,
-  PrimaryButton,
   Tag,
   inputCls,
 } from "@/components/crm/ui";
@@ -29,6 +28,7 @@ import {
 } from "@/components/crm/model";
 import { EditLead } from "./edit-lead";
 import { CallTimer } from "./call-timer";
+import { CollectPayment } from "./collect-payment";
 import { leadToGuest, markCalled, updateLead } from "../actions";
 import { PhoneList, SheetOrCards } from "@/components/crm/phone-list";
 
@@ -453,19 +453,22 @@ function LeadPanel({
             <PawPrint className="size-3.5" /> Open in Lounge
           </Link>
         ) : (
-          <PrimaryButton
-            disabled={pending}
-            onClick={() =>
-              start(async () => {
-                const r = await leadToGuest(lead._id);
-                if (!r.ok) return void toast.error(r.error);
-                toast.success(`${lead.petName} added to the Lounge`);
-                router.push(`/crm/guests?open=${r.id}`);
-              })
-            }
-          >
-            <PawPrint className="size-3.5" /> Add to Lounge
-          </PrimaryButton>
+          <>
+            <GhostButton
+              disabled={pending}
+              onClick={() =>
+                start(async () => {
+                  const r = await leadToGuest(lead._id);
+                  if (!r.ok) return void toast.error(r.error);
+                  toast.success(`${lead.petName} added to the Lounge`);
+                  router.push(`/crm/guests?open=${r.id}`);
+                })
+              }
+            >
+              <PawPrint className="size-3.5" /> Add to Lounge
+            </GhostButton>
+            <CollectPayment lead={lead} />
+          </>
         )
       }
     >

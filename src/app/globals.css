@@ -996,3 +996,11 @@ html:has(.admin) body {
   10%, 30%, 50% { transform: rotate(-14deg); }
   20%, 40% { transform: rotate(14deg); }
 }
+
+/* The tick when a payment is marked paid. */
+@keyframes paid-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}

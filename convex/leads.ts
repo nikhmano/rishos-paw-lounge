@@ -1,4 +1,5 @@
-import { mutation, query } from "./_generated/server";
+import { mutation, query, type MutationCtx } from "./_generated/server";
+import type { Id } from "./_generated/dataModel";
 import { ConvexError, v } from "convex/values";
 import { leadStatus, petType } from "./schema";
 import { assertServer } from "./guard";
@@ -190,6 +191,14 @@ export const edit = mutation({
   },
 });
 
+export const get = query({
+  args: { secret: v.string(), leadId: v.id("leads") },
+  handler: async (ctx, { secret, leadId }) => {
+    assertServer(secret);
+    return await ctx.db.get(leadId);
+  },
+});
+
 export const list = query({
   args: { secret: v.string() },
   handler: async (ctx, { secret }) => {
@@ -237,6 +246,13 @@ export const toPet = mutation({
   args: { secret: v.string(), leadId: v.id("leads") },
   handler: async (ctx, { secret, leadId }) => {
     assertServer(secret);
+    return await leadToPet(ctx, leadId);
+  },
+});
+
+/** Make the lead's pet a Lounge guest (once). Returns the pet's id. */
+export async function leadToPet(ctx: MutationCtx, leadId: Id<"leads">) {
+  {
     const lead = await ctx.db.get(leadId);
     if (!lead) throw new ConvexError("Lead not found");
     if (lead.petId && (await ctx.db.get(lead.petId))) return lead.petId;
@@ -253,5 +269,5 @@ export const toPet = mutation({
     });
     await ctx.db.patch(leadId, { petId, updatedAt: now });
     return petId;
-  },
-});
+  }
+}
