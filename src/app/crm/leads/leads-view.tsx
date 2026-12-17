@@ -464,7 +464,7 @@ function LeadPanel({
               })
             }
           >
-            <PawPrint className="size-3.5" /> Add to Lounge as a guest
+            <PawPrint className="size-3.5" /> Add to Lounge
           </PrimaryButton>
         )
       }
