@@ -13,15 +13,15 @@ import {
   QrCode,
   Send,
 } from "lucide-react";
-import { toast } from "sonner";
-import { cn } from "@/lib/utils";
-import {
-  GhostButton,
-  Panel,
-  PrimaryButton,
-  inputCls,
-} from "@/components/crm/ui";
+import { GhostButton, Panel, PrimaryButton } from "@/components/crm/ui";
 import type { Lead } from "@/components/crm/model";
+import {
+  StayAsk,
+  rangeWords,
+  stayAskError,
+  stayWords,
+  type StayAskValue,
+} from "./stay-ask";
 
 type Kind = "qr" | "link";
 type Step =
@@ -37,22 +37,27 @@ const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
  * email. The screens only for now: no payment service is connected, so the QR and the link
  * aren't made yet. When one is, the "paid" step shows by itself and the pet moves into the Lounge.
  */
-export function CollectPayment({ lead }: { lead: Lead }) {
+export function CollectPayment({ lead, now }: { lead: Lead; now: number }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>({ at: "choose" });
-  const [amount, setAmount] = useState("");
+  const [stay, setStay] = useState<StayAskValue>({
+    kind: "boarding",
+    amount: "",
+  });
   const [error, setError] = useState("");
   const amountRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (step.at === "amount") amountRef.current?.focus({ preventScroll: true });
+    if (step.at === "amount" && stay.from)
+      amountRef.current?.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the step changes
   }, [step.at]);
 
   const close = () => {
     setOpen(false);
     setStep({ at: "choose" });
-    setAmount("");
+    setStay({ kind: "boarding", amount: "" });
     setError("");
   };
 
@@ -117,43 +122,25 @@ export function CollectPayment({ lead }: { lead: Lead }) {
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
-                    const n = Number(amount.replace(/,/g, ""));
-                    if (!Number.isFinite(n) || n < 1)
-                      return setError("Type the amount in rupees.");
+                    const problem = stayAskError(stay, "the amount");
+                    const n = Number(stay.amount.replace(/,/g, ""));
+                    if (problem || n < 1)
+                      return setError(problem ?? "Type the amount.");
                     setError("");
                     setStep({ at: "show", kind: step.kind, amount: n });
                   }}
                 >
-                  <label
-                    className="block text-[13px] font-medium text-(--a-muted)"
-                    htmlFor="pay-amount"
-                  >
-                    Amount
-                  </label>
-                  <div className="relative mt-2">
-                    <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[28px] font-semibold text-(--a-muted-2)">
-                      ₹
-                    </span>
-                    <input
-                      ref={amountRef}
-                      id="pay-amount"
-                      inputMode="numeric"
-                      autoComplete="off"
-                      value={amount}
-                      onChange={(e) =>
-                        setAmount(e.target.value.replace(/[^\d,]/g, ""))
-                      }
-                      placeholder="0"
-                      className={cn(
-                        inputCls,
-                        "h-16 pl-11 text-[30px] font-semibold tabular-nums",
-                      )}
-                    />
-                  </div>
+                  <StayAsk
+                    ref={amountRef}
+                    value={stay}
+                    onChange={setStay}
+                    now={now}
+                    amountLabel="Amount"
+                  />
                   {error && (
-                    <p className="mt-3 text-[13px] text-[#f08a8a]">{error}</p>
+                    <p className="mt-4 text-[13px] text-[#f08a8a]">{error}</p>
                   )}
-                  <div className="mt-5 flex gap-2">
+                  <div className="mt-6 flex gap-2">
                     <GhostButton
                       type="button"
                       onClick={() => setStep({ at: "choose" })}
@@ -176,6 +163,10 @@ export function CollectPayment({ lead }: { lead: Lead }) {
                 <div className="flex flex-col items-center text-center">
                   <p className="text-[34px] font-semibold tracking-[-0.02em] tabular-nums">
                     {inr(step.amount)}
+                  </p>
+                  <p className="mb-1 text-[13px] font-medium text-(--a-ink-2) tabular-nums">
+                    {stay.kind === "boarding" ? "Boarding" : "Day care"} ·{" "}
+                    {rangeWords(stay)} · {stayWords(stay)}
                   </p>
                   {step.kind === "qr" ? (
                     <>

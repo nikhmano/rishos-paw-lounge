@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import { DataGrid, type Column } from "@/components/crm/data-grid";
 import { PrimaryButton, Tag } from "@/components/crm/ui";
 import { useLoungePanels } from "@/components/crm/lounge-forms";
-import { VaccineTag } from "@/components/crm/guest-panel";
+import { PetAvatar, VaccineTag } from "@/components/crm/guest-panel";
 import { PhoneList, SheetOrCards } from "@/components/crm/phone-list";
 import {
   PET_TYPE,
@@ -61,9 +61,7 @@ export function GuestsView({
       value: (p) => p.name,
       cell: (p) => (
         <span className="flex items-center gap-2">
-          <span className="flex size-5 shrink-0 items-center justify-center rounded bg-sun/15 text-[10px] font-bold text-sun uppercase">
-            {p.name.slice(0, 1)}
-          </span>
+          <PetAvatar pet={p} className="size-5 rounded" text="text-[10px]" />
           <span className="truncate">{p.name}</span>
         </span>
       ),
@@ -160,7 +158,7 @@ export function GuestsView({
       }
       card={(p) => (
         <div className="flex items-start gap-3">
-          <span className="flex size-10 text-[15px] shrink-0 items-center justify-center rounded-xl bg-sun/15 font-bold text-sun uppercase">{p.name.slice(0, 1)}</span>
+          <PetAvatar pet={p} className="size-12 rounded-xl" />
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-2">
               <span className="truncate text-[16px] font-semibold">{p.name}</span>

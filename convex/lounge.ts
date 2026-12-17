@@ -38,7 +38,14 @@ export const overview = query({
         .order("desc")
         .take(2000),
     ]);
-    return { pets, stays, logs };
+    // Each pet's photo as a link the screens can show.
+    const withPhotos = await Promise.all(
+      pets.map(async (p) => ({
+        ...p,
+        photoUrl: p.photoId ? await ctx.storage.getUrl(p.photoId) : null,
+      })),
+    );
+    return { pets: withPhotos, stays, logs };
   },
 });
 
@@ -56,7 +63,16 @@ export const updatePet = mutation({
     assertServer(secret);
     const current = await ctx.db.get(petId);
     if (!current) throw new ConvexError("Guest not found");
-    await ctx.db.replace(petId, { ...pet, leadId: current.leadId, updatedAt: Date.now() });
+    // The team's edit form covers the profile; the photo and the parent's form stay as they are.
+    await ctx.db.replace(petId, {
+      ...pet,
+      leadId: current.leadId,
+      photoId: current.photoId,
+      formToken: current.formToken,
+      formSentAt: current.formSentAt,
+      formDoneAt: current.formDoneAt,
+      updatedAt: Date.now(),
+    });
   },
 });
 
@@ -84,7 +100,9 @@ async function assertSuiteFree(
     );
     if (clash) {
       const pet = await ctx.db.get(clash.petId);
-      throw new ConvexError(`${suite} is taken by ${pet?.name ?? "another guest"} for part of those dates.`);
+      throw new ConvexError(
+        `${suite} is taken by ${pet?.name ?? "another guest"} for part of those dates.`,
+      );
     }
   }
 }
@@ -102,11 +120,18 @@ export const createStay = mutation({
   },
   handler: async (ctx, { secret, ...stay }) => {
     assertServer(secret);
-    if (!(await ctx.db.get(stay.petId))) throw new ConvexError("Guest not found");
-    if (stay.checkOut <= stay.checkIn) throw new ConvexError("Check-out must be after check-in.");
-    if (stay.amount !== undefined && !(stay.amount >= 0)) throw new ConvexError("Amount must be zero or more.");
+    if (!(await ctx.db.get(stay.petId)))
+      throw new ConvexError("Guest not found");
+    if (stay.checkOut <= stay.checkIn)
+      throw new ConvexError("Check-out must be after check-in.");
+    if (stay.amount !== undefined && !(stay.amount >= 0))
+      throw new ConvexError("Amount must be zero or more.");
     await assertSuiteFree(ctx, stay.suite, stay.checkIn, stay.checkOut);
-    return await ctx.db.insert("stays", { ...stay, status: "booked", updatedAt: Date.now() });
+    return await ctx.db.insert("stays", {
+      ...stay,
+      status: "booked",
+      updatedAt: Date.now(),
+    });
   },
 });
 
@@ -127,19 +152,39 @@ export const updateStay = mutation({
     assertServer(secret);
     const stay = await ctx.db.get(stayId);
     if (!stay) throw new ConvexError("Booking not found");
-    const next = { ...stay, ...Object.fromEntries(Object.entries(patch).filter(([, x]) => x !== undefined)) };
-    if (next.checkOut <= next.checkIn) throw new ConvexError("Check-out must be after check-in.");
-    if (patch.amount !== undefined && !(patch.amount >= 0)) throw new ConvexError("Amount must be zero or more.");
-    if (paid === true && (next.amount === undefined || next.amount <= 0)) throw new ConvexError("Add the amount first.");
+    const next = {
+      ...stay,
+      ...Object.fromEntries(
+        Object.entries(patch).filter(([, x]) => x !== undefined),
+      ),
+    };
+    if (next.checkOut <= next.checkIn)
+      throw new ConvexError("Check-out must be after check-in.");
+    if (patch.amount !== undefined && !(patch.amount >= 0))
+      throw new ConvexError("Amount must be zero or more.");
+    if (paid === true && (next.amount === undefined || next.amount <= 0))
+      throw new ConvexError("Add the amount first.");
     if (next.status === "booked" || next.status === "checked_in") {
-      await assertSuiteFree(ctx, next.suite, next.checkIn, next.checkOut, stayId);
+      await assertSuiteFree(
+        ctx,
+        next.suite,
+        next.checkIn,
+        next.checkOut,
+        stayId,
+      );
     }
     const now = Date.now();
     await ctx.db.patch(stayId, {
       ...patch,
-      ...(patch.status === "checked_in" && !stay.arrivedAt ? { arrivedAt: now } : {}),
+      ...(patch.status === "checked_in" && !stay.arrivedAt
+        ? { arrivedAt: now }
+        : {}),
       ...(patch.status === "checked_out" ? { leftAt: now } : {}),
-      ...(paid === true ? { paidAt: stay.paidAt ?? now } : paid === false ? { paidAt: undefined } : {}),
+      ...(paid === true
+        ? { paidAt: stay.paidAt ?? now }
+        : paid === false
+          ? { paidAt: undefined }
+          : {}),
       updatedAt: now,
     });
   },
@@ -156,7 +201,8 @@ export const addLog = mutation({
   },
   handler: async (ctx, { secret, ...log }) => {
     assertServer(secret);
-    if (!(await ctx.db.get(log.petId))) throw new ConvexError("Guest not found");
+    if (!(await ctx.db.get(log.petId)))
+      throw new ConvexError("Guest not found");
     return await ctx.db.insert("careLogs", { ...log, at: Date.now() });
   },
 });

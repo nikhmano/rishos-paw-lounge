@@ -61,3 +61,19 @@ export async function loadAdmin() {
     now: Date.now(),
   };
 }
+
+/** Reporting and analytics: Kuldeep and Nikhilesh only. Leads, guests and bookings with money. */
+export async function loadReports() {
+  const staff = await gate();
+  if (!staff.full) redirect("/crm");
+  const [leads, lounge] = await Promise.all([
+    convexServer().query(api.leads.list, { secret: leadsSecret() }),
+    convexServer().query(api.lounge.overview, { secret: leadsSecret() }),
+  ]);
+  return {
+    leads: leads as unknown as Lead[],
+    pets: lounge.pets as unknown as Pet[],
+    stays: lounge.stays as unknown as Stay[],
+    now: Date.now(),
+  };
+}

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import {
+  ChartColumn,
   ArrowRight,
   CalendarCheck,
   PawPrint,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 import poolPhoto from "@/assets/photos/pool.webp";
 import lawnPhoto from "@/assets/photos/park.webp";
+import kennelPhoto from "@/assets/photos/kennel-hall.webp";
 import { loadAdmin } from "@/lib/server/crm-data";
 import { initialsOf, memberById } from "@/components/crm/team";
 import { IST, type TaskMark } from "@/components/crm/model";
@@ -128,7 +130,11 @@ async function Home() {
           Where do you want to work?
         </p>
         <div
-          className={staff.full ? "grid gap-4 @xl:grid-cols-2" : "grid gap-4"}
+          className={
+            staff.full
+              ? "grid gap-4 @xl:grid-cols-2 @5xl:grid-cols-3"
+              : "grid gap-4"
+          }
         >
           {staff.full && (
             <Choice
@@ -148,6 +154,16 @@ async function Home() {
             body={`The guests, their bookings and suites, check-in and check-out${staff.full ? ", payments" : ""} and the daily care log.`}
             stat={`${pets.length} guest${pets.length === 1 ? "" : "s"} · ${inHouse} in the Lounge now`}
           />
+          {staff.full && (
+            <Choice
+              href="/crm/reports"
+              photo={kennelPhoto}
+              icon={<ChartColumn className="size-5" />}
+              title="Reporting and analytics"
+              body="Leads, visits, stays and money over any dates. Where the bookings come from, and how fast the team calls."
+              stat="Computer only"
+            />
+          )}
         </div>
       </div>
 

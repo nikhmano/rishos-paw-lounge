@@ -13,6 +13,7 @@ import type * as guard from "../guard.js";
 import type * as leads from "../leads.js";
 import type * as lounge from "../lounge.js";
 import type * as tasks from "../tasks.js";
+import type * as welcome from "../welcome.js";
 
 import type {
   ApiFromModules,
@@ -26,6 +27,7 @@ declare const fullApi: ApiFromModules<{
   leads: typeof leads;
   lounge: typeof lounge;
   tasks: typeof tasks;
+  welcome: typeof welcome;
 }>;
 
 /**

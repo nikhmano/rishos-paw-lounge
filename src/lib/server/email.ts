@@ -144,3 +144,41 @@ export async function sendThanksEmail(t: { parentName: string; email: string; pe
     })
     .catch((e) => console.error("Resend failed", e));
 }
+
+/** Sent once the stay is booked and paid: a private link to fill in the pet's details and photo. */
+function detailsFormEmail(t: { parentName: string; petName: string; url: string }) {
+  const first = esc(t.parentName.split(" ")[0]);
+  const pet = esc(t.petName);
+  return `<!doctype html><html><body style="margin:0;background:#faf6ee;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#141a3a">
+<table role="presentation" width="100%" style="background:#faf6ee;padding:32px 12px"><tr><td align="center">
+<table role="presentation" width="100%" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden">
+<tr><td style="background:#1c2c6b;color:#fff;padding:28px 32px">
+<div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#f6c11d;font-weight:700">Before ${pet} arrives</div>
+<div style="font-size:26px;line-height:1.2;margin-top:8px;font-family:Georgia,serif">Tell us about ${pet}</div>
+</td></tr>
+<tr><td style="padding:28px 32px;font-size:16px;line-height:1.6">
+<p style="margin:0 0 16px">Dear ${first},</p>
+<p style="margin:0 0 16px">Thank you for booking ${pet}&#39;s stay with us. So that our team can look after ${pet} properly, please take a few minutes to fill in their details: a photo, food, health, vaccinations and behaviour.</p>
+<p style="margin:0 0 24px"><a href="${esc(t.url)}" style="display:inline-block;background:#f6c11d;color:#121c4a;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px">Fill in ${pet}&#39;s details</a></p>
+<p style="margin:0 0 16px">If you have any questions, call us on ${esc(business.phoneDisplay)} or reply to this email.</p>
+<p style="margin:0 0 20px">Warm regards,<br>The team at Risho&#39;s Paw Lounge</p>
+<p style="margin:0;color:#545a74;font-size:14px">${esc(fullAddress)}</p>
+</td></tr></table></td></tr></table></body></html>`;
+}
+
+export async function sendDetailsFormEmail(t: { parentName: string; email: string; petName: string; url: string }) {
+  const client = resend();
+  if (!client) {
+    console.warn("RESEND_API_KEY not set: details form email skipped");
+    return;
+  }
+  await client.emails
+    .send({
+      from: FROM,
+      to: t.email,
+      replyTo: TEAM[0],
+      subject: `Please tell us about ${t.petName} before their stay`,
+      html: detailsFormEmail(t),
+    })
+    .catch((e) => console.error("Resend failed", e));
+}

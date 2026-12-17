@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils";
 import { RangePicker, prettyDay } from "./range-picker";
 
 type Paid = { amount: number; paidAt: number };
-type RangeId = "today" | "week" | "month" | "year" | "custom";
+export type RangeId = "today" | "week" | "month" | "year" | "custom";
 
 const DAY = 86_400_000;
-const RANGES: { id: RangeId; label: string }[] = [
+export const RANGES: { id: RangeId; label: string }[] = [
   { id: "today", label: "Today" },
   { id: "week", label: "Week" },
   { id: "month", label: "Month" },
@@ -19,18 +19,18 @@ const RANGES: { id: RangeId; label: string }[] = [
 ];
 
 /** India-time calendar parts of a moment. */
-const parts = (ms: number) => {
+export const parts = (ms: number) => {
   const d = new Date(ms + IST);
   return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), dow: (d.getUTCDay() + 6) % 7 };
 };
-const istDate = (y: number, m: number, d = 1) => Date.UTC(y, m, d) - IST;
-const toInput = (ms: number) => new Date(ms + IST).toISOString().slice(0, 10);
+export const istDate = (y: number, m: number, d = 1) => Date.UTC(y, m, d) - IST;
+export const toInput = (ms: number) => new Date(ms + IST).toISOString().slice(0, 10);
 const fromInput = (s: string) => {
   const [y, m, d] = s.split("-").map(Number);
   return istDate(y, m - 1, d);
 };
 
-function periodOf(range: RangeId, now: number, from: string, to: string): [number, number] {
+export function periodOf(range: RangeId, now: number, from: string, to: string): [number, number] {
   const p = parts(now);
   switch (range) {
     case "today":
@@ -52,7 +52,7 @@ function periodOf(range: RangeId, now: number, from: string, to: string): [numbe
 }
 
 /** Bars for the chart: hours for a day, days up to ~3 months, months beyond. */
-function buckets(start: number, end: number): { start: number; end: number; label: string }[] {
+export function buckets(start: number, end: number): { start: number; end: number; label: string }[] {
   const span = end - start;
   if (span <= DAY)
     return Array.from({ length: 24 }, (_, h) => ({

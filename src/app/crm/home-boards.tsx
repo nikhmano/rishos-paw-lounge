@@ -46,7 +46,8 @@ export function HomeBoards(data: Data) {
         className={cn(
           "-mx-5 mt-3 flex flex-col motion-safe:animate-[task-in_320ms_cubic-bezier(0.22,1,0.36,1)_both]",
           // Phone: let the board grow with the page instead of scrolling inside itself.
-          "@max-3xl:[&_.flex-1]:flex-none @max-3xl:[&_.min-h-0]:min-h-fit @max-3xl:[&_.overflow-y-auto]:overflow-y-visible",
+          // (overflow-x "hidden" would turn "visible" back into a scroll box that swallows the swipe, so clip.)
+          "@max-3xl:[&_.flex-1]:flex-none @max-3xl:[&_.min-h-0]:min-h-fit @max-3xl:[&_.overflow-y-auto]:overflow-y-visible @max-3xl:[&_.overflow-y-auto]:overflow-x-clip @max-3xl:[&_.overscroll-contain]:overscroll-auto",
           view === "bookings" && "@3xl:h-[78vh] @3xl:rounded-xl @3xl:border @3xl:border-(--a-line) @3xl:mx-0 @3xl:overflow-hidden",
         )}
       >

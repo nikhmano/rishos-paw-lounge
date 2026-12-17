@@ -10,7 +10,11 @@ export const leadStatus = v.union(
   v.literal("lost"),
 );
 
-export const petType = v.union(v.literal("dog"), v.literal("cat"), v.literal("other"));
+export const petType = v.union(
+  v.literal("dog"),
+  v.literal("cat"),
+  v.literal("other"),
+);
 
 export const stayKind = v.union(v.literal("boarding"), v.literal("daycare"));
 
@@ -82,8 +86,16 @@ export default defineSchema({
     behaviour: v.optional(v.string()),
     notes: v.optional(v.string()),
     leadId: v.optional(v.id("leads")),
+    /** The pet's photo (required in the parent's details form). */
+    photoId: v.optional(v.id("_storage")),
+    /** The parent's details form: its private link, when it was sent, when they filled it in. */
+    formToken: v.optional(v.string()),
+    formSentAt: v.optional(v.number()),
+    formDoneAt: v.optional(v.number()),
     updatedAt: v.number(),
-  }).index("by_phone", ["phone"]),
+  })
+    .index("by_phone", ["phone"])
+    .index("by_formToken", ["formToken"]),
 
   /** A booking: a boarding stay or a day-care day. */
   stays: defineTable({
@@ -135,7 +147,9 @@ export default defineSchema({
     // when a lead or booking changes later. Only a tick or a delete takes it away.
     title: v.optional(v.string()),
     detail: v.optional(v.string()),
-    kind: v.optional(v.union(v.literal("guest"), v.literal("lead"), v.literal("money"))),
+    kind: v.optional(
+      v.union(v.literal("guest"), v.literal("lead"), v.literal("money")),
+    ),
     tone: v.optional(v.string()),
     href: v.optional(v.string()),
     phone: v.optional(v.string()),

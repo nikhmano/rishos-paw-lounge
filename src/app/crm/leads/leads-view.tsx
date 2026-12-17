@@ -4,17 +4,10 @@ import { cn } from "@/lib/utils";
 import { hello, useMyName } from "@/components/crm/access";
 import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Check, MessageCircle, PawPrint, Pencil, Phone, X } from "lucide-react";
 import { DataGrid, type Column } from "@/components/crm/data-grid";
-import {
-  Facts,
-  GhostButton,
-  Panel,
-  Tag,
-  inputCls,
-} from "@/components/crm/ui";
+import { Facts, GhostButton, Panel, Tag, inputCls } from "@/components/crm/ui";
 import {
   IST,
   LEAD_STATUS,
@@ -29,7 +22,8 @@ import {
 import { EditLead } from "./edit-lead";
 import { CallTimer } from "./call-timer";
 import { CollectPayment } from "./collect-payment";
-import { leadToGuest, markCalled, updateLead } from "../actions";
+import { AddToLounge } from "./add-to-lounge";
+import { markCalled, updateLead } from "../actions";
 import { PhoneList, SheetOrCards } from "@/components/crm/phone-list";
 
 const source = sourceOf;
@@ -52,6 +46,8 @@ export function LeadsView({
     if (initialOpen) setOpenId(initialOpen);
   }
   const [, start] = useTransition();
+  // Leaving for Guests closes the lead first (this screen keeps its state while you're away, so an
+  // open panel used to greet you again on the way back).
   const open = leads.find((l) => l._id === openId) ?? null;
 
   const setStatus = (l: Lead, status: string) =>
@@ -82,7 +78,10 @@ export function LeadsView({
         width: 150,
         value: (l) => callBy(l, now) ?? Infinity,
         text: (l) => (callBy(l, now) !== null ? "Waiting" : ""),
-        cell: (l) => (callBy(l, now) !== null ? <CallTimer by={callBy(l, now)!} now={now} /> : null),
+        cell: (l) =>
+          callBy(l, now) !== null ? (
+            <CallTimer by={callBy(l, now)!} now={now} />
+          ) : null,
       },
       { id: "parent", label: "Parent", width: 160, value: (l) => l.parentName },
       {
@@ -218,30 +217,32 @@ export function LeadsView({
   // to rebook, visits whose time has passed, parents who visited but haven't booked a stay.
   // Booked stays and lost leads sink to the bottom.
   // A lead added to the Lounge as a guest now lives in Guests; it still counts in the numbers above.
-  const ordered = leads.filter((l) => !l.petId).sort((a, b) => {
-    const rank = (l: Lead) =>
-      callBy(l, now) !== null
-        ? -1
-        : l.status === "details"
-        ? 0
-        : l.status === "visit_booked" && (l.visitAt ?? 0) >= now
-          ? 1
-          : l.status === "no_show"
-            ? 2
-            : l.status === "visit_booked"
-              ? 3
-              : l.status === "visited"
-                ? 4
-                : l.status === "stay_booked"
-                  ? 5
-                  : 6;
-    const ra = rank(a);
-    const rb = rank(b);
-    if (ra !== rb) return ra - rb;
-    // Upcoming visits: soonest first. Everything else: newest first.
-    if (ra === 1) return (a.visitAt ?? 0) - (b.visitAt ?? 0);
-    return cameAt(b) - cameAt(a);
-  });
+  const ordered = leads
+    .filter((l) => !l.petId)
+    .sort((a, b) => {
+      const rank = (l: Lead) =>
+        callBy(l, now) !== null
+          ? -1
+          : l.status === "details"
+            ? 0
+            : l.status === "visit_booked" && (l.visitAt ?? 0) >= now
+              ? 1
+              : l.status === "no_show"
+                ? 2
+                : l.status === "visit_booked"
+                  ? 3
+                  : l.status === "visited"
+                    ? 4
+                    : l.status === "stay_booked"
+                      ? 5
+                      : 6;
+      const ra = rank(a);
+      const rb = rank(b);
+      if (ra !== rb) return ra - rb;
+      // Upcoming visits: soonest first. Everything else: newest first.
+      if (ra === 1) return (a.visitAt ?? 0) - (b.visitAt ?? 0);
+      return cameAt(b) - cameAt(a);
+    });
 
   return (
     <>
@@ -331,7 +332,11 @@ export function LeadsView({
                       </p>
                     )}
                     {callBy(l, now) !== null && (
-                      <CallTimer by={callBy(l, now)!} now={now} className="mt-2" />
+                      <CallTimer
+                        by={callBy(l, now)!}
+                        now={now}
+                        className="mt-2"
+                      />
                     )}
                   </div>
                 </div>
@@ -412,11 +417,11 @@ function LeadPanel({
   onClose: () => void;
 }) {
   const me = useMyName();
-  const router = useRouter();
   const [notes, setNotes] = useState(lead?.notes ?? "");
   const [shownFor, setShownFor] = useState(lead?._id);
   const [pending, start] = useTransition();
   const [editing, setEditing] = useState(false);
+  const [added, setAdded] = useState(false);
 
   // Reset the notes box and leave editing when another lead is opened.
   if (lead?._id !== shownFor) {
@@ -441,33 +446,30 @@ function LeadPanel({
           <Tag tone={LEAD_STATUS[lead.status]?.tone ?? "grey"}>
             {LEAD_STATUS[lead.status]?.label}
           </Tag>
-          {callBy(lead, now) !== null && <CallTimer by={callBy(lead, now)!} now={now} />}
+          {callBy(lead, now) !== null && (
+            <CallTimer by={callBy(lead, now)!} now={now} />
+          )}
         </span>
       }
       footer={
-        lead.petId ? (
+        lead.petId && !added ? (
           <Link
             href={`/crm/guests?open=${lead.petId}`}
+            onClick={onClose}
             className="inline-flex h-8 items-center gap-1.5 rounded-md bg-navy px-3 text-[13px] font-medium text-white"
           >
             <PawPrint className="size-3.5" /> Open in Lounge
           </Link>
         ) : (
           <>
-            <GhostButton
-              disabled={pending}
-              onClick={() =>
-                start(async () => {
-                  const r = await leadToGuest(lead._id);
-                  if (!r.ok) return void toast.error(r.error);
-                  toast.success(`${lead.petName} added to the Lounge`);
-                  router.push(`/crm/guests?open=${r.id}`);
-                })
-              }
-            >
-              <PawPrint className="size-3.5" /> Add to Lounge
-            </GhostButton>
-            <CollectPayment lead={lead} />
+            {/* Stays mounted after adding, so its "send the details form" screen isn't lost. */}
+            <AddToLounge
+              lead={lead}
+              now={now}
+              onAdded={() => setAdded(true)}
+              onLeave={onClose}
+            />
+            {!lead.petId && <CollectPayment lead={lead} now={now} />}
           </>
         )
       }

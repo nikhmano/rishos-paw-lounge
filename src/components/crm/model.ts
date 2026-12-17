@@ -71,6 +71,11 @@ export type Pet = {
   behaviour?: string;
   notes?: string;
   leadId?: string;
+  /** The pet's photo, from the parent's details form. */
+  photoUrl?: string | null;
+  formToken?: string;
+  formSentAt?: number;
+  formDoneAt?: number;
   updatedAt: number;
 };
 

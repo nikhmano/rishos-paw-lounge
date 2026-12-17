@@ -1,6 +1,10 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { after } from "next/server";
+import { headers } from "next/headers";
+import { business } from "@/content/site";
+import { sendDetailsFormEmail } from "@/lib/server/email";
 import { ConvexError } from "convex/values";
 import { z } from "zod";
 import { api } from "../../../convex/_generated/api";
@@ -131,6 +135,71 @@ export async function editLead(leadId: string, input: z.input<typeof editSchema>
     (secret) => convexServer().mutation(api.leads.edit, { secret, leadId: leadId as Id<"leads">, ...parsed.data }),
     true,
   );
+}
+
+/**
+ * "Add to Lounge": the pet becomes a guest with a booking for the dates picked and the amount
+ * collected, and the parent is sent their details form (email here; WhatsApp from the phone).
+ */
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick the dates");
+const stayAsk = z.object({
+  kind: z.enum(["boarding", "daycare"]),
+  from: day,
+  to: day,
+  amount: z.number().finite().min(0, "Type the amount collected").max(10_000_000),
+});
+
+/** A calendar day at an India time (hours, minutes) as a moment. */
+const istAt = (d: string, h: number) => {
+  const [y, m, dd] = d.split("-").map(Number);
+  return Date.UTC(y, m - 1, dd, h) - 330 * 60_000;
+};
+
+export async function addToLounge(
+  leadId: string,
+  input: z.input<typeof stayAsk>,
+): Promise<Result & { formUrl?: string; emailed?: boolean; formDone?: boolean }> {
+  const staff = await requireStaff();
+  if (!staff?.full) return { ok: false, error: "Only Kuldeep or Nikhilesh can do that." };
+  const parsed = stayAsk.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the form." };
+  const { kind, from, to, amount } = parsed.data;
+  if (kind === "boarding" && to <= from) return { ok: false, error: "A stay needs at least one night: pick a later last day." };
+  // Default hours; the booking's times can be changed in Bookings.
+  const checkIn = kind === "boarding" ? istAt(from, 12) : istAt(from, 9);
+  const checkOut = kind === "boarding" ? istAt(to, 12) : istAt(to, 18);
+  try {
+    const secret = leadsSecret();
+    const lead = await convexServer().query(api.leads.get, { secret, leadId: leadId as Id<"leads"> });
+    if (!lead) return { ok: false, error: "That lead is gone." };
+    const r = await convexServer().mutation(api.leads.toGuestStay, {
+      secret,
+      leadId: leadId as Id<"leads">,
+      kind,
+      checkIn,
+      checkOut,
+      amount,
+    });
+    const formUrl = `${await origin()}/welcome/${r.token}`;
+    const emailed = !r.formDone && Boolean(lead.email);
+    if (emailed)
+      after(() => sendDetailsFormEmail({ parentName: lead.parentName, email: lead.email!, petName: lead.petName, url: formUrl }));
+    refresh();
+    return { ok: true, id: r.petId, formUrl, emailed, formDone: r.formDone };
+  } catch (e) {
+    if (e instanceof ConvexError) return { ok: false, error: String(e.data) };
+    console.error(e);
+    return { ok: false, error: "That didn't save. Try again." };
+  }
+}
+
+/** This site's own address, as the browser reached it (so a link works on staging too). */
+async function origin() {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  if (!host) return business.url;
+  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https");
+  return `${proto}://${host}`;
 }
 
 export async function leadToGuest(leadId: string) {

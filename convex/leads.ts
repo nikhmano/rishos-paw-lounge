@@ -1,7 +1,7 @@
 import { mutation, query, type MutationCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { ConvexError, v } from "convex/values";
-import { leadStatus, petType } from "./schema";
+import { leadStatus, petType, stayKind } from "./schema";
 import { assertServer } from "./guard";
 import { CALL_WITHIN, callBack, notify, visitBooked } from "./tasks";
 import { internal } from "./_generated/api";
@@ -247,6 +247,53 @@ export const toPet = mutation({
   handler: async (ctx, { secret, leadId }) => {
     assertServer(secret);
     return await leadToPet(ctx, leadId);
+  },
+});
+
+/**
+ * "Add to Lounge" (or a payment coming in): the pet becomes a guest with its booking for those
+ * dates and the amount collected, the lead is booked in as a stay, and the parent's details form
+ * gets its private link. Returns the pet and that link's token.
+ */
+export const toGuestStay = mutation({
+  args: {
+    secret: v.string(),
+    leadId: v.id("leads"),
+    kind: stayKind,
+    checkIn: v.number(),
+    checkOut: v.number(),
+    amount: v.number(),
+  },
+  handler: async (ctx, { secret, leadId, kind, checkIn, checkOut, amount }) => {
+    assertServer(secret);
+    if (checkOut <= checkIn)
+      throw new ConvexError("The last day must be after the first.");
+    if (!(amount >= 0))
+      throw new ConvexError("The amount must be zero or more.");
+    const now = Date.now();
+    const petId = await leadToPet(ctx, leadId);
+    await ctx.db.insert("stays", {
+      petId,
+      kind,
+      checkIn,
+      checkOut,
+      amount,
+      ...(amount > 0 ? { paidAt: now } : {}),
+      status: "booked",
+      updatedAt: now,
+    });
+    const lead = await ctx.db.get(leadId);
+    if (lead)
+      await ctx.db.patch(leadId, {
+        status: "stay_booked",
+        calledAt: lead.calledAt ?? now,
+        updatedAt: now,
+      });
+    const pet = await ctx.db.get(petId);
+    const token = pet?.formToken ?? crypto.randomUUID().replace(/-/g, "");
+    if (pet && !pet.formDoneAt)
+      await ctx.db.patch(petId, { formToken: token, formSentAt: now });
+    return { petId, token, formDone: Boolean(pet?.formDoneAt) };
   },
 });
 

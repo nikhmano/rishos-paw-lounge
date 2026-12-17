@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   CalendarRange,
+  ChartColumn,
   ChevronsUpDown,
   House,
   PawPrint,
@@ -45,20 +46,36 @@ const APPS: App[] = [
       { href: "/crm/bookings", label: "Bookings", icon: CalendarRange },
     ],
   },
+  {
+    id: "reports",
+    name: "Reporting and analytics",
+    icon: ChartColumn,
+    items: [{ href: "/crm/reports", label: "Reports", icon: ChartColumn }],
+  },
 ];
 
 /**
  * Bottom tabs on a phone. Today and Bookings live on Home; "Add lead" opens the form in place
  * (Kuldeep and Nikhilesh only, as with the CRM).
  */
-type TabItem = { href: string; label: string; icon: LucideIcon; addLead?: boolean };
+type TabItem = {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  addLead?: boolean;
+};
 function tabsFor(full: boolean): TabItem[] {
   return [
     { href: "/crm", label: "Home", icon: House },
     ...(full
       ? [
           { href: "/crm/leads", label: "Leads", icon: Users },
-          { href: "#add-lead", label: "Add lead", icon: UserPlus, addLead: true },
+          {
+            href: "#add-lead",
+            label: "Add lead",
+            icon: UserPlus,
+            addLead: true,
+          },
         ]
       : []),
     { href: "/crm/guests", label: "Guests", icon: PawPrint },
@@ -84,8 +101,12 @@ function useScrolledDown(path: string) {
     // up by itself; ignore "up" for a moment after shrinking so the bar doesn't bounce.
     let shrunkAt = 0;
     const onScroll = (e: Event) => {
-      const el = e.target === document ? document.scrollingElement : (e.target as Element | null);
-      if (!el || !(el instanceof Element) || el.closest("[role=dialog]")) return;
+      const el =
+        e.target === document
+          ? document.scrollingElement
+          : (e.target as Element | null);
+      if (!el || !(el instanceof Element) || el.closest("[role=dialog]"))
+        return;
       const y = el.scrollTop;
       // A box seen for the first time started at the top.
       const before = last.get(el) ?? 0;
@@ -95,10 +116,15 @@ function useScrolledDown(path: string) {
       else if (y - before > 6) {
         shrunkAt = performance.now();
         setDown(true);
-      } else if (before - y > 6 && performance.now() - shrunkAt > 450) setDown(false);
+      } else if (before - y > 6 && performance.now() - shrunkAt > 450)
+        setDown(false);
     };
-    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
-    return () => document.removeEventListener("scroll", onScroll, { capture: true });
+    document.addEventListener("scroll", onScroll, {
+      capture: true,
+      passive: true,
+    });
+    return () =>
+      document.removeEventListener("scroll", onScroll, { capture: true });
   }, []);
   return down;
 }
@@ -126,7 +152,8 @@ function BottomTabs({
       <ul className="flex">
         {tabs.map((t) => {
           const on =
-            !t.addLead && (t.href === "/crm" ? path === "/crm" : path.startsWith(t.href));
+            !t.addLead &&
+            (t.href === "/crm" ? path === "/crm" : path.startsWith(t.href));
           const cls = cn(
             "flex h-16 w-full flex-col items-center justify-center text-[11px] font-medium transition-[height,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-small/tabs:h-10",
             on ? "text-(--a-ink)" : "text-(--a-muted-2)",
@@ -139,11 +166,17 @@ function BottomTabs({
                   on && "bg-sun/15 text-sun",
                 )}
               >
-                <t.icon className="size-[19px]" strokeWidth={on ? 2.2 : 1.8} aria-hidden />
+                <t.icon
+                  className="size-[19px]"
+                  strokeWidth={on ? 2.2 : 1.8}
+                  aria-hidden
+                />
               </span>
               {/* The label folds away while scrolling down, and returns on the way up. */}
               <span className="grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-small/tabs:grid-rows-[0fr] group-data-small/tabs:opacity-0">
-                <span className="min-h-0 overflow-hidden pt-1 leading-tight">{t.label}</span>
+                <span className="min-h-0 overflow-hidden pt-1 leading-tight">
+                  {t.label}
+                </span>
               </span>
             </>
           );
@@ -158,7 +191,11 @@ function BottomTabs({
                   )}
                 />
               ) : (
-                <Link href={t.href} aria-current={on ? "page" : undefined} className={cls}>
+                <Link
+                  href={t.href}
+                  aria-current={on ? "page" : undefined}
+                  className={cls}
+                >
                   {inner}
                 </Link>
               )}
@@ -245,7 +282,7 @@ function ShellInner({
                 <span className="flex size-7 items-center justify-center rounded-md bg-sun text-[#14204f]">
                   <app.icon className="size-4" strokeWidth={2.2} aria-hidden />
                 </span>
-                <span className="block min-w-0 flex-1 truncate text-[13.5px] leading-tight font-semibold">
+                <span className="line-clamp-2 block min-w-0 flex-1 text-[13.5px] leading-tight font-semibold">
                   {app.name}
                 </span>
                 <ChevronsUpDown

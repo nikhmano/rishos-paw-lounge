@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -19,8 +20,9 @@ export const prettyDay = (s?: Day) => {
 };
 
 /**
- * "Pick your dates": tap the first day, then the last. Days after `today` can't be picked,
- * because nothing has been earned there yet.
+ * "Pick your dates": tap the first day, then the last (tap one day twice for a single day).
+ * For earnings, days after `today` can't be picked (nothing earned there yet); with `ahead`,
+ * for a stay, days before today can't.
  */
 export function RangePicker({
   open,
@@ -29,7 +31,13 @@ export function RangePicker({
   today,
   onClose,
   onPick,
+  ahead = false,
+  title = "Pick your dates",
+  doneLabel = "Show these dates",
 }: {
+  doneLabel?: string;
+  ahead?: boolean;
+  title?: string;
   open: boolean;
   from?: Day;
   to?: Day;
@@ -71,8 +79,11 @@ export function RangePicker({
     return { day: d.toISOString().slice(0, 10), n: d.getUTCDate(), inMonth: d.getUTCMonth() === vm };
   });
   const [ty] = parts(today);
-  const years = Array.from({ length: 6 }, (_, i) => ty - 5 + i);
-  const atLatest = key(vy, vm + 1, 1) > today;
+  const years = Array.from({ length: ahead ? 3 : 6 }, (_, i) => (ahead ? ty + i : ty - 5 + i));
+  const blocked = (d: Day) => (ahead ? d < today : d > today);
+  const monthOff = (y: number, m: number) => (ahead ? key(y, m + 1, 1) <= today : key(y, m, 1) > today);
+  const atLatest = !ahead && key(vy, vm + 1, 1) > today;
+  const atEarliest = ahead && key(vy, vm, 1) <= today;
 
   // While only the first day is set, the hovered day previews the range.
   const end = b ?? (a && hover && hover >= a ? hover : undefined);
@@ -87,7 +98,8 @@ export function RangePicker({
     setView([d.getUTCFullYear(), d.getUTCMonth()]);
   };
 
-  return (
+  const root = document.querySelector(".admin");
+  const dialog = (
     <div className="fixed inset-0 z-[80] flex items-center justify-center p-4">
       <button aria-label="Close" onClick={onClose} className="absolute inset-0 bg-black/60 motion-safe:animate-[fade-in_200ms_ease-out_both]" />
       <div
@@ -98,7 +110,7 @@ export function RangePicker({
       >
         <div className="flex items-center justify-between border-b border-(--a-line) px-6 py-4">
           <h2 id="pick-dates-title" className="text-[14px] font-semibold tracking-[0.04em] uppercase">
-            Pick your dates
+            {title}
           </h2>
           <button onClick={onClose} aria-label="Close" className="-mr-2 flex size-10 items-center justify-center rounded-md text-(--a-muted) hover:bg-(--a-hover)">
             <X className="size-5" />
@@ -121,7 +133,12 @@ export function RangePicker({
 
           <div className="mt-2 rounded-xl border border-(--a-line) bg-(--a-bg) p-2.5">
             <div className="flex items-center justify-between gap-1">
-              <button onClick={() => move(-1)} aria-label="Previous month" className="flex size-10 items-center justify-center rounded-md text-(--a-ink-2) hover:bg-(--a-hover)">
+              <button
+                onClick={() => move(-1)}
+                disabled={atEarliest}
+                aria-label="Previous month"
+                className="flex size-10 items-center justify-center rounded-md text-(--a-ink-2) hover:bg-(--a-hover) disabled:opacity-30"
+              >
                 <ChevronLeft className="size-5" />
               </button>
               <div className="flex items-center gap-3">
@@ -133,7 +150,7 @@ export function RangePicker({
                     className="h-9 appearance-none rounded-md bg-transparent pr-6 pl-2 text-[14.5px] font-semibold text-(--a-ink) outline-none hover:bg-(--a-hover)"
                   >
                     {MONTHS.map((m, i) => (
-                      <option key={m} value={i} disabled={key(vy, i, 1) > today}>
+                      <option key={m} value={i} disabled={monthOff(vy, i)}>
                         {m}
                       </option>
                     ))}
@@ -175,7 +192,7 @@ export function RangePicker({
             </div>
             <div className="grid grid-cols-7 gap-y-1" onMouseLeave={() => setHover(null)}>
               {cells.map(({ day, n, inMonth }) => {
-                const future = day > today;
+                const future = blocked(day);
                 const isStart = day === a;
                 const isEnd = day === end;
                 const inside = a && end && day > a && day < end;
@@ -224,10 +241,12 @@ export function RangePicker({
             onClick={() => a && onPick(a, b ?? a)}
             className="h-12 flex-1 rounded-xl bg-sun text-[15px] font-semibold text-[#14204f] transition-opacity disabled:opacity-35"
           >
-            Show these dates
+            {doneLabel}
           </button>
         </div>
       </div>
     </div>
   );
+  // Above any sliding panel it's opened from (a panel's slide would trap a fixed box inside it).
+  return root ? createPortal(dialog, root) : dialog;
 }
