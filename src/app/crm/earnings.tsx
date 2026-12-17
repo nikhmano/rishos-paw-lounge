@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { ArrowDownRight, ArrowUpRight, Eye, EyeOff } from "lucide-react";
 import { IST, istDayStart, rupees } from "@/components/crm/model";
 import { cn } from "@/lib/utils";
 
@@ -83,8 +83,27 @@ function buckets(start: number, end: number): { start: number; end: number; labe
   return out;
 }
 
+/* Show or hide the money, remembered on this device (like a banking app). */
+const KEY = "rpl-admin-hide-money";
+const listeners = new Set<() => void>();
+const hiddenStore = {
+  get: () => localStorage.getItem(KEY) === "1",
+  set: (v: boolean) => {
+    localStorage.setItem(KEY, v ? "1" : "0");
+    listeners.forEach((l) => l());
+  },
+  subscribe: (l: () => void) => {
+    listeners.add(l);
+    return () => listeners.delete(l);
+  },
+};
+const MASK = "₹ ••••";
+
 export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
   const [range, setRange] = useState<RangeId>("today");
+  // Hidden on the server render, so the amount never flashes before the saved choice is read.
+  const hidden = useSyncExternalStore(hiddenStore.subscribe, hiddenStore.get, () => true);
+  const money = (n: number) => (hidden ? MASK : rupees(n));
   const p = parts(now);
   const [from, setFrom] = useState(() => toInput(istDate(p.y, p.m)));
   const [to, setTo] = useState(() => toInput(now));
@@ -111,9 +130,18 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
   return (
     <section className="w-full rounded-2xl border border-(--a-line) bg-(--a-panel) p-5 sm:p-6" aria-labelledby="earned-title">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 id="earned-title" className="mr-auto text-[13px] font-medium text-(--a-muted)">
+        <h2 id="earned-title" className="text-[13px] font-medium text-(--a-muted)">
           Earned
         </h2>
+        <button
+          onClick={() => hiddenStore.set(!hidden)}
+          aria-pressed={!hidden}
+          aria-label={hidden ? "Show amounts" : "Hide amounts"}
+          title={hidden ? "Show amounts" : "Hide amounts"}
+          className="mr-auto flex size-7 items-center justify-center rounded-md text-(--a-muted-2) transition-colors hover:bg-(--a-hover) hover:text-(--a-ink)"
+        >
+          {hidden ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+        </button>
         <div className="flex flex-wrap gap-1 rounded-lg border border-(--a-line) bg-(--a-bg) p-0.5" role="group" aria-label="Period">
           {RANGES.map((r) => (
             <button
@@ -158,7 +186,7 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
 
       <div className="mt-4 flex flex-wrap items-end gap-x-8 gap-y-3">
         <div>
-          <p className="text-[40px] leading-none font-semibold tracking-[-0.03em] tabular-nums">{rupees(data.total)}</p>
+          <p className="text-[40px] leading-none font-semibold tracking-[-0.03em] tabular-nums">{money(data.total)}</p>
           <p className="mt-2 flex items-center gap-1.5 text-[12.5px] text-(--a-muted-2)">
             {change === null ? (
               <>Nothing to compare with {prevName}</>
@@ -168,7 +196,7 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
                   {change >= 0 ? <ArrowUpRight className="size-3.5" /> : <ArrowDownRight className="size-3.5" />}
                   {Math.abs(change)}%
                 </span>
-                vs {prevName} ({rupees(data.before)})
+                vs {prevName}{hidden ? "" : ` (${rupees(data.before)})`}
               </>
             )}
           </p>
@@ -180,7 +208,7 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
           </div>
           <div>
             <dt className="text-(--a-muted-2)">Average</dt>
-            <dd className="mt-0.5 text-[17px] font-semibold tabular-nums">{data.count ? rupees(data.total / data.count) : "₹0"}</dd>
+            <dd className="mt-0.5 text-[17px] font-semibold tabular-nums">{hidden ? MASK : data.count ? rupees(data.total / data.count) : "₹0"}</dd>
           </div>
         </dl>
       </div>
@@ -192,12 +220,12 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
             <div
               className={cn(
                 "w-full rounded-t-[3px] transition-colors",
-                b.value > 0 ? "bg-navy/80 group-hover:bg-navy" : b.future ? "bg-(--a-line-soft)" : "bg-(--a-line)",
+                b.value > 0 && !hidden ? "bg-navy/80 group-hover:bg-navy" : b.future ? "bg-(--a-line-soft)" : "bg-(--a-line)",
               )}
-              style={{ height: b.value > 0 ? `${Math.max(6, (b.value / data.max) * 100)}%` : "3px" }}
+              style={{ height: hidden ? "3px" : b.value > 0 ? `${Math.max(6, (b.value / data.max) * 100)}%` : "3px" }}
             />
             <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 hidden -translate-x-1/2 rounded-md bg-(--a-active) px-2 py-1 text-[11.5px] whitespace-nowrap text-(--a-ink) group-hover:block">
-              {b.label} · {rupees(b.value)}
+              {b.label}{hidden ? "" : ` · ${rupees(b.value)}`}
             </span>
           </div>
         ))}
