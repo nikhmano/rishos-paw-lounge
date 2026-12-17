@@ -97,12 +97,14 @@ export const createStay = mutation({
     suite: v.optional(v.string()),
     checkIn: v.number(),
     checkOut: v.number(),
+    amount: v.optional(v.number()),
     notes: v.optional(v.string()),
   },
   handler: async (ctx, { secret, ...stay }) => {
     assertServer(secret);
     if (!(await ctx.db.get(stay.petId))) throw new ConvexError("Guest not found");
     if (stay.checkOut <= stay.checkIn) throw new ConvexError("Check-out must be after check-in.");
+    if (stay.amount !== undefined && !(stay.amount >= 0)) throw new ConvexError("Amount must be zero or more.");
     await assertSuiteFree(ctx, stay.suite, stay.checkIn, stay.checkOut);
     return await ctx.db.insert("stays", { ...stay, status: "booked", updatedAt: Date.now() });
   },
@@ -117,13 +119,18 @@ export const updateStay = mutation({
     checkIn: v.optional(v.number()),
     checkOut: v.optional(v.number()),
     notes: v.optional(v.string()),
+    amount: v.optional(v.number()),
+    /** true: mark paid now (keeps the first payment date); false: undo the payment. */
+    paid: v.optional(v.boolean()),
   },
-  handler: async (ctx, { secret, stayId, ...patch }) => {
+  handler: async (ctx, { secret, stayId, paid, ...patch }) => {
     assertServer(secret);
     const stay = await ctx.db.get(stayId);
     if (!stay) throw new ConvexError("Booking not found");
     const next = { ...stay, ...Object.fromEntries(Object.entries(patch).filter(([, x]) => x !== undefined)) };
     if (next.checkOut <= next.checkIn) throw new ConvexError("Check-out must be after check-in.");
+    if (patch.amount !== undefined && !(patch.amount >= 0)) throw new ConvexError("Amount must be zero or more.");
+    if (paid === true && (next.amount === undefined || next.amount <= 0)) throw new ConvexError("Add the amount first.");
     if (next.status === "booked" || next.status === "checked_in") {
       await assertSuiteFree(ctx, next.suite, next.checkIn, next.checkOut, stayId);
     }
@@ -132,6 +139,7 @@ export const updateStay = mutation({
       ...patch,
       ...(patch.status === "checked_in" && !stay.arrivedAt ? { arrivedAt: now } : {}),
       ...(patch.status === "checked_out" ? { leftAt: now } : {}),
+      ...(paid === true ? { paidAt: stay.paidAt ?? now } : paid === false ? { paidAt: undefined } : {}),
       updatedAt: now,
     });
   },

@@ -5,12 +5,14 @@ import { Plus } from "lucide-react";
 import { DataGrid, type Column } from "@/components/crm/data-grid";
 import { PrimaryButton, Tag } from "@/components/crm/ui";
 import { useLoungePanels } from "@/components/crm/lounge-forms";
-import { StayActions } from "@/components/crm/guest-panel";
+import { PaymentCell, StayActions } from "@/components/crm/guest-panel";
 import {
   PET_TYPE,
   STAY_KIND,
   STAY_STATUS,
+  fmtDate,
   fmtDateTime,
+  rupees,
   stayLength,
   type CareLog,
   type Pet,
@@ -86,6 +88,35 @@ export function BookingsView({ pets, stays, logs, now }: { pets: Pet[]; stays: S
           <StayActions stay={s} />
         </span>
       ),
+    },
+    {
+      id: "amount",
+      label: "Amount",
+      width: 210,
+      type: "number",
+      value: (s) => s.amount,
+      text: (s) => (s.amount !== undefined ? rupees(s.amount) : ""),
+      cell: (s) => (
+        <span onMouseDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()}>
+          <PaymentCell stay={s} />
+        </span>
+      ),
+    },
+    {
+      id: "paid",
+      label: "Payment",
+      width: 110,
+      type: "enum",
+      value: (s) => (s.paidAt ? "Paid" : s.amount !== undefined ? "Unpaid" : "No amount"),
+    },
+    {
+      id: "paidOn",
+      label: "Paid on",
+      width: 130,
+      type: "date",
+      value: (s) => s.paidAt,
+      text: (s) => fmtDate(s.paidAt),
+      hidden: true,
     },
     { id: "type", label: "Type", width: 90, type: "enum", value: (s) => (s.pet ? PET_TYPE[s.pet.type] : "") },
     { id: "parent", label: "Parent", width: 160, value: (s) => s.pet?.parentName },

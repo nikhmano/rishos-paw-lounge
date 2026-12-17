@@ -55,6 +55,8 @@ export type Stay = {
   status: "booked" | "checked_in" | "checked_out" | "cancelled";
   arrivedAt?: number;
   leftAt?: number;
+  amount?: number;
+  paidAt?: number;
   notes?: string;
   updatedAt: number;
 };
@@ -165,3 +167,6 @@ export function vaccineState(until: string | undefined, now: number): "ok" | "so
 
 export const waLink = (phone: string, text: string) =>
   `https://wa.me/${phone.replace(/\D/g, "").replace(/^(\d{10})$/, "91$1")}?text=${encodeURIComponent(text)}`;
+
+/** ₹ in Indian grouping, no paise: ₹1,25,000 */
+export const rupees = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;

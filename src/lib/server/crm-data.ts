@@ -31,3 +31,19 @@ export async function loadLounge() {
     now: Date.now(),
   };
 }
+
+/** Everything the admin front door shows: who is signed in, leads, guests and bookings. */
+export async function loadAdmin() {
+  const staff = await gate();
+  const [leads, lounge] = await Promise.all([
+    convexServer().query(api.leads.list, { secret: leadsSecret() }),
+    convexServer().query(api.lounge.overview, { secret: leadsSecret() }),
+  ]);
+  return {
+    staff,
+    leads: leads as unknown as Lead[],
+    pets: lounge.pets as unknown as Pet[],
+    stays: lounge.stays as unknown as Stay[],
+    now: Date.now(),
+  };
+}

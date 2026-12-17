@@ -90,11 +90,16 @@ export default defineSchema({
     status: stayStatus,
     arrivedAt: v.optional(v.number()),
     leftAt: v.optional(v.number()),
+    /** What the parent pays for this booking, in rupees (entered by staff). */
+    amount: v.optional(v.number()),
+    /** When the payment was received. Earnings are counted on this date. */
+    paidAt: v.optional(v.number()),
     notes: v.optional(v.string()),
     updatedAt: v.number(),
   })
     .index("by_pet", ["petId"])
-    .index("by_status", ["status"]),
+    .index("by_status", ["status"])
+    .index("by_paidAt", ["paidAt"]),
 
   /** What happened during a stay: meals, walks, swims, meds, notes. */
   careLogs: defineTable({

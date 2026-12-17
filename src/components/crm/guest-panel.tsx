@@ -33,6 +33,7 @@ import {
   fmtDateTime,
   fmtTime,
   stayLength,
+  rupees,
   vaccineState,
   waLink,
   type CareLog,
@@ -93,6 +94,74 @@ export function StayActions({ stay, size = "sm" }: { stay: Stay; size?: "sm" | "
       </GhostButton>
     );
   return null;
+}
+
+/** The money on a booking: add the amount, mark it paid, or undo. */
+export function PaymentCell({ stay }: { stay: Stay }) {
+  const [pending, start] = useTransition();
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState(stay.amount ? String(stay.amount) : "");
+  const run = (patch: { amount?: number; paid?: boolean }, ok: string) =>
+    start(async () => {
+      const r = await updateStay(stay._id, patch);
+      if (r.ok) {
+        toast.success(ok);
+        setEditing(false);
+      } else toast.error(r.error);
+    });
+
+  if (stay.status === "cancelled") return <span className="text-(--a-faint)">{stay.amount ? rupees(stay.amount) : ""}</span>;
+
+  if (editing || stay.amount === undefined)
+    return editing ? (
+      <form
+        className="flex items-center gap-1.5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const n = Number(value.replace(/[^\d.]/g, ""));
+          if (!value.trim() || Number.isNaN(n)) return void toast.error("Type the amount in rupees.");
+          run({ amount: n }, "Amount saved");
+        }}
+      >
+        <span className="text-(--a-muted-2)">₹</span>
+        <input
+          autoFocus
+          inputMode="numeric"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={(e) => e.key === "Escape" && setEditing(false)}
+          aria-label="Amount in rupees"
+          className="h-7 w-24 rounded border border-(--a-line) bg-(--a-bg) px-2 text-[12.5px] outline-none focus:border-navy/60"
+        />
+        <PrimaryButton disabled={pending} className="h-7 px-2 text-[12px]">
+          Save
+        </PrimaryButton>
+      </form>
+    ) : (
+      <button onClick={() => setEditing(true)} className="text-[12.5px] font-medium text-navy hover:underline">
+        + Add amount
+      </button>
+    );
+
+  return (
+    <span className="flex items-center gap-2">
+      <button onClick={() => setEditing(true)} title="Change amount" className="font-medium tabular-nums hover:underline">
+        {rupees(stay.amount)}
+      </button>
+      {stay.paidAt ? (
+        <span className="flex items-center gap-1.5">
+          <Tag tone="green">Paid</Tag>
+          <button disabled={pending} onClick={() => run({ paid: false }, "Payment undone")} className="text-[11.5px] text-(--a-faint) hover:text-(--a-ink)">
+            Undo
+          </button>
+        </span>
+      ) : (
+        <GhostButton disabled={pending} className="h-7 px-2 text-[12px]" onClick={() => run({ paid: true }, "Marked paid")}>
+          Mark paid
+        </GhostButton>
+      )}
+    </span>
+  );
 }
 
 /** Quick care-log buttons plus a note box. */
@@ -289,6 +358,9 @@ export function GuestPanel({
               </span>
               <Tag tone={STAY_STATUS[s.status].tone}>{STAY_STATUS[s.status].label}</Tag>
               <StayActions stay={s} />
+              <span className="basis-full text-[12.5px]">
+                <PaymentCell stay={s} />
+              </span>
             </li>
           ))}
         </ul>

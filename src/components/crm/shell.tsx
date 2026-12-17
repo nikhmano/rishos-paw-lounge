@@ -44,7 +44,6 @@ export function Shell({ children, user, banner }: { children: ReactNode; user?: 
       {!app ? (
         <div className="relative flex min-h-0 flex-1 flex-col">
           {children}
-          {user && <div className="absolute top-4 right-5">{user}</div>}
         </div>
       ) : (
         <div className="flex min-h-0 flex-1">

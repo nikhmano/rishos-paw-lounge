@@ -101,6 +101,7 @@ const staySchema = z.object({
   suite: clip(40),
   checkIn: z.number().finite(),
   checkOut: z.number().finite(),
+  amount: z.number().finite().min(0).max(10_000_000).optional(),
   notes: clip(2000),
 });
 
@@ -119,6 +120,8 @@ const stayPatch = z.object({
   checkIn: z.number().finite().optional(),
   checkOut: z.number().finite().optional(),
   notes: z.string().trim().max(2000).optional(),
+  amount: z.number().finite().min(0).max(10_000_000).optional(),
+  paid: z.boolean().optional(),
 });
 
 export async function updateStay(stayId: string, patch: z.input<typeof stayPatch>): Promise<Result> {

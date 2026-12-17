@@ -171,6 +171,7 @@ export function StayForm({
             suite: String(fd.get("suite") ?? ""),
             checkIn: fromLocalInput(String(fd.get("checkIn") ?? "")),
             checkOut: fromLocalInput(String(fd.get("checkOut") ?? "")),
+            amount: String(fd.get("amount") ?? "").trim() ? Number(String(fd.get("amount")).replace(/[^\d.]/g, "")) : undefined,
             notes: String(fd.get("notes") ?? ""),
           };
           setError("");
@@ -219,7 +220,10 @@ export function StayForm({
         <Field label="Check-out *">
           <input key={`out-${kind}`} type="datetime-local" name="checkOut" required defaultValue={defOut} className={inputCls} />
         </Field>
-        <Field label="Suite" className="col-span-2">
+        <Field label="Amount (₹)">
+          <input name="amount" inputMode="numeric" placeholder="Leave empty if not agreed yet" className={inputCls} />
+        </Field>
+        <Field label="Suite">
           <input name="suite" list="suites" placeholder="e.g. Suite 4, Cat lounge" className={inputCls} />
           <datalist id="suites">
             {suites.map((s) => (
