@@ -1,4 +1,4 @@
-// Generated from the Figma "Risho's website" breed frames (SVG export, original image sizes). Do not edit by hand.
+// Generated from the Figma "Risho's website" breed frames (SVG export); pet and vegetable photos are free-licence Unsplash cut-outs, see src/assets/guide/CREDITS.md. Do not edit by hand.
 import type { StaticImageData } from "next/image";
 import a_shared_heat_webp from "@/assets/guide/shared/heat.webp";
 import a_shared_cold_webp from "@/assets/guide/shared/cold.webp";
@@ -15,23 +15,21 @@ import a_persian_foods_4_webp from "@/assets/guide/persian/foods-4.webp";
 import a_persian_peek_webp from "@/assets/guide/persian/peek.webp";
 import a_persian_toys_1_webp from "@/assets/guide/persian/toys-1.webp";
 import a_persian_toys_2_webp from "@/assets/guide/persian/toys-2.webp";
-import a_persian_vet_1_webp from "@/assets/guide/persian/vet-1.webp";
-import a_persian_vet_2_webp from "@/assets/guide/persian/vet-2.webp";
+import a_persian_vet_doodle_webp from "@/assets/guide/persian/vet-doodle.webp";
+import a_persian_vet_webp from "@/assets/guide/persian/vet.webp";
 import a_persian_doctor_webp from "@/assets/guide/persian/doctor.webp";
-import a_persian_groom_1_1_webp from "@/assets/guide/persian/groom-1-1.webp";
-import a_persian_groom_1_2_webp from "@/assets/guide/persian/groom-1-2.webp";
-import a_persian_groom_2_webp from "@/assets/guide/persian/groom-2.webp";
-import a_persian_groom_3_webp from "@/assets/guide/persian/groom-3.webp";
+import a_persian_groom1_webp from "@/assets/guide/persian/groom1.webp";
+import a_persian_groom2_webp from "@/assets/guide/persian/groom2.webp";
+import a_persian_groom3_webp from "@/assets/guide/persian/groom3.webp";
 import a_persian_health_webp from "@/assets/guide/persian/health.webp";
 import a_persian_faq_webp from "@/assets/guide/persian/faq.webp";
 import a_indie_cat_hero_webp from "@/assets/guide/indie-cat/hero.webp";
 import a_indie_cat_veg_webp from "@/assets/guide/indie-cat/veg.webp";
 import a_indie_cat_peek_webp from "@/assets/guide/indie-cat/peek.webp";
-import a_indie_cat_vet_1_webp from "@/assets/guide/indie-cat/vet-1.webp";
-import a_indie_cat_groom_1_1_webp from "@/assets/guide/indie-cat/groom-1-1.webp";
-import a_indie_cat_groom_1_2_webp from "@/assets/guide/indie-cat/groom-1-2.webp";
-import a_indie_cat_groom_2_webp from "@/assets/guide/indie-cat/groom-2.webp";
-import a_indie_cat_groom_3_webp from "@/assets/guide/indie-cat/groom-3.webp";
+import a_indie_cat_vet_webp from "@/assets/guide/indie-cat/vet.webp";
+import a_indie_cat_groom1_webp from "@/assets/guide/indie-cat/groom1.webp";
+import a_indie_cat_groom2_webp from "@/assets/guide/indie-cat/groom2.webp";
+import a_indie_cat_groom3_webp from "@/assets/guide/indie-cat/groom3.webp";
 import a_indie_cat_health_webp from "@/assets/guide/indie-cat/health.webp";
 import a_siberian_husky_hero_webp from "@/assets/guide/siberian-husky/hero.webp";
 import a_siberian_husky_veg_webp from "@/assets/guide/siberian-husky/veg.webp";
@@ -44,75 +42,83 @@ import a_siberian_husky_toys_1_2_webp from "@/assets/guide/siberian-husky/toys-1
 import a_siberian_husky_toys_2_1_webp from "@/assets/guide/siberian-husky/toys-2-1.webp";
 import a_siberian_husky_toys_2_2_webp from "@/assets/guide/siberian-husky/toys-2-2.webp";
 import a_siberian_husky_toys_3_webp from "@/assets/guide/siberian-husky/toys-3.webp";
-import a_siberian_husky_vet_2_webp from "@/assets/guide/siberian-husky/vet-2.webp";
+import a_siberian_husky_vet_webp from "@/assets/guide/siberian-husky/vet.webp";
 import a_siberian_husky_doctor_webp from "@/assets/guide/siberian-husky/doctor.webp";
-import a_siberian_husky_groom_1_webp from "@/assets/guide/siberian-husky/groom-1.webp";
-import a_siberian_husky_groom_2_webp from "@/assets/guide/siberian-husky/groom-2.webp";
-import a_siberian_husky_groom_3_webp from "@/assets/guide/siberian-husky/groom-3.webp";
+import a_siberian_husky_groom1_webp from "@/assets/guide/siberian-husky/groom1.webp";
+import a_siberian_husky_groom2_webp from "@/assets/guide/siberian-husky/groom2.webp";
+import a_siberian_husky_groom3_webp from "@/assets/guide/siberian-husky/groom3.webp";
 import a_siberian_husky_health_webp from "@/assets/guide/siberian-husky/health.webp";
 import a_shih_tzu_hero_webp from "@/assets/guide/shih-tzu/hero.webp";
+import a_shih_tzu_veg_webp from "@/assets/guide/shih-tzu/veg.webp";
 import a_shih_tzu_foods_1_webp from "@/assets/guide/shih-tzu/foods-1.webp";
 import a_shih_tzu_peek_webp from "@/assets/guide/shih-tzu/peek.webp";
 import a_shih_tzu_toys_1_1_webp from "@/assets/guide/shih-tzu/toys-1-1.webp";
 import a_shih_tzu_toys_2_1_webp from "@/assets/guide/shih-tzu/toys-2-1.webp";
 import a_shih_tzu_toys_2_2_webp from "@/assets/guide/shih-tzu/toys-2-2.webp";
-import a_shih_tzu_vet_1_webp from "@/assets/guide/shih-tzu/vet-1.webp";
-import a_shih_tzu_groom_1_webp from "@/assets/guide/shih-tzu/groom-1.webp";
-import a_shih_tzu_groom_2_webp from "@/assets/guide/shih-tzu/groom-2.webp";
-import a_shih_tzu_groom_3_webp from "@/assets/guide/shih-tzu/groom-3.webp";
+import a_shih_tzu_vet_webp from "@/assets/guide/shih-tzu/vet.webp";
+import a_shih_tzu_groom1_webp from "@/assets/guide/shih-tzu/groom1.webp";
+import a_shih_tzu_groom2_webp from "@/assets/guide/shih-tzu/groom2.webp";
+import a_shih_tzu_groom3_webp from "@/assets/guide/shih-tzu/groom3.webp";
 import a_shih_tzu_health_webp from "@/assets/guide/shih-tzu/health.webp";
 import a_pomeranian_hero_webp from "@/assets/guide/pomeranian/hero.webp";
+import a_pomeranian_veg_webp from "@/assets/guide/pomeranian/veg.webp";
 import a_pomeranian_foods_3_webp from "@/assets/guide/pomeranian/foods-3.webp";
 import a_pomeranian_peek_webp from "@/assets/guide/pomeranian/peek.webp";
-import a_pomeranian_vet_2_webp from "@/assets/guide/pomeranian/vet-2.webp";
-import a_pomeranian_groom_1_webp from "@/assets/guide/pomeranian/groom-1.webp";
-import a_pomeranian_groom_2_webp from "@/assets/guide/pomeranian/groom-2.webp";
-import a_pomeranian_groom_3_webp from "@/assets/guide/pomeranian/groom-3.webp";
+import a_pomeranian_vet_webp from "@/assets/guide/pomeranian/vet.webp";
+import a_pomeranian_groom1_webp from "@/assets/guide/pomeranian/groom1.webp";
+import a_pomeranian_groom2_webp from "@/assets/guide/pomeranian/groom2.webp";
+import a_pomeranian_groom3_webp from "@/assets/guide/pomeranian/groom3.webp";
 import a_pomeranian_health_webp from "@/assets/guide/pomeranian/health.webp";
 import a_labrador_retriever_hero_webp from "@/assets/guide/labrador-retriever/hero.webp";
+import a_labrador_retriever_veg_webp from "@/assets/guide/labrador-retriever/veg.webp";
 import a_labrador_retriever_peek_webp from "@/assets/guide/labrador-retriever/peek.webp";
-import a_labrador_retriever_vet_2_webp from "@/assets/guide/labrador-retriever/vet-2.webp";
-import a_labrador_retriever_groom_1_webp from "@/assets/guide/labrador-retriever/groom-1.webp";
-import a_labrador_retriever_groom_2_webp from "@/assets/guide/labrador-retriever/groom-2.webp";
-import a_labrador_retriever_groom_3_webp from "@/assets/guide/labrador-retriever/groom-3.webp";
+import a_labrador_retriever_vet_webp from "@/assets/guide/labrador-retriever/vet.webp";
+import a_labrador_retriever_groom1_webp from "@/assets/guide/labrador-retriever/groom1.webp";
+import a_labrador_retriever_groom2_webp from "@/assets/guide/labrador-retriever/groom2.webp";
+import a_labrador_retriever_groom3_webp from "@/assets/guide/labrador-retriever/groom3.webp";
 import a_labrador_retriever_health_webp from "@/assets/guide/labrador-retriever/health.webp";
 import a_beagle_hero_webp from "@/assets/guide/beagle/hero.webp";
+import a_beagle_veg_webp from "@/assets/guide/beagle/veg.webp";
 import a_beagle_peek_webp from "@/assets/guide/beagle/peek.webp";
-import a_beagle_vet_1_webp from "@/assets/guide/beagle/vet-1.webp";
-import a_beagle_groom_1_webp from "@/assets/guide/beagle/groom-1.webp";
-import a_beagle_groom_2_webp from "@/assets/guide/beagle/groom-2.webp";
-import a_beagle_groom_3_webp from "@/assets/guide/beagle/groom-3.webp";
+import a_beagle_vet_webp from "@/assets/guide/beagle/vet.webp";
+import a_beagle_groom1_webp from "@/assets/guide/beagle/groom1.webp";
+import a_beagle_groom2_webp from "@/assets/guide/beagle/groom2.webp";
+import a_beagle_groom3_webp from "@/assets/guide/beagle/groom3.webp";
 import a_beagle_health_webp from "@/assets/guide/beagle/health.webp";
 import a_rottweiler_hero_webp from "@/assets/guide/rottweiler/hero.webp";
+import a_rottweiler_veg_webp from "@/assets/guide/rottweiler/veg.webp";
 import a_rottweiler_peek_webp from "@/assets/guide/rottweiler/peek.webp";
-import a_rottweiler_vet_2_webp from "@/assets/guide/rottweiler/vet-2.webp";
-import a_rottweiler_groom_1_webp from "@/assets/guide/rottweiler/groom-1.webp";
-import a_rottweiler_groom_2_webp from "@/assets/guide/rottweiler/groom-2.webp";
-import a_rottweiler_groom_3_webp from "@/assets/guide/rottweiler/groom-3.webp";
+import a_rottweiler_vet_webp from "@/assets/guide/rottweiler/vet.webp";
+import a_rottweiler_groom1_webp from "@/assets/guide/rottweiler/groom1.webp";
+import a_rottweiler_groom2_webp from "@/assets/guide/rottweiler/groom2.webp";
+import a_rottweiler_groom3_webp from "@/assets/guide/rottweiler/groom3.webp";
 import a_rottweiler_health_webp from "@/assets/guide/rottweiler/health.webp";
 import a_german_shepherd_hero_webp from "@/assets/guide/german-shepherd/hero.webp";
+import a_german_shepherd_veg_webp from "@/assets/guide/german-shepherd/veg.webp";
 import a_german_shepherd_foods_1_webp from "@/assets/guide/german-shepherd/foods-1.webp";
 import a_german_shepherd_peek_webp from "@/assets/guide/german-shepherd/peek.webp";
-import a_german_shepherd_vet_1_webp from "@/assets/guide/german-shepherd/vet-1.webp";
-import a_german_shepherd_groom_1_webp from "@/assets/guide/german-shepherd/groom-1.webp";
-import a_german_shepherd_groom_2_webp from "@/assets/guide/german-shepherd/groom-2.webp";
-import a_german_shepherd_groom_3_webp from "@/assets/guide/german-shepherd/groom-3.webp";
+import a_german_shepherd_vet_webp from "@/assets/guide/german-shepherd/vet.webp";
+import a_german_shepherd_groom1_webp from "@/assets/guide/german-shepherd/groom1.webp";
+import a_german_shepherd_groom2_webp from "@/assets/guide/german-shepherd/groom2.webp";
+import a_german_shepherd_groom3_webp from "@/assets/guide/german-shepherd/groom3.webp";
 import a_german_shepherd_health_webp from "@/assets/guide/german-shepherd/health.webp";
 import a_indian_pariah_hero_webp from "@/assets/guide/indian-pariah/hero.webp";
+import a_indian_pariah_veg_webp from "@/assets/guide/indian-pariah/veg.webp";
 import a_indian_pariah_peek_webp from "@/assets/guide/indian-pariah/peek.webp";
-import a_indian_pariah_vet_1_webp from "@/assets/guide/indian-pariah/vet-1.webp";
-import a_indian_pariah_groom_1_webp from "@/assets/guide/indian-pariah/groom-1.webp";
-import a_indian_pariah_groom_2_webp from "@/assets/guide/indian-pariah/groom-2.webp";
-import a_indian_pariah_groom_3_webp from "@/assets/guide/indian-pariah/groom-3.webp";
+import a_indian_pariah_vet_webp from "@/assets/guide/indian-pariah/vet.webp";
+import a_indian_pariah_groom1_webp from "@/assets/guide/indian-pariah/groom1.webp";
+import a_indian_pariah_groom2_webp from "@/assets/guide/indian-pariah/groom2.webp";
+import a_indian_pariah_groom3_webp from "@/assets/guide/indian-pariah/groom3.webp";
 import a_indian_pariah_health_webp from "@/assets/guide/indian-pariah/health.webp";
 import a_golden_retriever_hero_webp from "@/assets/guide/golden-retriever/hero.webp";
 import a_golden_retriever_diet_1_webp from "@/assets/guide/golden-retriever/diet-1.webp";
+import a_golden_retriever_veg_webp from "@/assets/guide/golden-retriever/veg.webp";
 import a_golden_retriever_foods_3_webp from "@/assets/guide/golden-retriever/foods-3.webp";
 import a_golden_retriever_peek_webp from "@/assets/guide/golden-retriever/peek.webp";
-import a_golden_retriever_vet_2_webp from "@/assets/guide/golden-retriever/vet-2.webp";
-import a_golden_retriever_groom_1_webp from "@/assets/guide/golden-retriever/groom-1.webp";
-import a_golden_retriever_groom_2_webp from "@/assets/guide/golden-retriever/groom-2.webp";
-import a_golden_retriever_groom_3_webp from "@/assets/guide/golden-retriever/groom-3.webp";
+import a_golden_retriever_vet_webp from "@/assets/guide/golden-retriever/vet.webp";
+import a_golden_retriever_groom1_webp from "@/assets/guide/golden-retriever/groom1.webp";
+import a_golden_retriever_groom2_webp from "@/assets/guide/golden-retriever/groom2.webp";
+import a_golden_retriever_groom3_webp from "@/assets/guide/golden-retriever/groom3.webp";
 import a_golden_retriever_health_webp from "@/assets/guide/golden-retriever/health.webp";
 
 export type ArtLayer = { f: StaticImageData; l: number; t: number; w: number; h: number };
@@ -131,9 +137,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_persian_hero_webp,
      "l": 0,
-     "t": 0,
+     "t": 11.6,
      "w": 100,
-     "h": 100
+     "h": 88.4
     }
    ]
   },
@@ -165,9 +171,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_persian_veg_webp,
-     "l": 0,
+     "l": 2.03,
      "t": 0,
-     "w": 100,
+     "w": 95.94,
      "h": 100
     }
    ]
@@ -238,9 +244,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_persian_peek_webp,
      "l": 0,
-     "t": 0,
+     "t": 5.77,
      "w": 100,
-     "h": 100
+     "h": 94.23
     }
    ]
   },
@@ -280,18 +286,18 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 474,
    "layers": [
     {
-     "f": a_persian_vet_1_webp,
-     "l": 3.91,
-     "t": 0,
-     "w": 96.09,
-     "h": 100
-    },
-    {
-     "f": a_persian_vet_2_webp,
+     "f": a_persian_vet_doodle_webp,
      "l": 0,
      "t": 3.52,
      "w": 94.13,
      "h": 85
+    },
+    {
+     "f": a_persian_vet_webp,
+     "l": 11.68,
+     "t": 0,
+     "w": 80.56,
+     "h": 100
     }
    ]
   },
@@ -316,18 +322,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 139,
     "layers": [
      {
-      "f": a_persian_groom_1_1_webp,
+      "f": a_persian_groom1_webp,
       "l": 0,
-      "t": 40.81,
-      "w": 45.53,
-      "h": 59.19
-     },
-     {
-      "f": a_persian_groom_1_2_webp,
-      "l": 30.85,
-      "t": 0,
-      "w": 69.15,
-      "h": 100
+      "t": 14.58,
+      "w": 100,
+      "h": 85.42
      }
     ]
    },
@@ -337,10 +336,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": -36,
     "layers": [
      {
-      "f": a_persian_groom_2_webp,
-      "l": 0,
+      "f": a_persian_groom2_webp,
+      "l": 6.19,
       "t": 0,
-      "w": 100,
+      "w": 87.61,
       "h": 100
      }
     ]
@@ -351,10 +350,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 1243,
     "layers": [
      {
-      "f": a_persian_groom_3_webp,
-      "l": 0,
+      "f": a_persian_groom3_webp,
+      "l": 18.36,
       "t": 0,
-      "w": 100,
+      "w": 63.28,
       "h": 100
      }
     ]
@@ -367,9 +366,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_persian_health_webp,
-     "l": 0,
+     "l": 18.56,
      "t": 0,
-     "w": 100,
+     "w": 62.89,
      "h": 100
     }
    ]
@@ -397,9 +396,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_indie_cat_hero_webp,
-     "l": 0,
+     "l": 13.98,
      "t": 0,
-     "w": 100,
+     "w": 72.05,
      "h": 100
     }
    ]
@@ -433,9 +432,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_indie_cat_veg_webp,
      "l": 0,
-     "t": 0,
+     "t": 31.98,
      "w": 100,
-     "h": 100
+     "h": 68.02
     }
    ]
   },
@@ -505,9 +504,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_indie_cat_peek_webp,
      "l": 0,
-     "t": 0,
+     "t": 25.07,
      "w": 100,
-     "h": 100
+     "h": 74.93
     }
    ]
   },
@@ -547,18 +546,18 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 474,
    "layers": [
     {
-     "f": a_indie_cat_vet_1_webp,
-     "l": 1.04,
-     "t": 0,
-     "w": 97.92,
-     "h": 100
-    },
-    {
-     "f": a_persian_vet_2_webp,
+     "f": a_persian_vet_doodle_webp,
      "l": 0,
      "t": 0.19,
      "w": 100,
      "h": 85
+    },
+    {
+     "f": a_indie_cat_vet_webp,
+     "l": 1.04,
+     "t": 42,
+     "w": 97.92,
+     "h": 58
     }
    ]
   },
@@ -583,18 +582,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 159,
     "layers": [
      {
-      "f": a_indie_cat_groom_1_1_webp,
+      "f": a_indie_cat_groom1_webp,
       "l": 0,
-      "t": 0,
-      "w": 58.37,
-      "h": 100
-     },
-     {
-      "f": a_indie_cat_groom_1_2_webp,
-      "l": 36.51,
-      "t": 18.11,
-      "w": 63.49,
-      "h": 79.43
+      "t": 18.16,
+      "w": 100,
+      "h": 81.84
      }
     ]
    },
@@ -604,10 +596,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": -36,
     "layers": [
      {
-      "f": a_indie_cat_groom_2_webp,
-      "l": 0,
+      "f": a_indie_cat_groom2_webp,
+      "l": 3.17,
       "t": 0,
-      "w": 100,
+      "w": 93.67,
       "h": 100
      }
     ]
@@ -618,11 +610,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 1243,
     "layers": [
      {
-      "f": a_indie_cat_groom_3_webp,
+      "f": a_indie_cat_groom3_webp,
       "l": 0,
-      "t": 0,
+      "t": 10,
       "w": 100,
-      "h": 100
+      "h": 90
      }
     ]
    }
@@ -634,9 +626,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_indie_cat_health_webp,
-     "l": 0,
+     "l": 19.21,
      "t": 0,
-     "w": 100,
+     "w": 61.57,
      "h": 100
     }
    ]
@@ -664,9 +656,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_siberian_husky_hero_webp,
-     "l": 0,
+     "l": 17.52,
      "t": 0,
-     "w": 100,
+     "w": 64.96,
      "h": 100
     }
    ]
@@ -699,9 +691,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_siberian_husky_veg_webp,
-     "l": 0,
+     "l": 13.65,
      "t": 0,
-     "w": 100,
+     "w": 72.71,
      "h": 100
     }
    ]
@@ -772,9 +764,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_siberian_husky_peek_webp,
      "l": 0,
-     "t": 0,
+     "t": 10.25,
      "w": 100,
-     "h": 100
+     "h": 89.75
     }
    ]
   },
@@ -842,17 +834,17 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 384,
    "layers": [
     {
-     "f": a_persian_vet_2_webp,
+     "f": a_persian_vet_doodle_webp,
      "l": 13.99,
      "t": 0,
      "w": 74.79,
      "h": 94.44
     },
     {
-     "f": a_siberian_husky_vet_2_webp,
-     "l": 0,
+     "f": a_siberian_husky_vet_webp,
+     "l": 16.54,
      "t": 9.67,
-     "w": 100,
+     "w": 66.91,
      "h": 90.33
     }
    ]
@@ -878,11 +870,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 471,
     "layers": [
      {
-      "f": a_siberian_husky_groom_1_webp,
+      "f": a_siberian_husky_groom1_webp,
       "l": 0,
-      "t": 0,
+      "t": 15.74,
       "w": 100,
-      "h": 100
+      "h": 84.26
      }
     ]
    },
@@ -892,10 +884,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": -38,
     "layers": [
      {
-      "f": a_siberian_husky_groom_2_webp,
-      "l": 0,
+      "f": a_siberian_husky_groom2_webp,
+      "l": 25.19,
       "t": 0,
-      "w": 100,
+      "w": 49.61,
       "h": 100
      }
     ]
@@ -906,10 +898,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 1237,
     "layers": [
      {
-      "f": a_siberian_husky_groom_3_webp,
-      "l": 0,
+      "f": a_siberian_husky_groom3_webp,
+      "l": 6.31,
       "t": 0,
-      "w": 100,
+      "w": 87.39,
       "h": 100
      }
     ]
@@ -922,9 +914,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_siberian_husky_health_webp,
-     "l": 0,
+     "l": 2.2,
      "t": 0,
-     "w": 100,
+     "w": 95.59,
      "h": 100
     }
    ]
@@ -953,9 +945,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_shih_tzu_hero_webp,
      "l": 0,
-     "t": 0,
+     "t": 13.57,
      "w": 100,
-     "h": 100
+     "h": 86.43
     }
    ]
   },
@@ -986,11 +978,11 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 881,
    "layers": [
     {
-     "f": a_persian_veg_webp,
+     "f": a_shih_tzu_veg_webp,
      "l": 0,
-     "t": 0,
+     "t": 8.88,
      "w": 100,
-     "h": 100
+     "h": 91.12
     }
    ]
   },
@@ -1060,9 +1052,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_shih_tzu_peek_webp,
      "l": 0,
-     "t": 0,
+     "t": 38.04,
      "w": 100,
-     "h": 100
+     "h": 61.96
     }
    ]
   },
@@ -1130,18 +1122,18 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 375,
    "layers": [
     {
-     "f": a_shih_tzu_vet_1_webp,
-     "l": 0,
-     "t": 0,
-     "w": 100,
-     "h": 100
-    },
-    {
-     "f": a_persian_vet_2_webp,
+     "f": a_persian_vet_doodle_webp,
      "l": 16.18,
      "t": 1.85,
      "w": 78.59,
      "h": 85
+    },
+    {
+     "f": a_shih_tzu_vet_webp,
+     "l": 16.22,
+     "t": 0,
+     "w": 67.57,
+     "h": 100
     }
    ]
   },
@@ -1166,11 +1158,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 487,
     "layers": [
      {
-      "f": a_shih_tzu_groom_1_webp,
+      "f": a_shih_tzu_groom1_webp,
       "l": 0,
-      "t": 0,
+      "t": 8.17,
       "w": 100,
-      "h": 100
+      "h": 91.83
      }
     ]
    },
@@ -1180,10 +1172,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": -36,
     "layers": [
      {
-      "f": a_shih_tzu_groom_2_webp,
-      "l": 0,
+      "f": a_shih_tzu_groom2_webp,
+      "l": 13.08,
       "t": 0,
-      "w": 100,
+      "w": 73.83,
       "h": 100
      }
     ]
@@ -1194,10 +1186,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 1254,
     "layers": [
      {
-      "f": a_shih_tzu_groom_3_webp,
-      "l": 0,
+      "f": a_shih_tzu_groom3_webp,
+      "l": 11.72,
       "t": 0,
-      "w": 100,
+      "w": 76.55,
       "h": 100
      }
     ]
@@ -1210,9 +1202,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_shih_tzu_health_webp,
-     "l": 0,
+     "l": 22.47,
      "t": 0,
-     "w": 100,
+     "w": 55.06,
      "h": 100
     }
    ]
@@ -1240,9 +1232,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_pomeranian_hero_webp,
-     "l": 0,
+     "l": 7.07,
      "t": 0,
-     "w": 100,
+     "w": 85.87,
      "h": 100
     }
    ]
@@ -1274,11 +1266,11 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 881,
    "layers": [
     {
-     "f": a_persian_veg_webp,
+     "f": a_pomeranian_veg_webp,
      "l": 0,
-     "t": 0,
+     "t": 8.88,
      "w": 100,
-     "h": 100
+     "h": 91.12
     }
    ]
   },
@@ -1348,9 +1340,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_pomeranian_peek_webp,
      "l": 0,
-     "t": 0,
+     "t": 22.72,
      "w": 100,
-     "h": 100
+     "h": 77.28
     }
    ]
   },
@@ -1418,18 +1410,18 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 451,
    "layers": [
     {
-     "f": a_persian_vet_2_webp,
+     "f": a_persian_vet_doodle_webp,
      "l": 4.3,
      "t": 0,
      "w": 90.74,
      "h": 84.07
     },
     {
-     "f": a_pomeranian_vet_2_webp,
+     "f": a_pomeranian_vet_webp,
      "l": 0,
-     "t": 1.1,
+     "t": 10.41,
      "w": 100,
-     "h": 98.9
+     "h": 89.59
     }
    ]
   },
@@ -1454,11 +1446,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 588,
     "layers": [
      {
-      "f": a_pomeranian_groom_1_webp,
+      "f": a_pomeranian_groom1_webp,
       "l": 0,
-      "t": 0,
+      "t": 35.2,
       "w": 100,
-      "h": 100
+      "h": 64.8
      }
     ]
    },
@@ -1468,10 +1460,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": -36,
     "layers": [
      {
-      "f": a_pomeranian_groom_2_webp,
-      "l": 0,
+      "f": a_pomeranian_groom2_webp,
+      "l": 11.84,
       "t": 0,
-      "w": 100,
+      "w": 76.32,
       "h": 100
      }
     ]
@@ -1482,11 +1474,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 1247,
     "layers": [
      {
-      "f": a_pomeranian_groom_3_webp,
+      "f": a_pomeranian_groom3_webp,
       "l": 0,
-      "t": 0,
+      "t": 13.18,
       "w": 100,
-      "h": 100
+      "h": 86.82
      }
     ]
    }
@@ -1498,9 +1490,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_pomeranian_health_webp,
-     "l": 0,
+     "l": 11.93,
      "t": 0,
-     "w": 100,
+     "w": 76.13,
      "h": 100
     }
    ]
@@ -1528,9 +1520,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_labrador_retriever_hero_webp,
-     "l": 0,
+     "l": 21.09,
      "t": 0,
-     "w": 100,
+     "w": 57.82,
      "h": 100
     }
    ]
@@ -1562,11 +1554,11 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 881,
    "layers": [
     {
-     "f": a_persian_veg_webp,
+     "f": a_labrador_retriever_veg_webp,
      "l": 0,
-     "t": 0,
+     "t": 8.88,
      "w": 100,
-     "h": 100
+     "h": 91.12
     }
    ]
   },
@@ -1636,9 +1628,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_labrador_retriever_peek_webp,
      "l": 0,
-     "t": 0,
+     "t": 28.72,
      "w": 100,
-     "h": 100
+     "h": 71.28
     }
    ]
   },
@@ -1706,18 +1698,18 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 474,
    "layers": [
     {
-     "f": a_persian_vet_2_webp,
+     "f": a_persian_vet_doodle_webp,
      "l": 0,
      "t": 0,
      "w": 100,
      "h": 88.82
     },
     {
-     "f": a_labrador_retriever_vet_2_webp,
+     "f": a_labrador_retriever_vet_webp,
      "l": 4.57,
-     "t": 0.77,
+     "t": 18.97,
      "w": 76.92,
-     "h": 99.23
+     "h": 81.03
     }
    ]
   },
@@ -1742,11 +1734,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 600,
     "layers": [
      {
-      "f": a_labrador_retriever_groom_1_webp,
+      "f": a_labrador_retriever_groom1_webp,
       "l": 0,
-      "t": 0,
+      "t": 67.63,
       "w": 100,
-      "h": 100
+      "h": 32.37
      }
     ]
    },
@@ -1756,10 +1748,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": -36,
     "layers": [
      {
-      "f": a_labrador_retriever_groom_2_webp,
-      "l": 0,
+      "f": a_labrador_retriever_groom2_webp,
+      "l": 8.87,
       "t": 0,
-      "w": 100,
+      "w": 82.26,
       "h": 100
      }
     ]
@@ -1770,11 +1762,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 1243,
     "layers": [
      {
-      "f": a_labrador_retriever_groom_3_webp,
+      "f": a_labrador_retriever_groom3_webp,
       "l": 0,
-      "t": 0,
+      "t": 21.94,
       "w": 100,
-      "h": 100
+      "h": 78.06
      }
     ]
    }
@@ -1786,9 +1778,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_labrador_retriever_health_webp,
-     "l": 0,
+     "l": 24.09,
      "t": 0,
-     "w": 100,
+     "w": 51.82,
      "h": 100
     }
    ]
@@ -1816,9 +1808,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_beagle_hero_webp,
-     "l": 0,
+     "l": 12.29,
      "t": 0,
-     "w": 100,
+     "w": 75.42,
      "h": 100
     }
    ]
@@ -1850,11 +1842,11 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 881,
    "layers": [
     {
-     "f": a_persian_veg_webp,
+     "f": a_beagle_veg_webp,
      "l": 0,
-     "t": 0,
+     "t": 8.88,
      "w": 100,
-     "h": 100
+     "h": 91.12
     }
    ]
   },
@@ -1924,9 +1916,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_beagle_peek_webp,
      "l": 0,
-     "t": 0,
+     "t": 51.49,
      "w": 100,
-     "h": 100
+     "h": 48.51
     }
    ]
   },
@@ -1994,18 +1986,18 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 450,
    "layers": [
     {
-     "f": a_beagle_vet_1_webp,
-     "l": 0,
-     "t": 0,
-     "w": 97.62,
-     "h": 100
-    },
-    {
-     "f": a_persian_vet_2_webp,
+     "f": a_persian_vet_doodle_webp,
      "l": 4.75,
      "t": 0.74,
      "w": 95.25,
      "h": 85
+    },
+    {
+     "f": a_beagle_vet_webp,
+     "l": 0,
+     "t": 31.7,
+     "w": 97.62,
+     "h": 68.3
     }
    ]
   },
@@ -2030,11 +2022,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 600,
     "layers": [
      {
-      "f": a_beagle_groom_1_webp,
+      "f": a_beagle_groom1_webp,
       "l": 0,
-      "t": 0,
+      "t": 39.06,
       "w": 100,
-      "h": 100
+      "h": 60.94
      }
     ]
    },
@@ -2044,10 +2036,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": -36,
     "layers": [
      {
-      "f": a_beagle_groom_2_webp,
-      "l": 0,
+      "f": a_beagle_groom2_webp,
+      "l": 10.06,
       "t": 0,
-      "w": 100,
+      "w": 79.89,
       "h": 100
      }
     ]
@@ -2058,11 +2050,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 1243,
     "layers": [
      {
-      "f": a_beagle_groom_3_webp,
+      "f": a_beagle_groom3_webp,
       "l": 0,
-      "t": 0,
+      "t": 49,
       "w": 100,
-      "h": 100
+      "h": 51
      }
     ]
    }
@@ -2074,9 +2066,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_beagle_health_webp,
-     "l": 0,
+     "l": 19.67,
      "t": 0,
-     "w": 100,
+     "w": 60.66,
      "h": 100
     }
    ]
@@ -2104,9 +2096,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_rottweiler_hero_webp,
-     "l": 0,
+     "l": 6.16,
      "t": 0,
-     "w": 100,
+     "w": 87.68,
      "h": 100
     }
    ]
@@ -2138,11 +2130,11 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 881,
    "layers": [
     {
-     "f": a_persian_veg_webp,
+     "f": a_rottweiler_veg_webp,
      "l": 0,
-     "t": 0,
+     "t": 8.88,
      "w": 100,
-     "h": 100
+     "h": 91.12
     }
    ]
   },
@@ -2212,9 +2204,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_rottweiler_peek_webp,
      "l": 0,
-     "t": 0,
+     "t": 25.62,
      "w": 100,
-     "h": 100
+     "h": 74.38
     }
    ]
   },
@@ -2282,17 +2274,17 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 330,
    "layers": [
     {
-     "f": a_persian_vet_2_webp,
+     "f": a_persian_vet_doodle_webp,
      "l": 19.78,
      "t": 0,
      "w": 66.07,
      "h": 92.15
     },
     {
-     "f": a_rottweiler_vet_2_webp,
-     "l": 0,
+     "f": a_rottweiler_vet_webp,
+     "l": 28.83,
      "t": 1.61,
-     "w": 100,
+     "w": 42.34,
      "h": 98.39
     }
    ]
@@ -2318,11 +2310,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 618,
     "layers": [
      {
-      "f": a_rottweiler_groom_1_webp,
+      "f": a_rottweiler_groom1_webp,
       "l": 0,
-      "t": 0,
+      "t": 43.86,
       "w": 100,
-      "h": 100
+      "h": 56.14
      }
     ]
    },
@@ -2332,10 +2324,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": -36,
     "layers": [
      {
-      "f": a_rottweiler_groom_2_webp,
-      "l": 0,
+      "f": a_rottweiler_groom2_webp,
+      "l": 20.38,
       "t": 0,
-      "w": 100,
+      "w": 59.24,
       "h": 100
      }
     ]
@@ -2346,10 +2338,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 1244,
     "layers": [
      {
-      "f": a_rottweiler_groom_3_webp,
-      "l": 0,
+      "f": a_rottweiler_groom3_webp,
+      "l": 13.7,
       "t": 0,
-      "w": 100,
+      "w": 72.6,
       "h": 100
      }
     ]
@@ -2362,9 +2354,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_rottweiler_health_webp,
-     "l": 0,
+     "l": 22.4,
      "t": 0,
-     "w": 100,
+     "w": 55.21,
      "h": 100
     }
    ]
@@ -2393,9 +2385,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_german_shepherd_hero_webp,
      "l": 0,
-     "t": 0,
+     "t": 17.4,
      "w": 100,
-     "h": 100
+     "h": 82.6
     }
    ]
   },
@@ -2426,11 +2418,11 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 881,
    "layers": [
     {
-     "f": a_persian_veg_webp,
+     "f": a_german_shepherd_veg_webp,
      "l": 0,
-     "t": 0,
+     "t": 8.88,
      "w": 100,
-     "h": 100
+     "h": 91.12
     }
    ]
   },
@@ -2500,9 +2492,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_german_shepherd_peek_webp,
      "l": 0,
-     "t": 0,
+     "t": 2.31,
      "w": 100,
-     "h": 100
+     "h": 97.69
     }
    ]
   },
@@ -2570,18 +2562,18 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 438,
    "layers": [
     {
-     "f": a_german_shepherd_vet_1_webp,
-     "l": 0,
-     "t": 0,
-     "w": 100,
-     "h": 100
-    },
-    {
-     "f": a_persian_vet_2_webp,
+     "f": a_persian_vet_doodle_webp,
      "l": 6.51,
      "t": 0.93,
      "w": 87.9,
      "h": 85
+    },
+    {
+     "f": a_german_shepherd_vet_webp,
+     "l": 21.66,
+     "t": 0,
+     "w": 56.69,
+     "h": 100
     }
    ]
   },
@@ -2606,11 +2598,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 591,
     "layers": [
      {
-      "f": a_german_shepherd_groom_1_webp,
+      "f": a_german_shepherd_groom1_webp,
       "l": 0,
-      "t": 0,
+      "t": 52.47,
       "w": 100,
-      "h": 100
+      "h": 47.53
      }
     ]
    },
@@ -2620,11 +2612,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 46,
     "layers": [
      {
-      "f": a_german_shepherd_groom_2_webp,
+      "f": a_german_shepherd_groom2_webp,
       "l": 0,
-      "t": 0,
+      "t": 42.49,
       "w": 100,
-      "h": 100
+      "h": 57.51
      }
     ]
    },
@@ -2634,10 +2626,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 1243,
     "layers": [
      {
-      "f": a_german_shepherd_groom_3_webp,
-      "l": 0,
+      "f": a_german_shepherd_groom3_webp,
+      "l": 2.92,
       "t": 0,
-      "w": 100,
+      "w": 94.17,
       "h": 100
      }
     ]
@@ -2650,9 +2642,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_german_shepherd_health_webp,
-     "l": 0,
+     "l": 7.82,
      "t": 0,
-     "w": 100,
+     "w": 84.36,
      "h": 100
     }
    ]
@@ -2680,9 +2672,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_indian_pariah_hero_webp,
-     "l": 0,
+     "l": 15.06,
      "t": 0,
-     "w": 100,
+     "w": 69.87,
      "h": 100
     }
    ]
@@ -2714,11 +2706,11 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 881,
    "layers": [
     {
-     "f": a_persian_veg_webp,
+     "f": a_indian_pariah_veg_webp,
      "l": 0,
-     "t": 0,
+     "t": 8.88,
      "w": 100,
-     "h": 100
+     "h": 91.12
     }
    ]
   },
@@ -2788,9 +2780,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_indian_pariah_peek_webp,
      "l": 0,
-     "t": 0,
+     "t": 5.19,
      "w": 100,
-     "h": 100
+     "h": 94.81
     }
    ]
   },
@@ -2858,18 +2850,18 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 474,
    "layers": [
     {
-     "f": a_indian_pariah_vet_1_webp,
-     "l": 7.69,
-     "t": 0,
-     "w": 84.62,
-     "h": 100
-    },
-    {
-     "f": a_persian_vet_2_webp,
+     "f": a_persian_vet_doodle_webp,
      "l": 0,
      "t": 2.41,
      "w": 100,
      "h": 85
+    },
+    {
+     "f": a_indian_pariah_vet_webp,
+     "l": 7.69,
+     "t": 21.65,
+     "w": 84.62,
+     "h": 78.35
     }
    ]
   },
@@ -2894,11 +2886,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 581,
     "layers": [
      {
-      "f": a_indian_pariah_groom_1_webp,
+      "f": a_indian_pariah_groom1_webp,
       "l": 0,
-      "t": 0,
+      "t": 28.65,
       "w": 100,
-      "h": 100
+      "h": 71.35
      }
     ]
    },
@@ -2908,10 +2900,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 11,
     "layers": [
      {
-      "f": a_indian_pariah_groom_2_webp,
-      "l": 0,
+      "f": a_indian_pariah_groom2_webp,
+      "l": 2.66,
       "t": 0,
-      "w": 100,
+      "w": 94.69,
       "h": 100
      }
     ]
@@ -2922,11 +2914,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 1243,
     "layers": [
      {
-      "f": a_indian_pariah_groom_3_webp,
+      "f": a_indian_pariah_groom3_webp,
       "l": 0,
-      "t": 0,
+      "t": 27.51,
       "w": 100,
-      "h": 100
+      "h": 72.49
      }
     ]
    }
@@ -2938,9 +2930,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_indian_pariah_health_webp,
-     "l": 0,
+     "l": 6.86,
      "t": 0,
-     "w": 100,
+     "w": 86.27,
      "h": 100
     }
    ]
@@ -2968,9 +2960,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_golden_retriever_hero_webp,
-     "l": 0,
+     "l": 12.53,
      "t": 0,
-     "w": 100,
+     "w": 74.94,
      "h": 100
     }
    ]
@@ -3002,11 +2994,11 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 881,
    "layers": [
     {
-     "f": a_persian_veg_webp,
+     "f": a_golden_retriever_veg_webp,
      "l": 0,
-     "t": 0,
+     "t": 8.88,
      "w": 100,
-     "h": 100
+     "h": 91.12
     }
    ]
   },
@@ -3076,9 +3068,9 @@ export const breedArt: Record<string, BreedArt> = {
     {
      "f": a_golden_retriever_peek_webp,
      "l": 0,
-     "t": 0,
+     "t": 29.1,
      "w": 100,
-     "h": 100
+     "h": 70.9
     }
    ]
   },
@@ -3146,18 +3138,18 @@ export const breedArt: Record<string, BreedArt> = {
    "x": 474,
    "layers": [
     {
-     "f": a_persian_vet_2_webp,
+     "f": a_persian_vet_doodle_webp,
      "l": 0,
      "t": 0,
      "w": 100,
      "h": 84.76
     },
     {
-     "f": a_golden_retriever_vet_2_webp,
+     "f": a_golden_retriever_vet_webp,
      "l": 4.37,
-     "t": 0.04,
+     "t": 11.63,
      "w": 91.48,
-     "h": 99.96
+     "h": 88.37
     }
    ]
   },
@@ -3182,10 +3174,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 413,
     "layers": [
      {
-      "f": a_golden_retriever_groom_1_webp,
-      "l": 0,
+      "f": a_golden_retriever_groom1_webp,
+      "l": 16.38,
       "t": 0,
-      "w": 100,
+      "w": 67.24,
       "h": 100
      }
     ]
@@ -3196,10 +3188,10 @@ export const breedArt: Record<string, BreedArt> = {
     "x": -47,
     "layers": [
      {
-      "f": a_golden_retriever_groom_2_webp,
-      "l": 0,
+      "f": a_golden_retriever_groom2_webp,
+      "l": 6.5,
       "t": 0,
-      "w": 100,
+      "w": 87,
       "h": 100
      }
     ]
@@ -3210,11 +3202,11 @@ export const breedArt: Record<string, BreedArt> = {
     "x": 1271,
     "layers": [
      {
-      "f": a_golden_retriever_groom_3_webp,
+      "f": a_golden_retriever_groom3_webp,
       "l": 0,
-      "t": 0,
+      "t": 52.57,
       "w": 100,
-      "h": 100
+      "h": 47.43
      }
     ]
    }
@@ -3226,9 +3218,9 @@ export const breedArt: Record<string, BreedArt> = {
    "layers": [
     {
      "f": a_golden_retriever_health_webp,
-     "l": 0,
+     "l": 30.94,
      "t": 0,
-     "w": 100,
+     "w": 38.13,
      "h": 100
     }
    ]
