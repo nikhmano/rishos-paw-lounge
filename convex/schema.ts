@@ -54,6 +54,9 @@ export default defineSchema({
     fbclid: v.optional(v.string()),
     bookedAt: v.optional(v.number()),
     updatedAt: v.number(),
+    /** Set by the team when they correct a lead: how it came, and when it came in. */
+    source: v.optional(v.string()),
+    cameAt: v.optional(v.number()),
     /** Set once the lead has been added to the Lounge as a guest. */
     petId: v.optional(v.id("pets")),
   })

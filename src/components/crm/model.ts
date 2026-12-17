@@ -21,7 +21,21 @@ export type Lead = {
   bookedAt?: number;
   updatedAt: number;
   petId?: string;
+  source?: string;
+  cameAt?: number;
 };
+
+/** When the lead came in: the time the team set, else when it was saved. */
+export const cameAt = (l: Lead) => l.cameAt ?? l._creationTime;
+
+/** How the lead came: what the team set, else the ad tags, else how it was added. */
+export function sourceOf(l: Lead) {
+  if (l.source) return l.source;
+  const utm = [l.utmSource, l.utmMedium].filter(Boolean).join(" / ");
+  if (utm) return utm;
+  if (l.page.startsWith("inbound: ")) return l.page.slice(9);
+  return "Website";
+}
 
 export type Pet = {
   _id: string;
@@ -62,6 +76,9 @@ export type Stay = {
 };
 
 /** Where a lead the team added by hand came from. */
+/** Every choice the Edit form offers for Source. */
+export const EDIT_SOURCES = ["Website", "Meta ad", "Phone call", "Walk-in", "WhatsApp", "Instagram", "Google", "Referral", "Other"];
+
 export const LEAD_SOURCES = ["Phone call", "Walk-in", "WhatsApp", "Instagram", "Google", "Referral", "Other"] as const;
 
 export type TaskMark = {

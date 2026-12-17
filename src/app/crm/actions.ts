@@ -102,6 +102,28 @@ export async function addLead(input: z.input<typeof inboundSchema>): Promise<Res
   return res.ok ? { ...res, duplicate } : res;
 }
 
+const editSchema = z.object({
+  parentName: z.string().trim().min(1, "Add the parent's name").max(80),
+  phone: z.string().trim().min(6, "Add a phone number").max(20),
+  email: z.string().trim().max(120),
+  petName: z.string().trim().min(1, "Add the pet's name").max(60),
+  petType: z.enum(["dog", "cat", "other"]),
+  source: z.string().trim().min(1, "Pick a source").max(60),
+  cameAt: z.number().int().positive(),
+  visitAt: z.number().int().positive().nullable(),
+  visitLabel: z.string().trim().max(80).optional(),
+});
+
+/** Correct anything on a lead. Kuldeep and Nikhilesh only. */
+export async function editLead(leadId: string, input: z.input<typeof editSchema>) {
+  const parsed = editSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the form." } satisfies Result;
+  return staffCall(
+    (secret) => convexServer().mutation(api.leads.edit, { secret, leadId: leadId as Id<"leads">, ...parsed.data }),
+    true,
+  );
+}
+
 export async function leadToGuest(leadId: string) {
   return staffCall((secret) => convexServer().mutation(api.leads.toPet, { secret, leadId: leadId as Id<"leads"> }), true);
 }

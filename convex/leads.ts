@@ -153,6 +153,38 @@ export const bookVisit = mutation({
   },
 });
 
+/** The team corrects a lead: anything they took down wrong, how it came, when it came in. */
+export const edit = mutation({
+  args: {
+    secret: v.string(),
+    leadId: v.id("leads"),
+    parentName: v.string(),
+    phone: v.string(),
+    email: v.string(),
+    petName: v.string(),
+    petType,
+    source: v.string(),
+    cameAt: v.number(),
+    visitAt: v.union(v.number(), v.null()),
+    visitLabel: v.optional(v.string()),
+  },
+  handler: async (ctx, { secret, leadId, visitAt, visitLabel, ...fields }) => {
+    assertServer(secret);
+    const lead = await ctx.db.get(leadId);
+    if (!lead) throw new ConvexError("Lead not found");
+    const now = Date.now();
+    await ctx.db.patch(leadId, {
+      ...fields,
+      ...(visitAt === null
+        ? { visitAt: undefined, visitLabel: undefined }
+        : visitAt !== lead.visitAt
+          ? { visitAt, visitLabel, bookedAt: lead.bookedAt ?? now }
+          : {}),
+      updatedAt: now,
+    });
+  },
+});
+
 export const list = query({
   args: { secret: v.string() },
   handler: async (ctx, { secret }) => {
