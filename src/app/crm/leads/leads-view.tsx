@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { hello, useMyName } from "@/components/crm/access";
 import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
@@ -290,7 +291,11 @@ function LeadPanel({ lead, onClose }: { lead: Lead | null; onClose: () => void }
                 if (!r.ok) toast.error(r.error);
               })
             }
-            className={lead.status === k ? "rounded-md ring-2 ring-navy/40" : "rounded-md opacity-70 hover:opacity-100"}
+            aria-pressed={lead.status === k}
+            className={cn(
+              "rounded-full outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-sun/60",
+              lead.status === k ? "opacity-100" : "opacity-40 hover:opacity-80",
+            )}
           >
             <Tag tone={v.tone}>{v.label}</Tag>
           </button>
@@ -304,7 +309,12 @@ function LeadPanel({ lead, onClose }: { lead: Lead | null; onClose: () => void }
           ["Parent", lead.parentName],
           ["Phone", lead.phone],
           ["Email", lead.email],
-          ["Visit", lead.visitLabel ?? (lead.visitAt ? fmtDateTime(lead.visitAt) : "")],
+          [
+            "Visit",
+            lead.visitAt || ["visit_booked", "visited", "stay_booked", "no_show"].includes(lead.status)
+              ? `Yes${lead.visitLabel || lead.visitAt ? ` · ${lead.visitLabel ?? fmtDateTime(lead.visitAt)}` : ""}`
+              : "No",
+          ],
           ["Came in", fmtDateTime(lead._creationTime)],
           ["Landing page", lead.page],
           ["Source", [lead.utmSource, lead.utmMedium].filter(Boolean).join(" / ") || "Direct"],
