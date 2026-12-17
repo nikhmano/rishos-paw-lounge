@@ -181,13 +181,8 @@ function ShellInner({
                 <span className="flex size-7 items-center justify-center rounded-md bg-sun text-[#14204f]">
                   <app.icon className="size-4" strokeWidth={2.2} aria-hidden />
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13.5px] leading-tight font-semibold">
-                    {app.name}
-                  </span>
-                  <span className="block truncate text-[11.5px] leading-tight text-(--a-muted-2)">
-                    Risho&apos;s Paw Lounge
-                  </span>
+                <span className="block min-w-0 flex-1 truncate text-[13.5px] leading-tight font-semibold">
+                  {app.name}
                 </span>
                 <ChevronsUpDown
                   className="size-3.5 text-(--a-faint) group-hover:text-(--a-ink-2)"

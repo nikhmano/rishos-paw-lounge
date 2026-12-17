@@ -88,7 +88,7 @@ async function Home() {
               month: "long",
               timeZone: "Asia/Kolkata",
             })}{" "}
-            · <Clock /> · Risho&apos;s Paw Lounge
+            · <Clock />
           </p>
         </div>
       </header>
@@ -127,7 +127,6 @@ async function Home() {
             icon={<CalendarCheck className="size-4" />}
             label={`Visits booked in ${monthName}`}
             value={visits}
-            target={45}
           />
         )}
       </div>
@@ -178,9 +177,7 @@ async function Home() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13.5px] font-semibold">{staff.name}</p>
-          <p className="text-[12px] text-(--a-muted-2)">
-            {staff.role ?? "Risho's Paw Lounge"}
-          </p>
+          {staff.role && <p className="text-[12px] text-(--a-muted-2)">{staff.role}</p>}
         </div>
         <SignOut />
       </footer>
@@ -193,15 +190,12 @@ function Tile({
   icon,
   label,
   value,
-  target,
 }: {
   href: string;
   icon: React.ReactNode;
   label: string;
   value: number;
-  target?: number;
 }) {
-  const pct = target ? Math.min(1, value / target) : 0;
   return (
     <Link
       href={href}
@@ -213,24 +207,9 @@ function Tile({
         </span>
         {label}
       </span>
-      <p className="mt-3 flex items-baseline gap-1.5">
-        <span className="text-[30px] leading-none font-semibold tracking-[-0.03em] tabular-nums">
-          {value}
-        </span>
-        {target && (
-          <span className="text-[13px] text-(--a-faint) tabular-nums">
-            / {target}
-          </span>
-        )}
+      <p className="mt-3 text-[30px] leading-none font-semibold tracking-[-0.03em] tabular-nums">
+        {value}
       </p>
-      {target && (
-        <span className="mt-3 block h-1 overflow-hidden rounded-full bg-(--a-line)">
-          <span
-            className="block h-full rounded-full bg-sun"
-            style={{ width: `${Math.max(2, pct * 100)}%` }}
-          />
-        </span>
-      )}
     </Link>
   );
 }
