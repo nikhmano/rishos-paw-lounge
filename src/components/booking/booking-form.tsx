@@ -369,7 +369,7 @@ export function BookingForm({ page = "home", id }: { page?: string; id?: string 
                   <div
                     role="radiogroup"
                     aria-labelledby="day-label"
-                    className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:-mx-8 sm:px-8"
+                    className="-mx-5 flex snap-x scroll-px-5 gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8"
                   >
                     {days.map((d) => (
                       <button
@@ -382,7 +382,7 @@ export function BookingForm({ page = "home", id }: { page?: string; id?: string 
                           setHour(null);
                         }}
                         className={cn(
-                          "flex min-w-[68px] snap-start flex-col items-center rounded-xl border px-2 py-2.5 transition-colors",
+                          "flex min-w-[68px] shrink-0 snap-start flex-col items-center rounded-xl border px-3 py-2.5 transition-colors",
                           date === d.iso ? "border-navy bg-navy text-white" : "border-line bg-cream text-ink hover:border-navy/40",
                         )}
                       >
