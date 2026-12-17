@@ -130,18 +130,9 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
   return (
     <section className="w-full rounded-2xl border border-(--a-line) bg-(--a-panel) p-5 sm:p-6" aria-labelledby="earned-title">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 id="earned-title" className="text-[13px] font-medium text-(--a-muted)">
+        <h2 id="earned-title" className="mr-auto text-[13px] font-medium text-(--a-muted)">
           Earned
         </h2>
-        <button
-          onClick={() => hiddenStore.set(!hidden)}
-          aria-pressed={!hidden}
-          aria-label={hidden ? "Show amounts" : "Hide amounts"}
-          title={hidden ? "Show amounts" : "Hide amounts"}
-          className="mr-auto flex size-7 items-center justify-center rounded-md text-(--a-muted-2) transition-colors hover:bg-(--a-hover) hover:text-(--a-ink)"
-        >
-          {hidden ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-        </button>
         <div className="flex flex-wrap gap-1 rounded-lg border border-(--a-line) bg-(--a-bg) p-0.5" role="group" aria-label="Period">
           {RANGES.map((r) => (
             <button
@@ -186,7 +177,18 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
 
       <div className="mt-4 flex flex-wrap items-end gap-x-8 gap-y-3">
         <div>
-          <p className="text-[40px] leading-none font-semibold tracking-[-0.03em] tabular-nums">{money(data.total)}</p>
+          <div className="flex items-center gap-2">
+            <p className="text-[40px] leading-none font-semibold tracking-[-0.03em] tabular-nums">{money(data.total)}</p>
+            <button
+              onClick={() => hiddenStore.set(!hidden)}
+              aria-pressed={!hidden}
+              aria-label={hidden ? "Show amounts" : "Hide amounts"}
+              title={hidden ? "Show amounts" : "Hide amounts"}
+              className="flex size-8 shrink-0 items-center justify-center rounded-md text-(--a-muted-2) transition-colors hover:bg-(--a-hover) hover:text-(--a-ink)"
+            >
+              {hidden ? <EyeOff className="size-[18px]" /> : <Eye className="size-[18px]" />}
+            </button>
+          </div>
           <p className="mt-2 flex items-center gap-1.5 text-[12.5px] text-(--a-muted-2)">
             {change === null ? (
               <>Nothing to compare with {prevName}</>
