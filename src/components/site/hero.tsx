@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import pool from "@/assets/photos/pool-and-lawn.webp";
 import vet from "@/assets/photos/vet-dr-poornima.webp";
-import pom from "@/assets/breeds/pomeranian.webp";
+import pom from "@/assets/photos/hero-pomeranian.webp";
 import { business } from "@/content/site";
 import { PawTrail } from "@/components/motion/paw-trail";
 
@@ -62,7 +62,7 @@ export function Hero() {
             fill
             quality={95}
             sizes="(min-width: 1024px) 184px, 136px"
-            className="rounded-full bg-white object-cover object-[50%_30%] ring-[3px] ring-sun transition-transform duration-300 group-hover:scale-[1.04]"
+            className="rounded-full bg-white object-cover object-center ring-[3px] ring-sun transition-transform duration-300 group-hover:scale-[1.04]"
           />
         </span>
         <span className="relative order-1 rounded-2xl rounded-br-md bg-white px-4 py-2.5 text-navy shadow-[0_12px_40px_rgb(0_0_0/0.35)] transition-transform duration-300 group-hover:-translate-y-0.5 lg:px-5 lg:py-3.5">
