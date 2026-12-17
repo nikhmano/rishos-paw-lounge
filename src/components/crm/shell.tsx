@@ -3,7 +3,7 @@
 import { NameScope } from "./access";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   CalendarRange,
   ChevronsUpDown,
@@ -53,6 +53,43 @@ function tabsFor(full: boolean) {
   ];
 }
 
+/**
+ * True while the person is scrolling down the screen, false once they scroll up or reach the top.
+ * Screens scroll inside their own boxes, so this listens to every scroll on the page; side panels
+ * and sideways rows (the filter chips) don't count.
+ */
+function useScrolledDown(path: string) {
+  const [down, setDown] = useState(false);
+  const [onPath, setOnPath] = useState(path);
+  if (path !== onPath) {
+    setOnPath(path);
+    setDown(false);
+  }
+  useEffect(() => {
+    const last = new WeakMap<EventTarget, number>();
+    // Shrinking the bar gives the screen more room, which can nudge a short list's scroll back
+    // up by itself; ignore "up" for a moment after shrinking so the bar doesn't bounce.
+    let shrunkAt = 0;
+    const onScroll = (e: Event) => {
+      const el = e.target === document ? document.scrollingElement : (e.target as Element | null);
+      if (!el || !(el instanceof Element) || el.closest("[role=dialog]")) return;
+      const y = el.scrollTop;
+      // A box seen for the first time started at the top.
+      const before = last.get(el) ?? 0;
+      last.set(el, y);
+      if (el.scrollHeight - el.clientHeight < 80) return;
+      if (y < 24) setDown(false);
+      else if (y - before > 6) {
+        shrunkAt = performance.now();
+        setDown(true);
+      } else if (before - y > 6 && performance.now() - shrunkAt > 450) setDown(false);
+    };
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => document.removeEventListener("scroll", onScroll, { capture: true });
+  }, []);
+  return down;
+}
+
 function BottomTabs({
   path,
   full,
@@ -63,11 +100,13 @@ function BottomTabs({
   className?: string;
 }) {
   const tabs = tabsFor(full);
+  const small = useScrolledDown(path);
   return (
     <nav
       aria-label="Screens"
+      data-small={small || undefined}
       className={cn(
-        "shrink-0 border-t border-(--a-line) bg-(--a-bg)/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl",
+        "group/tabs shrink-0 border-t border-(--a-line) bg-(--a-bg)/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl",
         className,
       )}
     >
@@ -81,7 +120,7 @@ function BottomTabs({
                 href={t.href}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
+                  "flex h-16 flex-col items-center justify-center text-[11px] font-medium transition-[height,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-small/tabs:h-10",
                   on ? "text-(--a-ink)" : "text-(--a-muted-2)",
                 )}
               >
@@ -97,7 +136,10 @@ function BottomTabs({
                     aria-hidden
                   />
                 </span>
-                {t.label}
+                {/* The label folds away while scrolling down, and returns on the way up. */}
+                <span className="grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-small/tabs:grid-rows-[0fr] group-data-small/tabs:opacity-0">
+                  <span className="min-h-0 overflow-hidden pt-1 leading-tight">{t.label}</span>
+                </span>
               </Link>
             </li>
           );
