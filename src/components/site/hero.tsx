@@ -10,7 +10,8 @@ import {
 } from "lucide-react";
 import pool from "@/assets/photos/pool-and-lawn.webp";
 import vet from "@/assets/photos/vet-dr-poornima.webp";
-import frenchie from "@/assets/photos/hero-frenchie.webp";
+// Free Unsplash licence: photo by Daniel J. Schwarz, unsplash.com/photos/XAfyShV-bAo
+import collie from "@/assets/photos/hero-collie.webp";
 import { business } from "@/content/site";
 import { PawTrail } from "@/components/motion/paw-trail";
 
@@ -44,7 +45,7 @@ export function Hero() {
       </div>
       <PawTrail targetId="top" />
 
-      {/* The lounge's own puppy invites parents to Know your pet (breed care guides), on the same frosted glass as the hero's other chips */}
+      {/* A collie with a bunch of flowers invites parents to Know your pet (breed care guides), on the same frosted glass as the hero's other chips */}
       <Link
         href="/know-your-pet"
         data-hero-in="2"
@@ -53,7 +54,7 @@ export function Hero() {
       >
         <span className="relative size-12 shrink-0 overflow-hidden rounded-full ring-2 ring-sun lg:size-14">
           <Image
-            src={frenchie}
+            src={collie}
             alt=""
             fill
             quality={95}
