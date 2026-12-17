@@ -61,10 +61,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
-        {/* Before first paint: mark the homepage for its motion layer. */}
+        {/* Before first paint: mark the homepage for its motion layer.
+            Also drops the comment and line breaks a host injects into <head> (Netlify's free plan
+            adds one); React would otherwise treat them as a hydration mismatch and re-render the page. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("m")}}catch(e){}`,
+            __html: `try{for(var n=document.head.firstChild;n;){var x=n.nextSibling;if(n.nodeType===8||(n.nodeType===3&&!n.data.trim()))n.remove();n=x}}catch(e){}try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("m")}}catch(e){}`,
           }}
         />
       </head>
