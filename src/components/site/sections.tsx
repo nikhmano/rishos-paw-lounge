@@ -99,7 +99,7 @@ export function People() {
       name: business.handler,
       photo: handler,
       role: "Senior pet handler",
-      body: "Looks after the guests through the day.",
+      body: "Looks after your fur babies throughout the day.",
       tag: "Care",
     },
     {
@@ -107,7 +107,7 @@ export function People() {
       name: business.petHandler,
       photo: suresh,
       role: "Pet handler",
-      body: "Looks after the guests through the day.",
+      body: "Looks after your fur babies throughout the day.",
       tag: "Care",
     },
   ];
