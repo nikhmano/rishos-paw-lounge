@@ -6,7 +6,7 @@ import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { MessageCircle, PawPrint, Phone } from "lucide-react";
+import { Check, MessageCircle, PawPrint, Phone, X } from "lucide-react";
 import { DataGrid, type Column } from "@/components/crm/data-grid";
 import { Facts, GhostButton, Panel, PrimaryButton, Tag, inputCls } from "@/components/crm/ui";
 import { IST, LEAD_STATUS, PET_TYPE, fmtDateTime, type Lead, waLink } from "@/components/crm/model";
@@ -311,9 +311,21 @@ function LeadPanel({ lead, onClose }: { lead: Lead | null; onClose: () => void }
           ["Email", lead.email],
           [
             "Visit",
-            lead.visitAt || ["visit_booked", "visited", "stay_booked", "no_show"].includes(lead.status)
-              ? `Yes${lead.visitLabel || lead.visitAt ? ` · ${lead.visitLabel ?? fmtDateTime(lead.visitAt)}` : ""}`
-              : "No",
+            lead.visitAt || ["visit_booked", "visited", "stay_booked", "no_show"].includes(lead.status) ? (
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[#1f9d55]">
+                  <Check className="size-3 text-white" strokeWidth={3.25} />
+                </span>
+                Yes{lead.visitLabel || lead.visitAt ? ` · ${lead.visitLabel ?? fmtDateTime(lead.visitAt)}` : ""}
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[#d64545]">
+                  <X className="size-3 text-white" strokeWidth={3.25} />
+                </span>
+                No
+              </span>
+            ),
           ],
           ["Came in", fmtDateTime(lead._creationTime)],
           ["Landing page", lead.page],
