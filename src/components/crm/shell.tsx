@@ -1,5 +1,6 @@
 "use client";
 
+import { NameScope } from "./access";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -240,7 +241,9 @@ function ShellInner({
 export function Shell(props: Parameters<typeof ShellInner>[0]) {
   return (
     <InstallGate frame={ROOT}>
-      <ShellInner {...props} />
+      <NameScope name={props.name ?? ""}>
+        <ShellInner {...props} />
+      </NameScope>
     </InstallGate>
   );
 }

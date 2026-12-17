@@ -112,4 +112,25 @@ export default defineSchema({
   })
     .index("by_pet", ["petId"])
     .index("by_at", ["at"]),
+
+  /**
+   * What the team did with a To do item. Items themselves are worked out from bookings,
+   * guests and leads; this only remembers ticks, deletions and who an item is assigned to.
+   * Ticked items sit in the archive for 24 hours, then the hourly clean-up deletes them.
+   */
+  taskMarks: defineTable({
+    key: v.string(),
+    done: v.optional(v.boolean()),
+    doneAt: v.optional(v.number()),
+    doneBy: v.optional(v.string()),
+    deleted: v.optional(v.boolean()),
+    assignedTo: v.optional(v.string()),
+    assignedBy: v.optional(v.string()),
+    // A ticked item keeps its words, so the archive can show it after the situation has changed.
+    title: v.optional(v.string()),
+    detail: v.optional(v.string()),
+    updatedAt: v.number(),
+  })
+    .index("by_key", ["key"])
+    .index("by_doneAt", ["doneAt"]),
 });

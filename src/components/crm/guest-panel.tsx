@@ -1,5 +1,6 @@
 "use client";
 
+import { hello, useMyName } from "@/components/crm/access";
 import { useFullAccess } from "./access";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -270,6 +271,7 @@ export function GuestPanel({
   onEdit: () => void;
   onBook: () => void;
 }) {
+  const me = useMyName();
   if (!pet) return null;
   const mine = stays.filter((s) => s.petId === pet._id).sort((a, b) => b.checkIn - a.checkIn);
   const live = mine.find((s) => s.status === "checked_in");
@@ -310,7 +312,7 @@ export function GuestPanel({
           <Phone className="size-3.5" /> Call {first}
         </a>
         <a
-          href={waLink(pet.phone, `Hi ${first}, this is Risho's Paw Lounge with an update on ${pet.name}.`)}
+          href={waLink(pet.phone, `${hello(me)} An update on ${pet.name}.`)}
           target="_blank"
           rel="noopener"
           className="inline-flex h-8 items-center gap-1.5 rounded-md border border-(--a-line) px-3 text-[13px] font-medium hover:bg-(--a-hover)"

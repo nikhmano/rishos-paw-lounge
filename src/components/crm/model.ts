@@ -61,6 +61,22 @@ export type Stay = {
   updatedAt: number;
 };
 
+/** Where a lead the team added by hand came from. */
+export const LEAD_SOURCES = ["Phone call", "Walk-in", "WhatsApp", "Instagram", "Google", "Referral", "Other"] as const;
+
+export type TaskMark = {
+  _id: string;
+  key: string;
+  done?: boolean;
+  doneAt?: number;
+  doneBy?: string;
+  deleted?: boolean;
+  assignedTo?: string;
+  assignedBy?: string;
+  title?: string;
+  detail?: string;
+};
+
 export type CareLog = {
   _id: string;
   petId: string;

@@ -47,6 +47,41 @@ export const saveDetails = mutation({
   },
 });
 
+/** A lead the team took down themselves: a call, a walk-in, a WhatsApp. Same phone as an open lead: returns that one. */
+export const addInbound = mutation({
+  args: {
+    secret: v.string(),
+    parentName: v.string(),
+    phone: v.string(),
+    email: v.optional(v.string()),
+    petName: v.string(),
+    petType,
+    source: v.string(),
+    visitAt: v.optional(v.number()),
+    visitLabel: v.optional(v.string()),
+    notes: v.optional(v.string()),
+  },
+  handler: async (ctx, { secret, email, source, visitAt, visitLabel, ...lead }) => {
+    assertServer(secret);
+    const now = Date.now();
+    const existing = await ctx.db
+      .query("leads")
+      .withIndex("by_phone", (q) => q.eq("phone", lead.phone))
+      .order("desc")
+      .first();
+    if (existing && now - existing._creationTime < 30 * DAY) return { leadId: existing._id, duplicate: true };
+    const leadId = await ctx.db.insert("leads", {
+      ...lead,
+      email: email ?? "",
+      page: `inbound: ${source}`,
+      status: visitAt ? "visit_booked" : "details",
+      ...(visitAt ? { visitAt, visitLabel, bookedAt: now } : {}),
+      updatedAt: now,
+    });
+    return { leadId, duplicate: false };
+  },
+});
+
 export const bookVisit = mutation({
   args: {
     secret: v.string(),

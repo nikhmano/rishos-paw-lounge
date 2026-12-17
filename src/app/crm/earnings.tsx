@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Eye, EyeOff } from "lucide-react";
 import { IST, istDayStart, rupees } from "@/components/crm/model";
 import { cn } from "@/lib/utils";
+import { RangePicker, prettyDay } from "./range-picker";
 
 type Paid = { amount: number; paidAt: number };
 type RangeId = "today" | "week" | "month" | "year" | "custom";
@@ -11,9 +12,9 @@ type RangeId = "today" | "week" | "month" | "year" | "custom";
 const DAY = 86_400_000;
 const RANGES: { id: RangeId; label: string }[] = [
   { id: "today", label: "Today" },
-  { id: "week", label: "This week" },
-  { id: "month", label: "This month" },
-  { id: "year", label: "This year" },
+  { id: "week", label: "Week" },
+  { id: "month", label: "Month" },
+  { id: "year", label: "Year" },
   { id: "custom", label: "Custom" },
 ];
 
@@ -93,6 +94,7 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
   const p = parts(now);
   const [from, setFrom] = useState(() => toInput(istDate(p.y, p.m)));
   const [to, setTo] = useState(() => toInput(now));
+  const [picking, setPicking] = useState(false);
 
   const data = useMemo(() => {
     const [start, end] = periodOf(range, now, from, to);
@@ -129,14 +131,14 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
         <h2 id="earned-title" className="mr-auto text-[13px] font-medium text-(--a-muted)">
           Earned
         </h2>
-        <div className="-mx-1 flex max-w-full gap-1 overflow-x-auto overscroll-x-contain rounded-lg border border-(--a-line) bg-(--a-bg) p-0.5 [scrollbar-width:none] @xl:mx-0" role="group" aria-label="Period">
+        <div className="flex w-full gap-0.5 rounded-lg border border-(--a-line) bg-(--a-bg) p-0.5 @xl:w-auto" role="group" aria-label="Period">
           {RANGES.map((r) => (
             <button
               key={r.id}
               aria-pressed={range === r.id}
-              onClick={() => setRange(r.id)}
+              onClick={() => (r.id === "custom" ? setPicking(true) : setRange(r.id))}
               className={cn(
-                "h-7 shrink-0 rounded-md px-2.5 text-[12.5px] font-medium whitespace-nowrap transition-colors",
+                "h-8 min-w-0 flex-1 rounded-md px-1.5 text-[12.5px] font-medium whitespace-nowrap transition-colors @xl:h-7 @xl:flex-none @xl:px-2.5",
                 range === r.id ? "bg-(--a-active) text-(--a-ink)" : "text-(--a-muted-2) hover:text-(--a-ink)",
               )}
             >
@@ -147,29 +149,28 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
       </div>
 
       {range === "custom" && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-[12.5px] text-(--a-muted-2)">
-          <label className="flex items-center gap-2">
-            From
-            <input
-              type="date"
-              value={from}
-              max={to}
-              onChange={(e) => e.target.value && setFrom(e.target.value)}
-              className="h-8 rounded-md border border-(--a-line) bg-(--a-bg) px-2 text-(--a-ink)"
-            />
-          </label>
-          <label className="flex items-center gap-2">
-            to
-            <input
-              type="date"
-              value={to}
-              min={from}
-              onChange={(e) => e.target.value && setTo(e.target.value)}
-              className="h-8 rounded-md border border-(--a-line) bg-(--a-bg) px-2 text-(--a-ink)"
-            />
-          </label>
-        </div>
+        <button
+          type="button"
+          onClick={() => setPicking(true)}
+          className="mt-3 inline-flex h-9 items-center rounded-lg border border-(--a-line) bg-(--a-bg) px-3 text-[13px] text-(--a-ink-2) tabular-nums hover:bg-(--a-hover)"
+        >
+          {prettyDay(from)}
+          {to !== from && ` – ${prettyDay(to)}`}
+        </button>
       )}
+      <RangePicker
+        open={picking}
+        from={range === "custom" ? from : undefined}
+        to={range === "custom" ? to : undefined}
+        today={toInput(now)}
+        onClose={() => setPicking(false)}
+        onPick={(a, b) => {
+          setFrom(a);
+          setTo(b);
+          setRange("custom");
+          setPicking(false);
+        }}
+      />
 
       <div className="mt-4 flex flex-wrap items-end gap-x-8 gap-y-3">
         <div>

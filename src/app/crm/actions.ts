@@ -7,6 +7,7 @@ import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { convexServer, leadsSecret } from "@/lib/server/convex";
 import { requireStaff } from "@/lib/server/staff";
+import { LEAD_SOURCES } from "@/components/crm/model";
 
 export type Result = { ok: true; id?: string } | { ok: false; error: string };
 
@@ -37,6 +38,32 @@ const clip = (max: number) =>
     .optional()
     .transform((s) => (s ? s : undefined));
 
+/* ---------------------------------------------------------------- to do */
+
+/** Tick, untick, assign or delete a To do item. Assigning and deleting are for Kuldeep and Nikhilesh. */
+export async function markTask(
+  key: string,
+  change: { done?: boolean; deleted?: boolean; assignedTo?: string | null; title?: string; detail?: string },
+) {
+  const staff = await requireStaff();
+  if (!staff) return { ok: false, error: "Please sign in again." } satisfies Result;
+  const full = change.deleted !== undefined || change.assignedTo !== undefined;
+  return staffCall(
+    (secret) =>
+      convexServer().mutation(api.tasks.mark, {
+        secret,
+        key: key.slice(0, 200),
+        by: staff.id,
+        done: change.done,
+        deleted: change.deleted,
+        assignedTo: change.assignedTo,
+        title: change.title?.slice(0, 200),
+        detail: change.detail?.slice(0, 300),
+      }),
+    full,
+  );
+}
+
 /* ---------------------------------------------------------------- leads */
 
 export async function updateLead(leadId: string, patch: { status?: string; notes?: string }) {
@@ -50,6 +77,31 @@ export async function updateLead(leadId: string, patch: { status?: string; notes
     }),
     true,
   );
+}
+
+const inboundSchema = z.object({
+  parentName: z.string().trim().min(1, "Add the parent's name").max(80),
+  phone: z.string().trim().min(6, "Add a phone number").max(20),
+  email: clip(120),
+  petName: z.string().trim().min(1, "Add the pet's name").max(60),
+  petType: z.enum(["dog", "cat", "other"]),
+  source: z.enum(LEAD_SOURCES),
+  visitAt: z.number().int().positive().optional(),
+  visitLabel: clip(80),
+  notes: clip(2000),
+});
+
+/** Add a lead that came in by call, walk-in or message. Kuldeep and Nikhilesh only. */
+export async function addLead(input: z.input<typeof inboundSchema>): Promise<Result & { duplicate?: boolean }> {
+  const parsed = inboundSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the form." };
+  let duplicate = false;
+  const res = await staffCall(async (secret) => {
+    const out = await convexServer().mutation(api.leads.addInbound, { secret, ...parsed.data });
+    duplicate = out.duplicate;
+    return out.leadId;
+  }, true);
+  return res.ok ? { ...res, duplicate } : res;
 }
 
 export async function leadToGuest(leadId: string) {

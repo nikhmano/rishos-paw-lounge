@@ -1,5 +1,6 @@
 "use client";
 
+import { hello, useMyName } from "@/components/crm/access";
 import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -13,8 +14,9 @@ import { PhoneList, SheetOrCards } from "@/components/crm/phone-list";
 
 const source = (l: Lead) => l.utmSource || "Direct";
 
-export function LeadsView({ leads, now, target }: { leads: Lead[]; now: number; target: number }) {
-  const [openId, setOpenId] = useState<string | null>(null);
+export function LeadsView({ leads, now, initialOpen }: { leads: Lead[]; now: number; initialOpen?: string }) {
+  const me = useMyName();
+  const [openId, setOpenId] = useState<string | null>(initialOpen ?? null);
   const [, start] = useTransition();
   const open = leads.find((l) => l._id === openId) ?? null;
 
@@ -120,19 +122,14 @@ export function LeadsView({ leads, now, target }: { leads: Lead[]; now: number; 
   const toCall = leads.filter((l) => l.status === "details").length;
   const upcoming = leads.filter((l) => l.status === "visit_booked" && (l.visitAt ?? 0) > now).length;
   const stays = leads.filter((l) => l.status === "stay_booked" && l.updatedAt >= monthStart).length;
-  const pct = Math.min(100, Math.round((counted / target) * 100));
 
   return (
     <>
-      <div className="grid shrink-0 grid-cols-2 border-b border-(--a-line) @5xl:grid-cols-4">
-        <Stat label={`${monthName}: visits booked`} value={`${counted} / ${target}`}>
-          <span className="mt-2 block h-1.5 w-full max-w-48 overflow-hidden rounded-full bg-(--a-active)">
-            <span className="block h-full rounded-full bg-navy" style={{ width: `${pct}%` }} />
-          </span>
-        </Stat>
+      <div className="grid shrink-0 grid-cols-4 border-b border-(--a-line)">
+        <Stat label="Visits booked" wide={`${monthName}: visits booked`} value={counted} />
         <Stat label="To call back" value={toCall} hint="Gave details, no slot yet" />
-        <Stat label="Visits coming up" value={upcoming} />
-        <Stat label={`Stays booked in ${monthName}`} value={stays} />
+        <Stat label="Coming up" wide="Visits coming up" value={upcoming} />
+        <Stat label="Stays" wide={`Stays booked in ${monthName}`} value={stays} />
       </div>
 
       <SheetOrCards
@@ -186,7 +183,7 @@ export function LeadsView({ leads, now, target }: { leads: Lead[]; now: number; 
                       <Phone className="size-4" /> Call
                     </a>
                     <a
-                      href={waLink(l.phone, `Hi ${l.parentName ?? ""}, this is Risho's Paw Lounge.`)}
+                      href={waLink(l.phone, hello(me))}
                       target="_blank"
                       rel="noreferrer"
                       className="flex h-11 items-center justify-center gap-2 rounded-xl border border-(--a-line) text-[14px] font-medium"
@@ -206,18 +203,22 @@ export function LeadsView({ leads, now, target }: { leads: Lead[]; now: number; 
   );
 }
 
-function Stat({ label, value, hint, children }: { label: string; value: React.ReactNode; hint?: string; children?: React.ReactNode }) {
+/** Short label on a phone, the full one on a laptop. */
+function Stat({ label, wide, value, hint }: { label: string; wide?: string; value: React.ReactNode; hint?: string }) {
   return (
-    <div className="border-r border-(--a-line) px-5 py-3.5 last:border-r-0 @max-5xl:even:border-r-0 @max-5xl:[&:nth-child(-n+2)]:border-b">
-      <p className="text-[12px] font-medium text-(--a-muted-2)">{label}</p>
-      <p className="mt-0.5 text-[22px] font-semibold tracking-[-0.01em] text-(--a-ink) tabular-nums">{value}</p>
-      {hint && <p className="text-[11.5px] text-(--a-faint)">{hint}</p>}
-      {children}
+    <div className="min-w-0 border-r border-(--a-line) px-3 py-2 last:border-r-0 @3xl:px-5 @3xl:py-3.5">
+      <p className="truncate text-[11px] font-medium text-(--a-muted-2) @3xl:text-[12px]">
+        <span className="@3xl:hidden">{label}</span>
+        <span className="hidden @3xl:inline">{wide ?? label}</span>
+      </p>
+      <p className="text-[17px] leading-tight font-semibold tracking-[-0.01em] text-(--a-ink) tabular-nums @3xl:mt-0.5 @3xl:text-[22px]">{value}</p>
+      {hint && <p className="hidden text-[11.5px] text-(--a-faint) @3xl:block">{hint}</p>}
     </div>
   );
 }
 
 function LeadPanel({ lead, onClose }: { lead: Lead | null; onClose: () => void }) {
+  const me = useMyName();
   const router = useRouter();
   const [notes, setNotes] = useState(lead?.notes ?? "");
   const [shownFor, setShownFor] = useState(lead?._id);
@@ -230,11 +231,10 @@ function LeadPanel({ lead, onClose }: { lead: Lead | null; onClose: () => void }
   }
   if (!lead) return null;
 
-  const first = lead.parentName.split(" ")[0];
   const message =
     lead.status === "details"
-      ? `Hi ${first}, this is Risho's Paw Lounge. You were booking a visit for ${lead.petName}. When would suit you to come by?`
-      : `Hi ${first}, this is Risho's Paw Lounge about ${lead.petName}'s visit${lead.visitLabel ? ` on ${lead.visitLabel}` : ""}.`;
+      ? `${hello(me)} You were booking a visit for ${lead.petName}. When would suit you to come by?`
+      : `${hello(me)} This is about ${lead.petName}'s visit${lead.visitLabel ? ` on ${lead.visitLabel}` : ""}.`;
 
   return (
     <Panel
