@@ -14,10 +14,11 @@ import poolPhoto from "@/assets/photos/pool.webp";
 import lawnPhoto from "@/assets/photos/park.webp";
 import { loadAdmin } from "@/lib/server/crm-data";
 import { initialsOf, memberById } from "@/components/crm/team";
-import { IST, istDayStart } from "@/components/crm/model";
+import { IST, fmtDate, fmtTime, istDayStart, vaccineState, type Lead, type Pet, type Stay } from "@/components/crm/model";
 import { Earnings } from "./earnings";
 import { SignOut } from "./sign-out";
 import { Clock } from "./clock";
+import { Tasks, type Task } from "./tasks";
 
 export const metadata: Metadata = {
   title: { absolute: "Home | Risho's Paw Lounge" },
@@ -70,6 +71,7 @@ async function Home() {
     timeZone: "Asia/Kolkata",
   });
   const me = memberById(staff.id);
+  const tasks = buildTasks({ leads, pets, stays, now, full: staff.full });
 
   return (
     <div className="mx-auto flex w-full max-w-[960px] flex-1 flex-col px-5 pt-10 pb-6 @xl:pt-14">
@@ -77,7 +79,7 @@ async function Home() {
         <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sun text-[#14204f]">
           <PawPrint className="size-5" strokeWidth={2.4} aria-hidden />
         </span>
-        <div>
+        <div className="min-w-0">
           <h1 className="text-[24px] leading-tight font-semibold tracking-[-0.02em] @xl:text-[28px]">
             {greeting(now)}, {staff.name}
           </h1>
@@ -91,6 +93,7 @@ async function Home() {
             · <Clock />
           </p>
         </div>
+        <Tasks tasks={tasks} />
       </header>
 
       {staff.full && (
@@ -267,4 +270,63 @@ function Choice({
       </div>
     </Link>
   );
+}
+
+/** What needs a person today, read straight from the bookings, guests and leads. Nothing invented. */
+function buildTasks({
+  leads,
+  pets,
+  stays,
+  now,
+  full,
+}: {
+  leads: Lead[];
+  pets: Pet[];
+  stays: Stay[];
+  now: number;
+  full: boolean;
+}): Task[] {
+  const today = istDayStart(now);
+  const tomorrow = today + 86_400_000;
+  const petById = new Map(pets.map((p) => [p._id, p]));
+  const name = (s: Stay) => petById.get(s.petId)?.name ?? "A guest";
+  const open = (s: Stay) => `/crm/guests?open=${s.petId}`;
+  const out: Task[] = [];
+
+  for (const s of stays) {
+    if (s.status === "booked" && s.checkIn < today)
+      out.push({ id: `late-in-${s._id}`, tone: "red", title: `${name(s)} has not checked in`, detail: `Was due ${fmtDate(s.checkIn)}`, href: open(s) });
+    else if (s.status === "booked" && s.checkIn < tomorrow)
+      out.push({ id: `in-${s._id}`, tone: "blue", title: `${name(s)} arrives today`, detail: `Check-in ${fmtTime(s.checkIn)}${s.suite ? ` · ${s.suite}` : ""}`, href: open(s) });
+    if (s.status === "checked_in" && s.checkOut < today)
+      out.push({ id: `late-out-${s._id}`, tone: "red", title: `${name(s)} is past the going-home date`, detail: `Was due ${fmtDate(s.checkOut)}`, href: open(s) });
+    else if (s.status === "checked_in" && s.checkOut < tomorrow)
+      out.push({ id: `out-${s._id}`, tone: "orange", title: `${name(s)} goes home today`, detail: `Check-out ${fmtTime(s.checkOut)}`, href: open(s) });
+  }
+
+  // Vaccines matter for every pet in the Lounge or arriving today.
+  const here = new Set(
+    stays.filter((s) => s.status === "checked_in" || (s.status === "booked" && s.checkIn < tomorrow)).map((s) => s.petId),
+  );
+  for (const id of here) {
+    const p = petById.get(id);
+    if (p && vaccineState(p.vaccinatedUntil, now) === "lapsed")
+      out.push({ id: `vax-${id}`, tone: "red", title: `${p.name}'s vaccines have run out`, detail: `Valid until ${fmtDate(new Date(`${p.vaccinatedUntil}T12:00:00+05:30`).getTime())}`, href: `/crm/guests?open=${id}` });
+  }
+
+  if (full) {
+    for (const l of leads) {
+      if (l.status === "visit_booked" && l.visitAt && l.visitAt >= today && l.visitAt < tomorrow)
+        out.push({ id: `visit-${l._id}`, tone: "sun", title: `${l.parentName} visits today with ${l.petName}`, detail: l.visitLabel ?? fmtTime(l.visitAt), href: "/crm/leads" });
+    }
+    const toCall = leads.filter((l) => l.status === "details");
+    if (toCall.length)
+      out.push({ id: "call-back", tone: "sun", title: `Call back ${toCall.length} ${toCall.length === 1 ? "parent" : "parents"}`, detail: "Left details but did not pick a visit slot", href: "/crm/leads" });
+    const unpaid = stays.filter((s) => s.status === "checked_out" && !s.paidAt);
+    if (unpaid.length)
+      out.push({ id: "unpaid", tone: "orange", title: `${unpaid.length} ${unpaid.length === 1 ? "stay is" : "stays are"} not marked paid`, detail: "Checked out, no payment recorded", href: "/crm/bookings" });
+  }
+
+  const rank: Record<string, number> = { red: 0, sun: 1, blue: 2, orange: 3 };
+  return out.sort((a, b) => (rank[a.tone] ?? 9) - (rank[b.tone] ?? 9));
 }
