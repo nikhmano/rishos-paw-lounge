@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Eye, EyeOff } from "lucide-react";
 import { IST, istDayStart, rupees } from "@/components/crm/model";
 import { cn } from "@/lib/utils";
@@ -83,26 +83,12 @@ function buckets(start: number, end: number): { start: number; end: number; labe
   return out;
 }
 
-/* Show or hide the money, remembered on this device (like a banking app). */
-const KEY = "rpl-admin-hide-money";
-const listeners = new Set<() => void>();
-const hiddenStore = {
-  get: () => localStorage.getItem(KEY) === "1",
-  set: (v: boolean) => {
-    localStorage.setItem(KEY, v ? "1" : "0");
-    listeners.forEach((l) => l());
-  },
-  subscribe: (l: () => void) => {
-    listeners.add(l);
-    return () => listeners.delete(l);
-  },
-};
+/* Money starts hidden on every visit; the eye shows it until the page is left. */
 const MASK = "₹ ••••";
 
 export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
   const [range, setRange] = useState<RangeId>("today");
-  // Hidden on the server render, so the amount never flashes before the saved choice is read.
-  const hidden = useSyncExternalStore(hiddenStore.subscribe, hiddenStore.get, () => true);
+  const [hidden, setHidden] = useState(true);
   const money = (n: number) => (hidden ? MASK : rupees(n));
   const p = parts(now);
   const [from, setFrom] = useState(() => toInput(istDate(p.y, p.m)));
@@ -190,7 +176,7 @@ export function Earnings({ paid, now }: { paid: Paid[]; now: number }) {
           <div className="flex items-center gap-2">
             <p className="text-[44px] leading-none font-semibold tracking-[-0.035em] @xl:text-[52px] tabular-nums">{money(data.total)}</p>
             <button
-              onClick={() => hiddenStore.set(!hidden)}
+              onClick={() => setHidden((h) => !h)}
               aria-pressed={!hidden}
               aria-label={hidden ? "Show amounts" : "Hide amounts"}
               title={hidden ? "Show amounts" : "Hide amounts"}

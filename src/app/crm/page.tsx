@@ -132,28 +132,33 @@ async function Home() {
         )}
       </div>
 
-      <p className="mt-10 mb-3 text-[13px] font-medium text-(--a-muted)">
-        Where do you want to work?
-      </p>
-      <div className={staff.full ? "grid gap-4 @xl:grid-cols-2" : "grid gap-4"}>
-        {staff.full && (
+      {/* The bottom tabs do this job on a phone; the cards are for the laptop. */}
+      <div className="hidden @3xl:block">
+        <p className="mt-10 mb-3 text-[13px] font-medium text-(--a-muted)">
+          Where do you want to work?
+        </p>
+        <div
+          className={staff.full ? "grid gap-4 @xl:grid-cols-2" : "grid gap-4"}
+        >
+          {staff.full && (
+            <Choice
+              href="/crm/leads"
+              photo={lawnPhoto}
+              icon={<Users className="size-5" />}
+              title="CRM"
+              body="Every lead from the website in one sheet. Call back, book visits, track where they came from."
+              stat={`${leads.length} lead${leads.length === 1 ? "" : "s"} · ${toCall} to call back`}
+            />
+          )}
           <Choice
-            href="/crm/leads"
-            photo={lawnPhoto}
-            icon={<Users className="size-5" />}
-            title="CRM"
-            body="Every lead from the website in one sheet. Call back, book visits, track where they came from."
-            stat={`${leads.length} lead${leads.length === 1 ? "" : "s"} · ${toCall} to call back`}
+            href="/crm/lounge"
+            photo={poolPhoto}
+            icon={<PawPrint className="size-5" />}
+            title="Pet management"
+            body={`The guests, their bookings and suites, check-in and check-out${staff.full ? ", payments" : ""} and the daily care log.`}
+            stat={`${pets.length} guest${pets.length === 1 ? "" : "s"} · ${inHouse} in the Lounge now`}
           />
-        )}
-        <Choice
-          href="/crm/lounge"
-          photo={poolPhoto}
-          icon={<PawPrint className="size-5" />}
-          title="Pet management"
-          body={`The guests, their bookings and suites, check-in and check-out${staff.full ? ", payments" : ""} and the daily care log.`}
-          stat={`${pets.length} guest${pets.length === 1 ? "" : "s"} · ${inHouse} in the Lounge now`}
-        />
+        </div>
       </div>
 
       {/* Who is signed in */}
