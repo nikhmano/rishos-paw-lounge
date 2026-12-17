@@ -15,6 +15,7 @@ import {
 import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";
 import { NotificationGate } from "./notification-gate";
+import { InstallGate } from "./install-gate";
 
 type App = {
   id: string;
@@ -122,7 +123,7 @@ const toaster = (
  * - Kuldeep and Nikhilesh: the same phone app on a phone; on a laptop, a sidebar and full sheets.
  * Screens size themselves by the frame's width (container queries), not the window's.
  */
-export function Shell({
+function ShellInner({
   children,
   full,
   signedIn,
@@ -237,5 +238,14 @@ export function Shell({
       </NotificationGate>
       {toaster}
     </div>
+  );
+}
+
+/** First the install check (the app only runs from the installed Paw Lounge), then the frame. */
+export function Shell(props: Parameters<typeof ShellInner>[0]) {
+  return (
+    <InstallGate frame={ROOT}>
+      <ShellInner {...props} />
+    </InstallGate>
   );
 }

@@ -225,7 +225,7 @@ export function NotificationGate({
   );
 }
 
-function Step({
+export function Step({
   n,
   icon,
   children,
