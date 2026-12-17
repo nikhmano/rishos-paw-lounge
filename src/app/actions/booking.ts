@@ -8,6 +8,7 @@ import type { Id } from "../../../convex/_generated/dataModel";
 import { convexServer, leadsSecret } from "@/lib/server/convex";
 import { fbcFromClickId, sendMetaEvent } from "@/lib/server/meta-capi";
 import { sendBookingEmails, sendThanksEmail } from "@/lib/server/email";
+import { sendToSheet } from "@/lib/server/sheet";
 import { isBookable, istToEpoch, visitLabel } from "@/lib/slots";
 
 const phoneRe = /^(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/;
@@ -87,6 +88,22 @@ export async function saveDetails(input: unknown): Promise<DetailsResult> {
       fbclid: a.fbclid,
     });
 
+    after(() =>
+      sendToSheet({
+        leadId,
+        stage: "Details left",
+        parentName: d.parentName,
+        phone,
+        email: d.email,
+        petName: d.petName,
+        petType: d.petType,
+        petWeight: d.petType === "dog" ? d.petWeight : undefined,
+        page: d.page,
+        source: [a.utm_source, a.utm_medium].filter(Boolean).join(" / ") || "Website",
+        campaign: a.utm_campaign,
+      }),
+    );
+
     // A thank-you email, once per parent (not again if they fill the form a second time).
     if (!duplicate) after(() => sendThanksEmail({ parentName: d.parentName, email: d.email, petName: d.petName }));
 
@@ -155,6 +172,7 @@ export async function bookVisit(input: unknown): Promise<BookResult> {
     const ctx = await requestContext();
     after(async () => {
       await Promise.allSettled([
+        sendToSheet({ leadId: b.leadId, stage: "Visit booked", visit: label }),
         sendMetaEvent({
           eventName: "Schedule",
           eventId: b.eventId,

@@ -59,7 +59,7 @@ keeps everyone out until notifications are allowed (iPhone: must be added to the
 
 ## Stack notes
 - Next.js 16: Cache Components are ON. Anything per-request (Date.now, auth, DB reads) must sit
-  under `<Suspense>` after `await connection()`. Middleware is `src/proxy.ts`.
+  under `<Suspense>` after `await connection()`. No middleware (Clerk was removed; the team signs in with the shared password).
 - Read `node_modules/next/dist/docs/` and `node_modules/convex/docs/` before using an API.
 - Tailwind v4 + shadcn (base-nova). Brand tokens in `src/app/globals.css`
   (navy #1c2c6b, sun #f6c11d, cream #faf6ee). Fonts: Fraunces (display), Figtree (body).
@@ -77,4 +77,4 @@ npm run dev
 - Real price list, logo files (SVG), founder's name, high-res photo originals.
 - Google Business Profile still shows "Closes 7 PM"; site says visits 24/7. Align them.
 - Meta Pixel ID + CAPI token, Resend key + verified domain, Clerk keys, production Convex.
-- Hosting: Cloudflare (OpenNext). Production domain rishospawlounge.pet; staging on ancientmode.com.
+- Hosting: Vercel (Cloudflare/OpenNext failed: Cache Components unsupported). Domain rishospawlounge.pet at GoDaddy. Live Convex: cool-fly-266 (prod), tame-salmon-999 (cloud dev).
