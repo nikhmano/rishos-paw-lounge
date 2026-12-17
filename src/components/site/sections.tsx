@@ -5,6 +5,7 @@ import kennel from "@/assets/photos/kennel-hall.webp";
 import vet from "@/assets/photos/vet-dr-poornima.webp";
 import randhir from "@/assets/photos/randhir-maney.webp";
 import handler from "@/assets/photos/senior-pet-handler.webp";
+import suresh from "@/assets/photos/pet-handler-suresh.webp";
 import pool from "@/assets/photos/pool-and-lawn.webp";
 import poolClose from "@/assets/photos/pool.webp";
 import park from "@/assets/photos/park.webp";
@@ -101,6 +102,14 @@ export function People() {
       body: "Looks after the guests through the day.",
       tag: "Care",
     },
+    {
+      icon: HeartHandshake,
+      name: business.petHandler,
+      photo: suresh,
+      role: "Pet handler",
+      body: "Looks after the guests through the day.",
+      tag: "Care",
+    },
   ];
   return (
     <section id="people" aria-labelledby="people-title" className="section on-photo lg:py-[clamp(3.5rem,9vh,8rem)]!">
@@ -140,12 +149,13 @@ export function People() {
           </ul>
         </div>
 
-        {/* The three of them, each in an arch */}
-        <div className="grid grid-cols-3 gap-3 sm:gap-5 lg:col-span-6">
+        {/* The four of them, each in an arch, two by two */}
+        <div className="mx-auto grid w-full max-w-[520px] grid-cols-2 gap-4 sm:gap-6 lg:col-span-6">
           {[
             { src: vet, name: business.vet, role: "In-house vet", alt: `${business.vet}, the in-house vet, smiling in scrubs with a stethoscope`, pos: "50% 30%", live: true },
             { src: randhir, name: business.behaviourist, role: "Dog psychologist", alt: `${business.behaviourist}, the dog psychologist, holding a white French bulldog puppy`, pos: "40% 35%", live: false },
             { src: handler, name: business.handler, role: "Senior pet handler", alt: `${business.handler}, the senior pet handler, in a Risho's Paw Lounge shirt holding a black puppy`, pos: "50% 30%", live: false },
+            { src: suresh, name: business.petHandler, role: "Pet handler", alt: `${business.petHandler}, a pet handler, in a cap and a Risho's Paw Lounge shirt`, pos: "50% 30%", live: false },
           ].map((m) => (
             <figure key={m.name} className="group relative">
               <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[20px] bg-navy shadow-[0_30px_60px_-30px_rgb(18_28_74/0.6)] ring-4 ring-cream">
@@ -153,7 +163,7 @@ export function People() {
                   src={m.src}
                   alt={m.alt}
                   fill
-                  sizes="(min-width: 1024px) 200px, 32vw"
+                  sizes="(min-width: 1024px) 250px, 45vw"
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.3,0.7,0.2,1)] group-hover:scale-[1.03]"
                   style={{ objectPosition: m.pos }}
                 />

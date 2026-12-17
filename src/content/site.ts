@@ -30,6 +30,7 @@ export const business = {
   vet: "Dr Poornima",
   behaviourist: "Randhir Maney",
   handler: "Kumar",
+  petHandler: "Suresh",
   nearbySocieties: [
     "Provident Sunworth City",
     "Provident Equinox",
@@ -207,6 +208,7 @@ export const aiAgentPrompt = [
   `In-house vet: ${business.vet}, on site 24/7`,
   `Dog psychologist / behaviourist: ${business.behaviourist}`,
   `Senior pet handler: ${business.handler}`,
+  `Pet handler: ${business.petHandler}`,
   "Visits: free, any hour, about fifteen minutes. Bringing the pet along is welcome.",
   "",
   "SERVICES",
