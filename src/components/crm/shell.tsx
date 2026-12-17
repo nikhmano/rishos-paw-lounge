@@ -11,12 +11,15 @@ import {
   PawPrint,
   Sun,
   Users,
+  UserPlus,
+  Contact,
   type LucideIcon,
 } from "lucide-react";
 import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";
 import { NotificationGate } from "./notification-gate";
 import { InstallGate } from "./install-gate";
+import { AddLead } from "@/app/crm/leads/add-lead";
 
 type App = {
   id: string;
@@ -44,12 +47,22 @@ const APPS: App[] = [
   },
 ];
 
-/** Bottom tabs on a phone: home, then every screen this person may open. */
-function tabsFor(full: boolean) {
+/**
+ * Bottom tabs on a phone. Today and Bookings live on Home; "Add lead" opens the form in place
+ * (Kuldeep and Nikhilesh only, as with the CRM).
+ */
+type TabItem = { href: string; label: string; icon: LucideIcon; addLead?: boolean };
+function tabsFor(full: boolean): TabItem[] {
   return [
     { href: "/crm", label: "Home", icon: House },
-    ...(full ? APPS[0].items : []),
-    ...APPS[1].items,
+    ...(full
+      ? [
+          { href: "/crm/leads", label: "Leads", icon: Users },
+          { href: "#add-lead", label: "Add lead", icon: UserPlus, addLead: true },
+        ]
+      : []),
+    { href: "/crm/guests", label: "Guests", icon: PawPrint },
+    { href: "/crm/people", label: "People", icon: Contact },
   ];
 }
 
@@ -113,34 +126,42 @@ function BottomTabs({
       <ul className="flex">
         {tabs.map((t) => {
           const on =
-            t.href === "/crm" ? path === "/crm" : path.startsWith(t.href);
-          return (
-            <li key={t.href} className="flex-1">
-              <Link
-                href={t.href}
-                aria-current={on ? "page" : undefined}
+            !t.addLead && (t.href === "/crm" ? path === "/crm" : path.startsWith(t.href));
+          const cls = cn(
+            "flex h-16 w-full flex-col items-center justify-center text-[11px] font-medium transition-[height,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-small/tabs:h-10",
+            on ? "text-(--a-ink)" : "text-(--a-muted-2)",
+          );
+          const inner = (
+            <>
+              <span
                 className={cn(
-                  "flex h-16 flex-col items-center justify-center text-[11px] font-medium transition-[height,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-small/tabs:h-10",
-                  on ? "text-(--a-ink)" : "text-(--a-muted-2)",
+                  "flex h-7 w-12 items-center justify-center rounded-full transition-colors",
+                  on && "bg-sun/15 text-sun",
                 )}
               >
-                <span
-                  className={cn(
-                    "flex h-7 w-12 items-center justify-center rounded-full transition-colors",
-                    on && "bg-sun/15 text-sun",
+                <t.icon className="size-[19px]" strokeWidth={on ? 2.2 : 1.8} aria-hidden />
+              </span>
+              {/* The label folds away while scrolling down, and returns on the way up. */}
+              <span className="grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-small/tabs:grid-rows-[0fr] group-data-small/tabs:opacity-0">
+                <span className="min-h-0 overflow-hidden pt-1 leading-tight">{t.label}</span>
+              </span>
+            </>
+          );
+          return (
+            <li key={t.href} className="flex-1">
+              {t.addLead ? (
+                <AddLead
+                  trigger={(open) => (
+                    <button type="button" onClick={open} className={cls}>
+                      {inner}
+                    </button>
                   )}
-                >
-                  <t.icon
-                    className="size-[19px]"
-                    strokeWidth={on ? 2.2 : 1.8}
-                    aria-hidden
-                  />
-                </span>
-                {/* The label folds away while scrolling down, and returns on the way up. */}
-                <span className="grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-small/tabs:grid-rows-[0fr] group-data-small/tabs:opacity-0">
-                  <span className="min-h-0 overflow-hidden pt-1 leading-tight">{t.label}</span>
-                </span>
-              </Link>
+                />
+              ) : (
+                <Link href={t.href} aria-current={on ? "page" : undefined} className={cls}>
+                  {inner}
+                </Link>
+              )}
             </li>
           );
         })}

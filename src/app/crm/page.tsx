@@ -5,8 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   CalendarCheck,
-  LogIn,
-  LogOut as Leaving,
   PawPrint,
   Users,
 } from "lucide-react";
@@ -14,11 +12,13 @@ import poolPhoto from "@/assets/photos/pool.webp";
 import lawnPhoto from "@/assets/photos/park.webp";
 import { loadAdmin } from "@/lib/server/crm-data";
 import { initialsOf, memberById } from "@/components/crm/team";
-import { IST, istDayStart, type TaskMark } from "@/components/crm/model";
+import { IST, type TaskMark } from "@/components/crm/model";
 import { Earnings } from "./earnings";
 import { SignOut } from "./sign-out";
 import { Clock } from "./clock";
 import { Tasks, type Task } from "./tasks";
+import { HomeBoards } from "./home-boards";
+import { AccessScope } from "@/components/crm/access";
 
 export const metadata: Metadata = {
   title: { absolute: "Home | Risho's Paw Lounge" },
@@ -46,20 +46,12 @@ function greeting(now: number) {
 }
 
 async function Home() {
-  const { staff, leads, marks, pets, stays, now } = await loadAdmin();
+  const { staff, leads, marks, pets, stays, logs, now } = await loadAdmin();
   const paid = stays
     .filter((s) => s.paidAt && s.amount && s.status !== "cancelled")
     .map((s) => ({ amount: s.amount!, paidAt: s.paidAt! }));
   const toCall = leads.filter((l) => l.status === "details").length;
   const inHouse = stays.filter((s) => s.status === "checked_in").length;
-  const today = istDayStart(now);
-  const isToday = (t: number) => t >= today && t < today + 86_400_000;
-  const arriving = stays.filter(
-    (s) => s.status === "booked" && isToday(s.checkIn),
-  ).length;
-  const leaving = stays.filter(
-    (s) => s.status === "checked_in" && isToday(s.checkOut),
-  ).length;
   const month = new Date(now + IST);
   const monthStart =
     Date.UTC(month.getUTCFullYear(), month.getUTCMonth(), 1) - IST;
@@ -108,37 +100,27 @@ async function Home() {
         </div>
       )}
 
-      {/* Today at a glance */}
-      <div
-        className={`grid gap-3 ${staff.full ? "mt-4 grid-cols-2 @5xl:grid-cols-4" : "mt-8 grid-cols-3"}`}
-      >
-        <Tile
-          href="/crm/lounge"
-          icon={<PawPrint className="size-4" />}
-          label="In the Lounge now"
-          value={inHouse}
-        />
-        <Tile
-          href="/crm/lounge"
-          icon={<LogIn className="size-4" />}
-          label="Arriving today"
-          value={arriving}
-        />
-        <Tile
-          href="/crm/lounge"
-          icon={<Leaving className="size-4" />}
-          label="Going home today"
-          value={leaving}
-        />
-        {staff.full && (
+      {staff.full && (
+        <div className="mt-4 grid grid-cols-2 gap-3">
           <Tile
             href="/crm/leads"
             icon={<CalendarCheck className="size-4" />}
             label={`Visits booked in ${monthName}`}
             value={visits}
           />
-        )}
-      </div>
+          <Tile
+            href="/crm/leads"
+            icon={<Users className="size-4" />}
+            label="To call back"
+            value={toCall}
+          />
+        </div>
+      )}
+
+      {/* Today and Bookings live here; their own screens stay for the laptop sidebar. */}
+      <AccessScope full={staff.full}>
+        <HomeBoards pets={pets} stays={stays} logs={logs} now={now} />
+      </AccessScope>
 
       {/* The bottom tabs do this job on a phone; the cards are for the laptop. */}
       <div className="hidden @3xl:block">

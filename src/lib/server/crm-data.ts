@@ -55,6 +55,7 @@ export async function loadAdmin() {
     marks: marks as unknown as TaskMark[],
     pets: lounge.pets as unknown as Pet[],
     stays: forStaff(lounge.stays as unknown as Stay[], staff.full),
+    logs: lounge.logs as unknown as CareLog[],
     now: Date.now(),
   };
 }
