@@ -9,6 +9,7 @@ import { convexServer, leadsSecret } from "@/lib/server/convex";
 import { fbcFromClickId, sendMetaEvent } from "@/lib/server/meta-capi";
 import { sendBookingEmails, sendThanksEmail } from "@/lib/server/email";
 import { sendToSheet } from "@/lib/server/sheet";
+import { sendToCrm } from "@/lib/server/crm";
 import { isBookable, istToEpoch, visitLabel } from "@/lib/slots";
 
 const phoneRe = /^(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/;
@@ -104,6 +105,22 @@ export async function saveDetails(input: unknown): Promise<DetailsResult> {
       }),
     );
 
+    after(() =>
+      sendToCrm({
+        leadId,
+        parentName: d.parentName,
+        phone,
+        email: d.email,
+        petName: d.petName,
+        petType: d.petType,
+        petWeight: d.petType === "dog" ? d.petWeight : undefined,
+        page: d.page,
+        utmSource: a.utm_source,
+        utmMedium: a.utm_medium,
+        utmCampaign: a.utm_campaign,
+      }),
+    );
+
     // A thank-you email, once per parent (not again if they fill the form a second time).
     if (!duplicate) after(() => sendThanksEmail({ parentName: d.parentName, email: d.email, petName: d.petName }));
 
@@ -173,6 +190,17 @@ export async function bookVisit(input: unknown): Promise<BookResult> {
     after(async () => {
       await Promise.allSettled([
         sendToSheet({ leadId: b.leadId, stage: "Visit booked", visit: label }),
+        sendToCrm({
+          leadId: b.leadId,
+          parentName: lead.parentName,
+          phone: lead.phone,
+          email: lead.email,
+          petName: lead.petName,
+          petType: lead.petType,
+          petWeight: lead.petWeight,
+          visitDate: b.date,
+          visitTime: `${String(b.hour).padStart(2, "0")}:00`,
+        }),
         sendMetaEvent({
           eventName: "Schedule",
           eventId: b.eventId,
