@@ -31,6 +31,12 @@ export default function Privacy() {
           dogs a rough weight. We also note which advert or link brought you to the site (for example a campaign
           name), and the visit time you choose.
         </p>
+        <p>
+          When you answer Kuldeep&apos;s questions on the home page: your name and mobile number, your pet&apos;s name,
+          type, breed and weight, your dates, and anything we should know for the stay, such as medicines or vaccines
+          due. If you type a question, it goes to Anthropic, whose Claude AI writes the answer. We keep your last
+          question with your details so our team can follow up.
+        </p>
         <h2>Why we use it</h2>
         <p>
           To confirm and arrange your visit, send you our price list, answer your questions on WhatsApp or by phone,
@@ -46,7 +52,8 @@ export default function Privacy() {
         <h2>Who handles it for us</h2>
         <p>
           Our booking records are stored with Convex, confirmation emails are sent through Resend, and the site is
-          hosted on Cloudflare. They process the data only to provide those services to us.
+          hosted on Vercel. They process the data only
+          to provide those services to us.
         </p>
         <h2>How long we keep it</h2>
         <p>

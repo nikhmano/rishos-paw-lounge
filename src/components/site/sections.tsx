@@ -12,6 +12,8 @@ import park from "@/assets/photos/park.webp";
 import agility from "@/assets/photos/agility-area.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
 import { PhotoLine, type HungPhoto } from "@/components/site/photo-line";
+import { SantaCap } from "@/components/festive/santa-cap";
+import { season } from "@/content/season";
 import { business, reviews } from "@/content/site";
 
 /* ---------- The place ---------- */
@@ -152,10 +154,10 @@ export function People() {
         {/* The four of them, each in an arch, two by two */}
         <div className="mx-auto grid w-full max-w-[520px] grid-cols-2 gap-4 sm:gap-6 lg:col-span-6">
           {[
-            { src: vet, name: business.vet, role: "In-house vet", alt: `${business.vet}, the in-house vet, smiling in scrubs with a stethoscope`, pos: "50% 30%", live: true },
-            { src: randhir, name: business.behaviourist, role: "Dog psychologist", alt: `${business.behaviourist}, the dog psychologist, holding a white French bulldog puppy`, pos: "40% 35%", live: false },
-            { src: handler, name: business.handler, role: "Senior pet handler", alt: `${business.handler}, the senior pet handler, in a Risho's Paw Lounge shirt holding a black puppy`, pos: "50% 30%", live: false },
-            { src: suresh, name: business.petHandler, role: "Pet handler", alt: `${business.petHandler}, a pet handler, in a cap and a Risho's Paw Lounge shirt`, pos: "50% 30%", live: false },
+            { src: vet, name: business.vet, role: "In-house vet", alt: `${business.vet}, the in-house vet, smiling in scrubs with a stethoscope`, pos: "50% 30%", live: true, cap: { x: 53, y: 19.5, w: 32, tilt: 3 } },
+            { src: randhir, name: business.behaviourist, role: "Dog psychologist", alt: `${business.behaviourist}, the dog psychologist, holding a white French bulldog puppy`, pos: "40% 35%", live: false, cap: { x: 54.8, y: 11, w: 35, tilt: 2 } },
+            { src: handler, name: business.handler, role: "Senior pet handler", alt: `${business.handler}, the senior pet handler, in a Risho's Paw Lounge shirt holding a black puppy`, pos: "50% 30%", live: false, cap: { x: 51.5, y: 19, w: 31, tilt: -2, flip: true } },
+            { src: suresh, name: business.petHandler, role: "Pet handler", alt: `${business.petHandler}, a pet handler, in a cap and a Risho's Paw Lounge shirt`, pos: "50% 30%", live: false, cap: { x: 52, y: 30, w: 35, tilt: 5 } },
           ].map((m) => (
             <figure key={m.name} className="group relative">
               <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[20px] bg-navy shadow-[0_30px_60px_-30px_rgb(18_28_74/0.6)] ring-4 ring-cream">
@@ -177,6 +179,12 @@ export function People() {
                   </span>
                 )}
               </div>
+              {/* Outside the arch's crop, so a tall cap can rise past the frame; grows with the photo on hover. */}
+              {season.on && (
+                <div className="pointer-events-none absolute inset-x-0 top-0 aspect-[3/4] transition-transform duration-700 ease-[cubic-bezier(0.3,0.7,0.2,1)] group-hover:scale-[1.03]">
+                  <SantaCap id={m.name.replace(/\W/g, "")} fit={m.cap} />
+                </div>
+              )}
               <figcaption className="mt-3 px-0.5 sm:mt-4">
                 <span className="block font-display text-[clamp(0.9rem,1.4vw,1.15rem)] leading-tight font-medium text-navy-deep">{m.name}</span>
                 <span className="mt-0.5 block text-[12px] text-muted-ink sm:text-[13px]">{m.role}</span>

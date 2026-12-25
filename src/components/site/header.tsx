@@ -12,20 +12,21 @@ const links = [
   { href: "#safety", label: "Safety" },
   { href: "#reviews", label: "Reviews" },
   { href: "/know-your-pet", label: "Know your pet" },
-  { href: "#ask-ai", label: "Questions" },
+  { href: "#book", label: "Ask Kuldeep" },
 ];
 
 /** What the island says while you're inside each section. */
 const sectionLabels: Record<string, string> = {
+  nights: "Your nights away",
   why: "Why switch",
   "the-place": "The place",
   services: "Services",
   "a-day-here": "A day here",
   people: "The people",
+  "new-year": "New Year's Eve",
   safety: "Safety",
   reviews: "Reviews",
-  book: "Book a visit",
-  "ask-ai": "Questions",
+  book: "Ask Kuldeep",
   "find-us": "Find us",
 };
 

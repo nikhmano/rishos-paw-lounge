@@ -16,7 +16,7 @@ export function GET() {
 - Area served: Kengeri, Doddabele, RR Nagar, Mysore Road and west Bengaluru; close to ${business.nearbySocieties.join(", ")}.
 - Pets accepted: dogs and cats (cats stay in a separate indoor lounge).
 - No cages for play: dogs spend the day on the lawn, play yard and pool, and sleep in individual suites.
-- Prices: depend on pet size, length of stay and care needed; the price list is emailed after booking a free visit.
+- Prices: depend on pet size, length of stay and care needed; the team sends the exact price once you share your pet's details.
 - Website: ${business.url}
 - Instagram: ${business.instagram}
 

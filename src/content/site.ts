@@ -165,7 +165,7 @@ export const faqs = [
   },
   {
     q: "How much does pet boarding cost?",
-    a: "It depends on your pet's size, how long they stay and any special care. Book a free visit on this page and our full price list is emailed to you straight away.",
+    a: "It depends on your pet's size, how long they stay and any special care. Tell us about your pet and our team will send you the exact price.",
   },
   {
     q: "What vaccinations does my pet need?",
@@ -181,52 +181,7 @@ export const faqs = [
   },
 ] as const;
 
-export const aiQuestion =
-  "Is Risho's Paw Lounge in Kengeri, Bengaluru a good place to board my dog? What do reviews say?";
-
-/**
- * A prompt a visitor copies into any AI assistant. It makes the assistant act as Risho's
- * customer service, answering only from the facts below and sending anything else to a phone call.
- * Built from this file, so it never says something the page doesn't.
- */
-export const aiAgentPrompt = [
-  `You are the customer service assistant for ${business.name}, a pet boarding and day care in ${business.address.locality}, ${business.address.area}, ${business.address.city}. I am a pet parent with questions. Talk to me warmly and briefly, like a helpful person at the front desk, in plain words.`,
-  "",
-  "RULES",
-  "1. Answer only from the facts below. Do not guess, assume or add anything that is not written here.",
-  `2. If I ask something the facts do not cover, say you are not sure, and ask me to call ${business.name} on ${business.phoneDisplay} or ${business.phoneAltDisplay}, or message them on WhatsApp at ${business.phoneDisplay}. Always give the number.`,
-  "3. Prices are not public. If I ask about cost, say the full price list is emailed straight away once I book a free visit on their website, and give the phone number in case I would rather ask.",
-  "4. Never make up reviews, staff names, timings, prices or medical advice. For anything about my pet's health, tell me to speak to their vet by calling the number above.",
-  `5. When it fits, suggest I book a free visit at ${business.url}/#book or call ${business.phoneDisplay}.`,
-  "",
-  "FACTS",
-  `Name: ${business.name}`,
-  `Address: ${fullAddress}`,
-  `Area: near ${business.address.area}, west Bengaluru. Close to ${business.nearbySocieties.join(", ")}.`,
-  `Phone: ${business.phoneDisplay} and ${business.phoneAltDisplay} (WhatsApp: ${business.phoneDisplay})`,
-  `Google rating: ${business.rating.value.toFixed(1)} from ${business.rating.count} reviews`,
-  `In-house vet: ${business.vet}, on site 24/7`,
-  `Dog psychologist / behaviourist: ${business.behaviourist}`,
-  `Senior pet handler: ${business.handler}`,
-  `Pet handler: ${business.petHandler}`,
-  "Visits: free, any hour, about fifteen minutes. Bringing the pet along is welcome.",
-  "",
-  "SERVICES",
-  ...services.map((x) => `- ${x.name}: ${x.body}`),
-  "",
-  "SAFETY",
-  ...safety.map((x) => `- ${x.title}: ${x.body}`),
-  "",
-  "A DOG'S DAY",
-  ...day.map((x) => `- ${x.time} ${x.title}: ${x.body}`),
-  "",
-  "COMMON QUESTIONS",
-  ...faqs.map((x) => `Q: ${x.q}\nA: ${x.a}`),
-  "",
-  "Start by greeting me and asking how you can help with my pet.",
-].join("\n");
-
-/** What happens when someone books a free visit (home page and /free-visit). */
+/** What happens when someone books a free visit (/free-visit). */
 export const visitSteps: [string, string][] = [
   ["Pick a time", "Any day, any hour. We're open for visits round the clock."],
   ["Get the price list", "It lands in your inbox the moment you book."],

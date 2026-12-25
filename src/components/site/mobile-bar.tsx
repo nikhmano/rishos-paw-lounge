@@ -6,11 +6,11 @@ import { MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-/** Phone-only action bar: appears after the hero, steps aside while the form is on screen. */
+/** Phone-only action bar: appears after the hero, steps aside while the form (or the chat's section) is on screen. */
 export function MobileBar() {
   const [show, setShow] = useState(false);
   const pathname = usePathname();
-  const home = pathname === "/" || pathname === "/free-visit";
+  const formHere = pathname === "/free-visit";
 
   useEffect(() => {
     const hero = document.getElementById("top");
@@ -38,21 +38,28 @@ export function MobileBar() {
         show ? "translate-y-0" : "translate-y-full",
       )}
     >
-      <div className="flex gap-2">
-        <a href={home ? "#book" : "/#book"} tabIndex={show ? 0 : -1} className="btn btn-sun flex-1">
-          Book a free visit
+      {pathname === "/" ? (
+        <a href="#book" data-ask="menu" tabIndex={show ? 0 : -1} className="btn btn-sun w-full">
+          <MessageCircle className="size-[18px]" aria-hidden />
+          Chat with Kuldeep
         </a>
-        <a
-          href={whatsappLink("Hi! I'd like to know more about boarding at Risho's.")}
-          target="_blank"
-          rel="noopener"
-          tabIndex={show ? 0 : -1}
-          aria-label="Message us on WhatsApp"
-          className="btn btn-navy w-12 px-0"
-        >
-          <MessageCircle className="size-5" aria-hidden />
-        </a>
-      </div>
+      ) : (
+        <div className="flex gap-2">
+          <a href={formHere ? "#book" : "/#book"} tabIndex={show ? 0 : -1} className="btn btn-sun flex-1">
+            Book a free visit
+          </a>
+          <a
+            href={whatsappLink("Hi! I'd like to know more about boarding at Risho's.")}
+            target="_blank"
+            rel="noopener"
+            tabIndex={show ? 0 : -1}
+            aria-label="Message us on WhatsApp"
+            className="btn btn-navy w-12 px-0"
+          >
+            <MessageCircle className="size-5" aria-hidden />
+          </a>
+        </div>
+      )}
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { CALL_WITHIN, callBack, notify, visitBooked } from "./tasks";
 import { internal } from "./_generated/api";
 
 const DAY = 24 * 60 * 60 * 1000;
+const CHAT_NOTE = "Chat with Kuldeep: ";
 
 export const saveDetails = mutation({
   args: {
@@ -51,6 +52,71 @@ export const saveDetails = mutation({
       leadId,
     });
     return { leadId, duplicate: false };
+  },
+});
+
+/**
+ * A lead from Kuldeep, the website's guided chat. Called again when a visit is added or changed.
+ * If the parent already has a lead from the form or the team, only the chat's note is added to it.
+ */
+export const fromChat = mutation({
+  args: {
+    secret: v.string(),
+    phone: v.string(),
+    parentName: v.optional(v.string()),
+    petName: v.optional(v.string()),
+    petType: v.optional(petType),
+    petWeight: v.optional(v.string()),
+    note: v.string(),
+    utmSource: v.optional(v.string()),
+    utmMedium: v.optional(v.string()),
+    utmCampaign: v.optional(v.string()),
+    utmContent: v.optional(v.string()),
+    utmTerm: v.optional(v.string()),
+    fbclid: v.optional(v.string()),
+  },
+  handler: async (ctx, { secret, note, ...said }) => {
+    assertServer(secret);
+    const now = Date.now();
+    const existing = await ctx.db
+      .query("leads")
+      .withIndex("by_phone", (q) => q.eq("phone", said.phone))
+      .order("desc")
+      .first();
+
+    if (existing && now - existing._creationTime < 30 * DAY) {
+      // One chat line per lead, replaced as the chat goes on. What the team wrote stays.
+      const theirs = (existing.notes ?? "")
+        .split("\n")
+        .filter((line) => line && !line.startsWith(CHAT_NOTE));
+      const known = Object.fromEntries(
+        Object.entries(said).filter(([, value]) => value !== undefined),
+      );
+      await ctx.db.patch(existing._id, {
+        ...(existing.page === "chat" && existing.status === "details"
+          ? known
+          : {}),
+        notes: [...theirs, CHAT_NOTE + note].join("\n"),
+        updatedAt: now,
+      });
+      return existing._id;
+    }
+
+    const leadId = await ctx.db.insert("leads", {
+      ...said,
+      parentName: said.parentName ?? "Name not given",
+      petName: said.petName ?? "Pet",
+      petType: said.petType ?? "other",
+      email: "",
+      page: "chat",
+      status: "details",
+      notes: CHAT_NOTE + note,
+      updatedAt: now,
+    });
+    await ctx.scheduler.runAfter(CALL_WITHIN, internal.tasks.checkCall, {
+      leadId,
+    });
+    return leadId;
   },
 });
 

@@ -1,0 +1,176 @@
+/* Christmas and New Year theme. Everything sits under .festive (the home page's root),
+   so no other page changes, and turning season.on off removes all of it. */
+.festive {
+  --navy: #17402f;
+  --navy-deep: #0c261c;
+  --sun: #f2b632;
+  --sun-deep: #cf9014;
+  --ink: #16271f;
+  --muted-ink: #526058;
+  --line: #e0d7c3;
+  --lawn: #17402f;
+  --berry: #b0262d;
+  --berry-deep: #8a1a22;
+}
+.festive .btn-berry {
+  background: var(--berry);
+  color: #fff;
+  box-shadow: inset 0 -2px 0 var(--berry-deep);
+}
+.festive .btn-berry:hover {
+  background: #c22e34;
+}
+
+/* ---------- Hero ---------- */
+.festive-hero {
+  container-type: size;
+}
+/* object-fit: cover, worked out by hand, so things can hang from exact points in the photo. */
+.festive .cover-box {
+  --ar: 0.75;
+  --px: 0.42;
+  --py: 0.5;
+  --w: max(100cqw, calc(100cqh * var(--ar)));
+  --h: calc(var(--w) / var(--ar));
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  max-width: none;
+  left: calc((100cqw - var(--w)) * var(--px));
+  top: calc((100cqh - var(--h)) * var(--py));
+}
+@media (min-width: 768px) {
+  .festive .cover-box {
+    --ar: 1.77669;
+    --px: 0.5;
+    --py: 0.3;
+  }
+}
+.festive .hero-shade {
+  background:
+    linear-gradient(to top, rgb(5 16 11 / 0.94) 0%, rgb(5 16 11 / 0.72) 34%, rgb(5 16 11 / 0) 62%),
+    linear-gradient(to bottom, rgb(5 16 11 / 0.5) 0%, rgb(5 16 11 / 0) 16%);
+}
+@media (min-width: 1024px) {
+  .festive .hero-shade {
+    background:
+      linear-gradient(to top, rgb(5 16 11 / 0.8) 0%, rgb(5 16 11 / 0.3) 45%, rgb(5 16 11 / 0) 66%),
+      linear-gradient(to right, rgb(5 16 11 / 0.6) 0%, rgb(5 16 11 / 0) 60%);
+  }
+}
+.festive .twinkle {
+  width: 0.9%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff6da 25%, rgb(255 190 90 / 0.5) 45%, transparent);
+  animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 60%, 100% { opacity: 0; }
+  30% { opacity: 1; }
+}
+
+/* ---------- The nights calendar ---------- */
+/* One tint runs behind the whole stay; the two end days are solid. */
+.cal-day {
+  --band: #e3ece5;
+  padding: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cal-day[data-between] {
+  background: var(--band);
+}
+.cal-day[data-band="right"] {
+  background: linear-gradient(90deg, transparent 50%, var(--band) 50%);
+}
+.cal-day[data-band="left"] {
+  background: linear-gradient(90deg, var(--band) 50%, transparent 50%);
+}
+.cal-day:nth-child(7n + 1)[data-between] {
+  border-radius: 12px 0 0 12px;
+}
+.cal-day:nth-child(7n)[data-between] {
+  border-radius: 0 12px 12px 0;
+}
+.cal-face {
+  display: flex;
+  height: 58px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 12px;
+  transition: background-color 160ms ease;
+}
+@media (min-width: 640px) {
+  .cal-face {
+    height: 70px;
+  }
+}
+.cal-day:hover:not(:disabled, [data-end]) .cal-face {
+  background: rgb(23 64 47 / 0.1);
+}
+.cal-day[data-end] .cal-face {
+  background: var(--navy);
+  color: #fff;
+}
+.cal-day:disabled {
+  cursor: not-allowed;
+  color: #a19f92;
+}
+.cal-day:disabled .cal-face > span:first-child {
+  text-decoration: line-through;
+}
+
+/* ---------- Lights ---------- */
+.bulb {
+  width: 9px;
+  height: 13px;
+  translate: -50% 0;
+  border-radius: 45% 45% 50% 50%;
+  background: currentColor;
+  box-shadow: 0 2px 14px 2px color-mix(in srgb, currentColor 65%, transparent);
+  animation: fairy 4s ease-in-out infinite;
+}
+@media (max-width: 639px) {
+  .bulb { width: 6px; height: 9px; }
+  .bulb:nth-of-type(even) { display: none; }
+}
+.burst {
+  opacity: 0;
+  animation: burst 7s ease-out infinite;
+}
+@keyframes burst {
+  0% { opacity: 0; transform: scale(0.1); }
+  5% { opacity: 1; }
+  18% { opacity: 0.95; transform: scale(1); }
+  42%, 100% { opacity: 0; transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burst { animation: none; opacity: 0.8; }
+  .festive .twinkle, .bulb { animation: none; opacity: 1; }
+}
+
+/* ---------- The everyday sections, dressed ---------- */
+/* Photo line: coloured bulbs, and every other peg in berry */
+.festive .fairy-light:nth-of-type(3n + 1) {
+  background: #e8503a;
+  box-shadow: 0 0 7px 2px rgb(232 80 58 / 0.55);
+}
+.festive .fairy-light:nth-of-type(3n + 2) {
+  background: #3f8f57;
+  box-shadow: 0 0 7px 2px rgb(63 143 87 / 0.5);
+}
+.festive #the-place li:nth-child(odd) figure > span:first-child {
+  background: var(--berry);
+}
+/* Crossed ribbons: berry and gold */
+.festive .ribbons > .bg-navy {
+  background: var(--berry);
+}
+.festive :is(.btn-tomorrow, .btn-gradient) {
+  background-image: linear-gradient(110deg, #17402f 0%, #8a1a22 34%, #b0262d 62%, #cf5a24 100%);
+  box-shadow: 0 8px 20px -10px rgb(138 26 34 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.2);
+}

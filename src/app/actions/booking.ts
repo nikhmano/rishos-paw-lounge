@@ -1,6 +1,5 @@
 "use server";
 
-import { cookies, headers } from "next/headers";
 import { after } from "next/server";
 import { z } from "zod";
 import { api } from "../../../convex/_generated/api";
@@ -10,6 +9,7 @@ import { fbcFromClickId, sendMetaEvent } from "@/lib/server/meta-capi";
 import { sendBookingEmails, sendThanksEmail } from "@/lib/server/email";
 import { sendToSheet } from "@/lib/server/sheet";
 import { sendToCrm } from "@/lib/server/crm";
+import { requestContext } from "@/lib/server/request-context";
 import { isBookable, istToEpoch, visitLabel } from "@/lib/slots";
 
 const phoneRe = /^(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/;
@@ -44,14 +44,6 @@ async function sign(leadId: string) {
   return Array.from(new Uint8Array(digest).slice(0, 16))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
-}
-
-async function requestContext() {
-  const h = await headers();
-  const c = await cookies();
-  const ip =
-    h.get("cf-connecting-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? h.get("x-real-ip");
-  return { ip, userAgent: h.get("user-agent"), fbp: c.get("_fbp")?.value, fbc: c.get("_fbc")?.value };
 }
 
 function normalisePhone(phone: string) {

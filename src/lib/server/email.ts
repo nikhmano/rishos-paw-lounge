@@ -83,15 +83,19 @@ export async function sendBookingEmails(b: Booking) {
     console.warn("RESEND_API_KEY not set: booking emails skipped");
     return;
   }
-  const jobs = [
-    client.emails.send({
-      from: FROM,
-      to: b.email,
-      replyTo: TEAM[0],
-      subject: `Your visit to Risho's Paw Lounge: ${b.visitLabel}`,
-      html: parentEmail(b),
-    }),
-  ];
+  const jobs: Promise<unknown>[] = [];
+  // Visits booked in the chat come without an email address.
+  if (b.email) {
+    jobs.push(
+      client.emails.send({
+        from: FROM,
+        to: b.email,
+        replyTo: TEAM[0],
+        subject: `Your visit to Risho's Paw Lounge: ${b.visitLabel}`,
+        html: parentEmail(b),
+      }),
+    );
+  }
   if (TEAM.length) {
     jobs.push(
       client.emails.send({
