@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-import { isLanguage, phrases, type Words } from "@/content/kuldeep-phrases";
+import { isLanguage, languageFrom, phrases, type Words } from "@/content/kuldeep-phrases";
 import { stored } from "@/content/kuldeep-words";
 import { allow } from "@/lib/server/rate-limit";
 
@@ -50,7 +50,7 @@ function wordsIn(lang: string) {
 export async function GET(request: Request) {
   if ((request.headers.get("sec-fetch-site") ?? "same-origin") !== "same-origin") return fail("bad_request", 403);
   const lang = new URL(request.url).searchParams.get("lang") ?? "";
-  if (!isLanguage(lang) || lang === "en") return fail("bad_request", 400);
+  if (!isLanguage(lang) || lang === "en" || languageFrom(lang) !== lang) return fail("bad_request", 400);
 
   const ours = stored[lang];
   if (!ours && !made.has(lang)) {

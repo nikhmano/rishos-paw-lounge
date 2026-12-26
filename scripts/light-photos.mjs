@@ -2,6 +2,7 @@
  * Relights the lounge's own daytime photos for the festive theme: moonlit base, then warm bulbs
  * on strings whose light falls on the walls, lawn and palms around them.
  * Run: node scripts/light-photos.mjs   (writes src/assets/photos/festive/*.webp)
+ *      node scripts/light-photos.mjs side-lawn-palms   (one photo only)
  */
 import sharp from "sharp";
 import { mkdir } from "node:fs/promises";
@@ -26,6 +27,9 @@ const wrap = ([x1, y1], [x2, y2], width, turns) =>
     }),
   ).flat();
 const line = (pts, per, sag) => pts.slice(1).flatMap((p, i) => strand(pts[i], p, per[i] ?? per[0], sag));
+
+// Garden lamps in the side lawn photo: frosted tubes that glow whole. x, y, width, height.
+const TUBES = [[252, 966, 41, 88], [278, 839, 15, 41], [288.5, 765, 11, 25], [289, 795, 9, 21], [863, 780, 30, 45], [668, 725, 6, 9], [522.5, 649, 10, 15]];
 
 const jobs = [
   {
@@ -69,13 +73,17 @@ const jobs = [
       ...wrap([737, 330], [752, 515], 9, 9), ...wrap([518, 350], [522, 470], 11, 7),
     ],
     lamps: [[239, 690], [286, 606], [562, 594], [745, 610], [394, 512], [272, 1000], [285, 860], [293, 780], [878, 805], [671, 730], [527, 657], [850, 538]],
+    tubes: TUBES,
   },
 ];
+// The same lawn on an ordinary night: only the lamps that are really on the walls and in the beds.
+jobs.push({ ...jobs[2], out: "side-lawn-palms-lamps", small: [] });
+const only = process.argv[2];
 
 const clamp = (v) => (v < 0 ? 0 : v > 255 ? 255 : v);
 
 await mkdir(OUT, { recursive: true });
-for (const j of jobs) {
+for (const j of jobs.filter((x) => !only || x.file === only)) {
   const { data, info } = await sharp(`${IN}${j.file}.webp`).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width: w, height: h } = info;
   // Light map at quarter size: soft anyway, and sixteen times quicker.
@@ -134,11 +142,17 @@ for (const j of jobs) {
     `<circle cx="${x * S}" cy="${y * S}" r="${glow * S}" fill="url(#g)"/><circle cx="${x * S}" cy="${y * S}" r="${r * S}" fill="#fff1c9"/>`;
   const wires = j.skipWires ? "" : j.wires.map(([a, b, sag]) =>
     `<path d="M${a[0] * S} ${a[1] * S} Q${((a[0] + b[0]) / 2) * S} ${((a[1] + b[1]) / 2 + sag * 2) * S} ${b[0] * S} ${b[1] * S}" fill="none" stroke="#0a0f12" stroke-width="${1.6 * S}"/>`).join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * S}" height="${h * S}"><defs><radialGradient id="g"><stop offset="0" stop-color="#ffc869" stop-opacity=".85"/><stop offset=".3" stop-color="#ffa53d" stop-opacity=".32"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient></defs>${wires}${j.small.map((p) => dot(p, 1.25, 8)).join("")}${j.strings.map((p) => dot(p, 3, 20)).join("")}${j.lamps.map((p) => dot(p, 3, 30)).join("")}</svg>`;
+  // A lamp is a bright heart that fades into its own glow, not a hard dot.
+  const inTube = ([x, y]) => (j.tubes ?? []).some(([tx, ty, tw, th]) => x > tx - 4 && x < tx + tw + 4 && y > ty - 4 && y < ty + th + 4);
+  const lamps = !j.tubes
+    ? j.lamps.map((p) => dot(p, 3, 30)).join("")
+    : j.lamps.map(([x, y]) => `<circle cx="${x * S}" cy="${y * S}" r="${30 * S}" fill="url(#g)"/>${inTube([x, y]) ? "" : `<circle cx="${x * S}" cy="${y * S}" r="${8 * S}" fill="url(#h)"/>`}`).join("") +
+      j.tubes.map(([x, y, tw, th]) => `<rect x="${x * S}" y="${y * S}" width="${tw * S}" height="${th * S}" rx="${tw * 0.2 * S}" fill="url(#t)"/><ellipse cx="${(x + tw / 2) * S}" cy="${(y + th / 2) * S}" rx="${tw * 1.7 * S}" ry="${th * 1.05 * S}" fill="url(#g)"/>`).join("");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * S}" height="${h * S}"><defs><radialGradient id="g"><stop offset="0" stop-color="#ffc869" stop-opacity=".85"/><stop offset=".3" stop-color="#ffa53d" stop-opacity=".32"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient><radialGradient id="h"><stop offset="0" stop-color="#fff6dc"/><stop offset=".3" stop-color="#ffe3a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient><linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb95c" stop-opacity=".75"/><stop offset=".5" stop-color="#ffeec4" stop-opacity=".95"/><stop offset="1" stop-color="#ffb95c" stop-opacity=".75"/></linearGradient></defs>${wires}${j.small.map((p) => dot(p, 1.25, 8)).join("")}${j.strings.map((p) => dot(p, 3, 20)).join("")}${lamps}</svg>`;
   await sharp(out, { raw: { width: w, height: h, channels: 3 } })
     .resize(w * S, h * S, { kernel: "lanczos3" })
     .composite([{ input: Buffer.from(svg), blend: "screen" }])
     .webp({ quality: 80 })
-    .toFile(`${OUT}${j.file}-night.webp`);
+    .toFile(`${OUT}${j.out ?? `${j.file}-night`}.webp`);
   console.log(j.file, w * S, h * S);
 }

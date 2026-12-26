@@ -6,6 +6,7 @@ import Image from "next/image";
 import { SunMoon } from "lucide-react";
 import entrance from "@/assets/photos/entrance-lawn.webp";
 import lawn from "@/assets/photos/side-lawn-palms.webp";
+import lamplit from "@/assets/photos/festive/side-lawn-palms-lamps.webp";
 import { SectionPhoto } from "@/components/site/section-photo";
 
 /**
@@ -20,15 +21,6 @@ const LIGHT = [
   { wash: "linear-gradient(180deg, #ffb347 0%, #ff8a3d 60%, #c9682e 100%)", blend: "soft-light", o: 0.9, filter: "brightness(1.02) saturate(1.25) sepia(0.18)" }, // 16:00 golden hour
   { wash: "linear-gradient(180deg, #2a3878 0%, #b5517a 45%, #f08a5d 75%, #3a2a4a 100%)", blend: "multiply", o: 0.75, filter: "brightness(0.8) saturate(1.1)" }, // 19:30 sunset
   { wash: "linear-gradient(180deg, #060b2a 0%, #0f1a4a 60%, #1c2c6b 100%)", blend: "multiply", o: 0.92, filter: "brightness(0.55) saturate(0.6) hue-rotate(10deg)" }, // 22:00 night
-] as const;
-
-/** Lanterns in the photo (percent of the frame), lit after dusk. */
-const LANTERNS = [
-  [21.5, 57.5], [26.5, 48.5], [69, 49.5], [81, 66], [25, 85], [51.5, 52],
-] as const;
-
-const STARS = [
-  [48, 6], [56, 14], [62, 4], [70, 10], [78, 5], [86, 12], [92, 4], [60, 22], [74, 19], [88, 22], [53, 27],
 ] as const;
 
 /** The step of the routine a pet is in at a given minute of the day. Before the morning walk: still lights out. */
@@ -155,17 +147,6 @@ export function DayTimeline() {
               />
             ))}
 
-            {/* Stars */}
-            <div aria-hidden className="absolute inset-0" style={{ opacity: night ? 1 : 0, transition: "opacity 1.1s ease" }}>
-              {STARS.map(([x, y], i) => (
-                <span
-                  key={i}
-                  className="star absolute rounded-full bg-white"
-                  style={{ left: `${x}%`, top: `${y}%`, width: i % 3 ? 2 : 3, height: i % 3 ? 2 : 3, animationDelay: `${i * 0.35}s` }}
-                />
-              ))}
-            </div>
-
             {/* Sunlight: a glow from above the frame, never a disc on the photo, moving with the hour */}
             <span
               aria-hidden
@@ -193,29 +174,15 @@ export function DayTimeline() {
               }}
             />
 
-            {/* Moon */}
-            <span
-              aria-hidden
-              className="absolute size-9 rounded-full"
-              style={{
-                left: "82%",
-                top: night ? "9%" : "24%",
-                opacity: night ? 1 : 0,
-                background: "#fbefc4",
-                boxShadow: "inset -9px -3px 0 0 #e9d699, 0 0 24px 6px rgb(251 239 196 / 0.35)",
-                transition: "top 1.2s cubic-bezier(0.3,0.7,0.2,1), opacity 0.9s ease",
-              }}
+            {/* After dusk: the same lawn lit by its own lamps (scripts/light-photos.mjs) */}
+            <Image
+              src={lamplit}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="object-cover"
+              style={{ objectPosition: "60% 45%", opacity: night ? 1 : lit ? 0.62 : 0, transition: "opacity 1.4s ease" }}
             />
-
-            {/* Lanterns glow after dusk */}
-            {LANTERNS.map(([x, y], i) => (
-              <span
-                key={i}
-                aria-hidden
-                className="lantern absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ffe7a6]"
-                style={{ left: `${x}%`, top: `${y}%`, opacity: lit ? 1 : 0, transition: `opacity 0.8s ease ${i * 0.12}s` }}
-              />
-            ))}
 
             {/* Soft vignette so the label reads on every light */}
             <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_40%,transparent_55%,rgb(6_10_30/0.35))]" />

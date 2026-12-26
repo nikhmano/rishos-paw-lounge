@@ -17,3 +17,8 @@ export const openings: Record<string, Opening> = {
   question: { set: { topic: "list" }, said: "I have a question" },
   crackers: { set: { topic: "crackers" }, said: "What about firecrackers?" },
 };
+
+export const ASK_KULDEEP = "kuldeep:ask";
+
+/** Opens the chat with something they typed on the page. */
+export const askKuldeep = (question: string) => window.dispatchEvent(new CustomEvent<string>(ASK_KULDEEP, { detail: question }));

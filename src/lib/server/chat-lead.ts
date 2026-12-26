@@ -21,11 +21,16 @@ export const detailsSchema = z.object({
   phone: z.string().nullable(),
   visitDate: z.string().nullable(),
   visitHour: z.number().nullable(),
-  notes: z.string().nullable(),
+  notes: z.string().nullable(), // one thing a line
+  // Defaults, because a chat kept from before these existed won't have them.
+  breed: z.string().nullable().default(null),
+  service: z.enum(["boarding", "daycare"]).nullable().default(null),
+  stayFrom: z.string().nullable().default(null),
+  stayTo: z.string().nullable().default(null),
 });
 export type Details = z.infer<typeof detailsSchema>;
 
-const LIMITS = { petName: 60, petWeight: 40, stayDates: 120, parentName: 80, notes: 300 } as const;
+const LIMITS = { petName: 60, petWeight: 40, stayDates: 120, parentName: 80, notes: 300, breed: 60 } as const;
 
 const indianMobile = (value?: string | null) => {
   const digits = (value ?? "").replace(/\D/g, "").replace(/^(?:91|0)(?=\d{10}$)/, "");
@@ -46,6 +51,7 @@ const validVisit = (d?: Details) =>
 /** Newest answer wins, a blank never wipes what we had, and anything that isn't a real number or slot is dropped. */
 export function mergeDetails(known: Details | undefined, said: Details): Details {
   const pick = (k: keyof typeof LIMITS) => (said[k]?.trim() || known?.[k]?.trim() || "").slice(0, LIMITS[k]) || null;
+  const stay = isDay(said.stayFrom) ? said : isDay(known?.stayFrom ?? null) ? known : undefined;
   const visit = validVisit(said) ? said : validVisit(known) ? known : undefined;
   return {
     petName: pick("petName"),
@@ -57,8 +63,14 @@ export function mergeDetails(known: Details | undefined, said: Details): Details
     visitDate: visit?.visitDate ?? null,
     visitHour: visit?.visitHour ?? null,
     notes: pick("notes"),
+    breed: pick("breed"),
+    service: stay?.service ?? null,
+    stayFrom: stay?.stayFrom ?? null,
+    stayTo: stay && isDay(stay.stayTo) ? stay.stayTo : null,
   };
 }
+
+const isDay = (value: string | null) => !!value && /^\d{4}-\d{2}-\d{2}$/.test(value);
 
 const slotKey = (d?: Details) => (d?.phone && hasVisit(d) ? `${d.phone} ${d.visitDate} ${d.visitHour}` : null);
 
@@ -73,7 +85,7 @@ export async function saveChatLead(
   known: Details | undefined,
   { attribution: a = {}, sourceUrl = "" }: { attribution?: Record<string, string>; sourceUrl?: string },
 ): Promise<{ events: SavedEvent[]; booked?: string }> {
-  const note = [d.stayDates, d.notes].filter(Boolean).join(". ") || "Left their number";
+  const note = [d.stayDates, d.breed, d.notes?.replace(/\n/g, ". ")].filter(Boolean).join(". ") || "Left their number";
   const lead = {
     phone: d.phone,
     parentName: d.parentName ?? undefined,
@@ -124,8 +136,12 @@ export async function saveChatLead(
         leadId,
         ...lead,
         parentName: lead.parentName ?? "Name not given",
-        // The lounge CRM copies `page` into the enquiry's note, so the dates and worries go along with it.
-        page: `Chat with Kuldeep. ${note}`.slice(0, 200),
+        breed: d.breed ?? undefined,
+        service: d.service ?? undefined,
+        stayFrom: d.stayFrom ?? undefined,
+        stayTo: d.stayTo ?? undefined,
+        about: [lead.petWeight, d.stayFrom && !d.stayTo && "Nights not decided", d.notes].filter(Boolean).join("\n") || undefined,
+        page: "Chat with Kuldeep",
         ...utm,
         ...(newVisit && { visitDate: newVisit.visitDate, visitTime: `${String(newVisit.visitHour).padStart(2, "0")}:00` }),
       }),

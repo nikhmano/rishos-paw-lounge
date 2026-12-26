@@ -17,7 +17,7 @@ import siberianHusky from "@/assets/breeds/siberian-husky.webp";
 import lawnByDay from "@/assets/photos/side-lawn-palms.webp";
 import lawnByNight from "@/assets/photos/festive/side-lawn-palms-night.webp";
 import { GuestCard, GuestStrip } from "@/components/chat/guest-card";
-import { OPEN_CHAT, openings, type Opening } from "@/components/chat/open-chat";
+import { ASK_KULDEEP, OPEN_CHAT, openings, type Opening } from "@/components/chat/open-chat";
 import { LightString } from "@/components/festive/light-string";
 import type { ChatAnswer } from "@/app/api/chat/route";
 import { MAX_CHARS, MAX_LINES, nextStep, react, readField, stepFor, toDetails, type Answers, type Field, type StepId } from "@/content/kuldeep-flow";
@@ -233,7 +233,7 @@ export function Kuldeep() {
         body: JSON.stringify({ messages: forClaude(before.lines, question) }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      const { language, reply, petType, petName, breed } = (await res.json()) as ChatAnswer;
+      const { language, reply, wants, petType, petName, breed } = (await res.json()) as ChatAnswer;
       const a = before.answers;
       void speak(language);
       setPast((p) => [...p, before]);
@@ -245,7 +245,8 @@ export function Kuldeep() {
           petName: a.petName ?? petName ?? undefined,
           breed: a.breed ?? breed ?? undefined,
           asked: question,
-          topic: "typed",
+          // "I need boarding next week" is an answer, not a question: straight on to the next step.
+          ...(wants && !a.intent ? { intent: wants, topic: undefined } : { topic: "typed" as const }),
         },
         lines: [...before.lines, { who: "you", text: question }, { who: "kuldeep", text: holdNumbers(reply) }],
       });
@@ -262,6 +263,16 @@ export function Kuldeep() {
       setAsking(null);
     }
   };
+
+  const onAsked = useEffectEvent((question: string) => {
+    setOpen(true);
+    void ask(question);
+  });
+  useEffect(() => {
+    const onAsk = (e: Event) => onAsked((e as CustomEvent<string>).detail);
+    window.addEventListener(ASK_KULDEEP, onAsk);
+    return () => window.removeEventListener(ASK_KULDEEP, onAsk);
+  }, []);
 
   const back = () => {
     const before = past.at(-1);
@@ -440,7 +451,7 @@ export function Kuldeep() {
           <div inert={leaving} className="relative flex h-full flex-col px-5 pt-4 md:px-[max(40px,calc((100vw-1240px)/2+40px))] md:pt-14">
             <div className="flex items-center justify-between gap-4">
               <p className="font-display text-[21px] leading-tight font-medium md:text-[24px]">
-                Kuldeep <span className="font-sans text-[14px] font-normal text-white/80 md:text-[15px]">{t("AI assistant at Risho's")}</span>
+                Kuldeep <span className="inline-block font-sans text-[14px] font-normal text-white/80 md:text-[15px]">{t("AI assistant at Risho's")}</span>
               </p>
               <button type="button" onClick={close} className="btn btn-sun min-h-11 px-5">
                 {t("Close")}
@@ -491,6 +502,13 @@ export function Kuldeep() {
                             {t("Call {phone}")}
                           </a>
                         </div>
+                      )}
+                      {holding && !held && !asking && (
+                        <span aria-hidden className="desk-dots mt-4">
+                          <i />
+                          <i />
+                          <i />
+                        </span>
                       )}
                       {!held && !asking && step.options && (
                         <div className={cn(holding && "invisible", replied ? "flex flex-wrap gap-2.5" : "mt-6 grid gap-2.5", !replied && (step.look === "photos" ? "desk-photos" : step.look === "days" ? "grid-cols-4" : "grid-cols-2"))}>

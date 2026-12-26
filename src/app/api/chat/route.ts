@@ -3,7 +3,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { systemPrompt } from "@/content/kuldeep";
 import { MAX_CHARS, MAX_LINES } from "@/content/kuldeep-flow";
-import { isLanguage } from "@/content/kuldeep-phrases";
+import { languageFrom } from "@/content/kuldeep-phrases";
 import { allow } from "@/lib/server/rate-limit";
 
 const MINUTE = 60_000;
@@ -20,6 +20,8 @@ const bodySchema = z.object({
 const answerSchema = z.object({
   /** The language they typed in, so the buttons can follow. */
   language: z.string(),
+  /** Set when they said what they need, so the questions can start. */
+  wants: z.enum(["stay", "daycare", "visit"]).nullable(),
   petType: z.enum(["dog", "cat"]).nullable(),
   petName: z.string().nullable(),
   breed: z.string().nullable(),
@@ -56,7 +58,8 @@ export async function POST(request: Request) {
     }
     const short = (v: string | null) => v?.trim().slice(0, 60) || null;
     return Response.json({
-      language: isLanguage(answer.language) ? answer.language : "en",
+      language: languageFrom(answer.language),
+      wants: answer.wants,
       petType: answer.petType,
       petName: short(answer.petName),
       breed: short(answer.breed),

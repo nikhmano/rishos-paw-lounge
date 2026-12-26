@@ -115,3 +115,14 @@ export function isLanguage(code: string) {
   const base = code.slice(0, code.includes("-") ? code.indexOf("-") : undefined);
   return new Intl.DisplayNames("en", { type: "language", fallback: "none" }).of(base) !== undefined;
 }
+
+/**
+ * The language to answer in, from the code Claude gave. "-Latn" only means something for languages
+ * with letters of their own, so "en-Latn" is plain English and "es-Latn" plain Spanish.
+ */
+export function languageFrom(code: string) {
+  const short = code.trim().replace(/-(?!Latn$)\w+$/, ""); // en-IN is en
+  if (!isLanguage(short)) return "en";
+  const base = short.replace("-Latn", "");
+  return new Intl.Locale(base).maximize().script === "Latn" ? base : short;
+}

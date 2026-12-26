@@ -12,6 +12,12 @@ export type CrmLead = {
   petName?: string;
   petType?: string;
   petWeight?: string;
+  breed?: string;
+  service?: "boarding" | "daycare";
+  stayFrom?: string; // YYYY-MM-DD
+  stayTo?: string; // YYYY-MM-DD
+  /** What Kuldeep heard, one thing a line. Goes in the lead's note. */
+  about?: string;
   page?: string;
   utmSource?: string;
   utmMedium?: string;
@@ -24,15 +30,22 @@ export async function sendToCrm(lead: CrmLead) {
   const url = process.env.CRM_LEADS_URL;
   const secret = process.env.CRM_LEADS_SECRET;
   if (!url || !secret) return;
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-website-secret": secret },
-      body: JSON.stringify(lead),
-      cache: "no-store",
-    });
-    if (!res.ok) console.error("CRM lead failed", res.status);
-  } catch (e) {
-    console.error("CRM lead failed", e);
+  // Sending twice is safe: the CRM keeps one lead per leadId and pet.
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-website-secret": secret },
+        body: JSON.stringify(lead),
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      });
+      if (res.ok) return;
+      console.error("CRM lead failed", res.status);
+      if (res.status < 500) return; // asking again won't change the answer
+    } catch (e) {
+      console.error("CRM lead failed", e);
+    }
+    if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 1000));
   }
 }

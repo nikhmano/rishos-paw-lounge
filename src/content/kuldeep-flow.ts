@@ -256,10 +256,15 @@ export function stepFor(id: StepId, a: Answers, v: Voice = english): Step {
       };
     case "done":
       return {
-        ask:
-          a.visitDate && a.visitHour !== undefined
-            ? v.say("Your visit is booked for {when}. Bring {pet} along, and the vaccination card.", { pet, when: v.visit(a.visitDate, a.visitHour) })
-            : v.say("Thank you, {parent}. Our team will send the price and confirm {pet}'s dates.", { pet, parent: a.parentName ?? "" }),
+        // Both, when they asked for both, so nobody wonders whether the stay was noted.
+        ask: [
+          a.intent !== "visit" && v.say("Thank you, {parent}. Our team will send the price and confirm {pet}'s dates.", { pet, parent: a.parentName ?? "" }),
+          a.visitDate &&
+            a.visitHour !== undefined &&
+            v.say("Your visit is booked for {when}. Bring {pet} along, and the vaccination card.", { pet, when: v.visit(a.visitDate, a.visitHour) }),
+        ]
+          .filter(Boolean)
+          .join(" "),
         options: [
           ...(a.visitHour !== undefined
             ? [{ label: say("Change the time"), set: { visitDate: undefined, visitPart: undefined, visitHour: undefined, seeFirst: true } }]
@@ -310,15 +315,18 @@ export function toDetails(a: Answers) {
     phone: a.phone ?? null,
     visitDate: a.visitHour === undefined ? null : (a.visitDate ?? null),
     visitHour: a.visitHour ?? null,
+    breed: a.breed || null,
+    service: !stay ? null : a.intent === "daycare" ? ("daycare" as const) : ("boarding" as const),
+    stayFrom: stay ? (a.arrival ?? null) : null,
+    stayTo: !stay ? null : a.intent === "daycare" ? (a.arrival ?? null) : a.nights ? isoDay(dayNumber(a.arrival!) + a.nights) : null,
     notes:
       [
-        a.breed,
         a.care && careNotes[a.care],
         a.vaccines === "due" ? "Vaccine due" : a.vaccines === "unsure" ? "Vaccines not confirmed" : null,
         a.asked && `Asked: ${a.asked.slice(0, 160)}`,
       ]
         .filter(Boolean)
-        .join(". ") || null,
+        .join("\n") || null,
   };
 }
 
