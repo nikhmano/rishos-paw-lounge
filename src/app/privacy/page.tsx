@@ -27,7 +27,7 @@ export default function Privacy() {
         </p>
         <h2>What we collect</h2>
         <p>
-          When you book a visit: your name, email address and mobile number, your pet&apos;s name and type, and for
+          When you book a visit: your name and mobile number, your pet&apos;s name and type, and for
           dogs a rough weight. We also note which advert or link brought you to the site (for example a campaign
           name), and the visit time you choose.
         </p>
@@ -46,12 +46,12 @@ export default function Privacy() {
         <h2>Advertising and measurement</h2>
         <p>
           We use Meta (Facebook and Instagram) advertising tools to measure whether our ads lead to bookings. When you
-          book, a scrambled (hashed) version of your email and phone number may be sent to Meta to match the booking
+          book, a scrambled (hashed) version of your name and phone number may be sent to Meta to match the booking
           to an ad. Meta can&apos;t read the original details from it.
         </p>
         <h2>Who handles it for us</h2>
         <p>
-          Our booking records are stored with Convex, confirmation emails are sent through Resend, and the site is
+          Our booking records are stored with Convex, and the site is
           hosted on Vercel. They process the data only
           to provide those services to us.
         </p>

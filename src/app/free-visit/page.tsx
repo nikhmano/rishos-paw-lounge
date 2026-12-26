@@ -20,7 +20,7 @@ import vet from "@/assets/photos/vet-dr-poornima.webp";
 export const metadata: Metadata = {
   title: "Book a free visit | Risho's Paw Lounge, Kengeri",
   description:
-    "See the pool, the lawn and the suites before you book. Free visit, any time of day, vet on site 24/7. Price list emailed when you book.",
+    "See the pool, the lawn and the suites before you book. Free visit, any time of day, vet on site 24/7. Our team sends the price on WhatsApp.",
   alternates: { canonical: "/free-visit" },
   robots: { index: false, follow: true },
 };
@@ -83,7 +83,7 @@ export default function FreeVisitPage() {
                 </h1>
                 <p className="mt-5 max-w-lg text-[17px] leading-relaxed text-white/80">
                   Pet boarding and day care in {business.address.locality}, off {business.address.area}. Walk the lawn, the pool and
-                  the suites with your pet, any time of day. The price list comes to your inbox when you book.
+                  the suites with your pet, any time of day. Our team sends the price on WhatsApp.
                 </p>
                 <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                   {facts.map((f) => (

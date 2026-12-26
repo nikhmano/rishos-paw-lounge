@@ -184,6 +184,6 @@ export const faqs = [
 /** What happens when someone books a free visit (/free-visit). */
 export const visitSteps: [string, string][] = [
   ["Pick a time", "Any day, any hour. We're open for visits round the clock."],
-  ["Get the price list", "It lands in your inbox the moment you book."],
+  ["Get your price", "Our team sends it to you on WhatsApp."],
   ["Walk around with your pet", "Fifteen minutes on the lawn, in the suites, at the pool. No obligation."],
 ];

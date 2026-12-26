@@ -28,7 +28,6 @@ export function BookingForm({ page = "home", id }: { page?: string; id?: string 
   const [petWeight, setPetWeight] = useState<string | null>(null);
   const [parentName, setParentName] = useState("");
   const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
   const [lead, setLead] = useState<{ leadId: string; token: string } | null>(null);
 
   // Dates are worked out in the browser when step 3 opens, never at build time.
@@ -94,7 +93,6 @@ export function BookingForm({ page = "home", id }: { page?: string; id?: string 
         petWeight: petType === "dog" ? petWeight ?? undefined : undefined,
         parentName,
         phone,
-        email,
         page,
         sourceUrl: window.location.href,
         eventId,
@@ -157,7 +155,7 @@ export function BookingForm({ page = "home", id }: { page?: string; id?: string 
           See you and {petName} on {booked}.
         </h3>
         <p className="mt-3 text-[16px] leading-relaxed text-muted-ink">
-          We&apos;ve emailed the details and our price list to <strong className="text-ink">{email}</strong>. Bring{" "}
+          Our team will send the price to <strong className="text-ink">{phone}</strong> on WhatsApp. Bring{" "}
           {petName}&apos;s vaccination card along.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -323,21 +321,6 @@ export function BookingForm({ page = "home", id }: { page?: string; id?: string 
                       aria-invalid={!!errors.phone}
                     />
                   </div>
-                </Field>
-                <Field label="Email" error={errors.email} htmlFor="email" hint="We'll email you our price list">
-                  <input
-                    id="email"
-                    type="email"
-                    autoComplete="email"
-                    inputMode="email"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      clear("email");
-                    }}
-                    className={inputCls(!!errors.email)}
-                    aria-invalid={!!errors.email}
-                  />
                 </Field>
                 {message && <p role="alert" className="text-[14px] font-medium text-destructive">{message}</p>}
                 <div className="flex gap-2">

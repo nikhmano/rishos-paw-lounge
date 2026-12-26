@@ -6,7 +6,7 @@ import { api } from "../../../convex/_generated/api";
 import type { Id } from "../../../convex/_generated/dataModel";
 import { convexServer, leadsSecret } from "@/lib/server/convex";
 import { fbcFromClickId, sendMetaEvent } from "@/lib/server/meta-capi";
-import { sendBookingEmails, sendThanksEmail } from "@/lib/server/email";
+import { sendBookingEmails } from "@/lib/server/email";
 import { sendToSheet } from "@/lib/server/sheet";
 import { sendToCrm } from "@/lib/server/crm";
 import { requestContext } from "@/lib/server/request-context";
@@ -20,7 +20,6 @@ const detailsSchema = z
     petType: z.enum(["dog", "cat", "other"], { message: "Pick dog, cat or other" }),
     petWeight: z.string().trim().max(40).optional(),
     parentName: z.string().trim().min(2, "Tell us your name").max(80),
-    email: z.string().trim().toLowerCase().email("That email doesn't look right").max(120),
     phone: z.string().trim().regex(phoneRe, "Enter a 10-digit Indian mobile number"),
     page: z.string().max(60).default("home"),
     sourceUrl: z.string().max(600).optional(),
@@ -64,10 +63,10 @@ export async function saveDetails(input: unknown): Promise<DetailsResult> {
   const phone = normalisePhone(d.phone);
 
   try {
-    const { leadId, duplicate } = await convexServer().mutation(api.leads.saveDetails, {
+    const { leadId } = await convexServer().mutation(api.leads.saveDetails, {
       secret: leadsSecret(),
       parentName: d.parentName,
-      email: d.email,
+      email: "", // the site never asks for one
       phone,
       petName: d.petName,
       petType: d.petType,
@@ -87,7 +86,6 @@ export async function saveDetails(input: unknown): Promise<DetailsResult> {
         stage: "Details left",
         parentName: d.parentName,
         phone,
-        email: d.email,
         petName: d.petName,
         petType: d.petType,
         petWeight: d.petType === "dog" ? d.petWeight : undefined,
@@ -102,7 +100,6 @@ export async function saveDetails(input: unknown): Promise<DetailsResult> {
         leadId,
         parentName: d.parentName,
         phone,
-        email: d.email,
         petName: d.petName,
         petType: d.petType,
         petWeight: d.petType === "dog" ? d.petWeight : undefined,
@@ -113,9 +110,6 @@ export async function saveDetails(input: unknown): Promise<DetailsResult> {
       }),
     );
 
-    // A thank-you email, once per parent (not again if they fill the form a second time).
-    if (!duplicate) after(() => sendThanksEmail({ parentName: d.parentName, email: d.email, petName: d.petName }));
-
     const ctx = await requestContext();
     after(() =>
       sendMetaEvent({
@@ -123,7 +117,6 @@ export async function saveDetails(input: unknown): Promise<DetailsResult> {
         eventId: d.eventId,
         sourceUrl: d.sourceUrl ?? "",
         user: {
-          email: d.email,
           phone,
           firstName: d.parentName,
           ip: ctx.ip,
