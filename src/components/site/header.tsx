@@ -26,7 +26,7 @@ const sectionLabels: Record<string, string> = {
   "new-year": "New Year's Eve",
   safety: "Safety",
   reviews: "Reviews",
-  book: "Ask Kuldeep",
+  book: "Your free visit",
   "find-us": "Find us",
 };
 

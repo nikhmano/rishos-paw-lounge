@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type ChangeEvent } from "react";
 import Image, { type StaticImageData } from "next/image";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUp, Phone, X } from "lucide-react";
 import { saveChat } from "@/app/actions/kuldeep";
 import beagle from "@/assets/breeds/beagle.webp";
 import germanShepherd from "@/assets/breeds/german-shepherd.webp";
@@ -14,15 +14,11 @@ import pomeranian from "@/assets/breeds/pomeranian.webp";
 import rottweiler from "@/assets/breeds/rottweiler.webp";
 import shihTzu from "@/assets/breeds/shih-tzu.webp";
 import siberianHusky from "@/assets/breeds/siberian-husky.webp";
-import lawnByDay from "@/assets/photos/side-lawn-palms.webp";
-import lawnByNight from "@/assets/photos/festive/side-lawn-palms-night.webp";
-import { GuestCard, GuestStrip } from "@/components/chat/guest-card";
+import { GuestCard } from "@/components/chat/guest-card";
 import { ASK_KULDEEP, OPEN_CHAT, openings, type Opening } from "@/components/chat/open-chat";
-import { LightString } from "@/components/festive/light-string";
 import type { ChatAnswer } from "@/app/api/chat/route";
-import { MAX_CHARS, MAX_LINES, nextStep, react, readField, stepFor, toDetails, type Answers, type Field, type StepId } from "@/content/kuldeep-flow";
+import { MAX_CHARS, MAX_LINES, nextStep, progress, react, readField, stepFor, toDetails, typedOption, type Answers, type Field, type Step, type StepId } from "@/content/kuldeep-flow";
 import { english, holdNumbers, voiceIn, type Phrase, type Voice, type Words } from "@/content/kuldeep-phrases";
-import { season } from "@/content/season";
 import { business } from "@/content/site";
 import { istToday } from "@/lib/slots";
 import { captureAttribution, trackPixel } from "@/lib/track";
@@ -31,8 +27,6 @@ import { cn } from "@/lib/utils";
 const photos: Record<string, StaticImageData> = {
   beagle, germanShepherd, goldenRetriever, indianPariah, indieCat, labradorRetriever, pomeranian, rottweiler, shihTzu, siberianHusky,
 };
-
-const breedPhotos = Object.fromEntries(stepFor("breed", {}).options!.map((o) => [o.set.breed, o.photo ?? ""]));
 
 type Line = { who: "kuldeep" | "you"; text: string };
 type Talk = { answers: Answers; lines: Line[] };
@@ -119,8 +113,8 @@ function Typing({ line }: { line: Line }) {
 }
 
 /**
- * Kuldeep's front desk, the landing page's only way in. One question at a time, most of them a
- * tap, and beside them a card with what he knows so far. Every link to #book opens it; a link's
+ * Kuldeep's chat, the landing page's only way in. One question at a time, most of them a tap, and
+ * a box at the bottom that takes an answer or a question at any point. Every link to #book opens it; a link's
  * data-ask picks where it starts (see `openings`). The questions live in kuldeep-flow.ts.
  */
 export function Kuldeep() {
@@ -360,20 +354,22 @@ export function Kuldeep() {
   const { answers, lines } = talk;
   const id = nextStep(answers);
   const step = stepFor(id, answers, voice);
+  const count = progress(answers);
   const t = voice.say;
 
   useEffect(() => {
     if (!open || leaving) return;
     toQuestion(log.current);
     // The button just pressed is gone, so keyboard and screen reader users move on to the new question.
-    (log.current?.querySelector<HTMLElement>("[data-autofocus]") ?? question.current)?.focus({ preventScroll: true });
+    // The keyboard only comes up on a phone when typing is the only way to answer.
+    const box = desk.current?.querySelector<HTMLElement>(".desk-input:enabled");
+    const type = box && (box.dataset.alone || window.matchMedia("(pointer: fine)").matches);
+    (type ? box : question.current)?.focus({ preventScroll: true });
   }, [open, leaving, talk, saving, asking, problem]);
 
   // Just answered something: the answer is the main thing on screen, and what to do next stays small.
   const replied = id === "topicDone" && !asking;
   const start = id === "intent" && lines.length === 0;
-  const hasCard = !!(answers.petName || answers.petType || answers.arrival || answers.visitDate);
-  const portrait = photos[answers.petType === "cat" ? "indieCat" : (breedPhotos[answers.breed ?? ""] ?? (answers.petType && !answers.breed ? "goldenRetriever" : ""))];
   const booked = !!bookedFor && bookedFor === `${answers.visitDate} ${answers.visitHour}`;
   // Nothing is called done until it is saved.
   const held = isComplete(id) && saving !== "idle";
@@ -444,127 +440,106 @@ export function Kuldeep() {
     >
       {open && (
         <>
-          <div className={cn("desk-lawn", !start && "max-md:hidden")}>
-            <Image src={season.on ? lawnByNight : lawnByDay} alt="" fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover" />
-          </div>
-          {season.on && <LightString swags={6} className="hidden md:block" />}
-          <div inert={leaving} className="relative flex h-full flex-col px-5 pt-4 md:px-[max(40px,calc((100vw-1240px)/2+40px))] md:pt-14">
-            <div className="flex items-center justify-between gap-4">
-              <p className="font-display text-[21px] leading-tight font-medium md:text-[24px]">
-                Kuldeep <span className="inline-block font-sans text-[14px] font-normal text-white/80 md:text-[15px]">{t("AI assistant at Risho's")}</span>
-              </p>
-              <button type="button" onClick={close} className="btn btn-sun min-h-11 px-5">
-                {t("Close")}
-              </button>
+          <div inert={leaving} className="relative flex h-full flex-col">
+            <header className="shrink-0 px-3 pt-3 md:px-6 md:pt-5">
+              <div className="flex items-center gap-2">
+                {past.length > 0 && !held && !asking && (
+                  <button type="button" onClick={back} aria-label={t("Back")} title={t("Back")} className="desk-icon">
+                    <ArrowLeft className="size-[21px] rtl:rotate-180" aria-hidden />
+                  </button>
+                )}
+                <p className="min-w-0 flex-1 px-2 leading-tight">
+                  <span className="block font-display text-[20px] font-medium">Kuldeep</span>
+                  <span className="block truncate text-[13.5px] text-white/75">{t("AI assistant at Risho's")}</span>
+                </p>
+                <a href={`tel:${business.phoneE164}`} aria-label={t("Call us")} title={t("Call us")} className="desk-icon">
+                  <Phone className="size-[19px]" aria-hidden />
+                </a>
+                <button type="button" onClick={close} aria-label={t("Close")} title={t("Close")} className="desk-icon">
+                  <X className="size-[22px]" aria-hidden />
+                </button>
+              </div>
+            </header>
+
+            <div ref={log} className="desk-log min-h-0 flex-1 overflow-y-auto overscroll-contain px-5">
+              <div className={cn("mx-auto flex min-h-full w-full max-w-[720px] flex-col py-7", start && "justify-center")}>
+                {lines.map((l, i) => (
+                  <p key={i} dir="auto" className={cn(l.who === "you" ? "desk-you" : "desk-line", replied && i === lines.length - 1 && "desk-reply")}>
+                    <span className="sr-only">{l.who === "you" ? "You: " : "Kuldeep: "}</span>
+                    {replied && l.who === "kuldeep" && i === lines.length - 1 ? <Typing line={l} /> : l.text}
+                  </p>
+                ))}
+                {asking && (
+                  <p dir="auto" className="desk-you">
+                    <span className="sr-only">You: </span>
+                    {asking}
+                  </p>
+                )}
+                <div key={`${id}-${lines.length}-${held}-${!!asking}`} className="desk-turn">
+                  {id === "done" && !held && !asking && <GuestCard voice={voice} answers={answers} booked={booked} />}
+                  {count && !held && !asking && (
+                    <p className="desk-count">
+                      <span>{t("Question {n} of {total}", { n: String(count.n), total: String(count.total) })}</span>
+                      <span aria-hidden className="desk-bar">
+                        <i style={{ width: `${(count.n / count.total) * 100}%` }} />
+                      </span>
+                    </p>
+                  )}
+                  <h2 ref={question} tabIndex={-1} className={replied ? "sr-only" : cn("desk-ask", start && "desk-hello")} aria-live="polite">
+                    {asking ? (
+                      <>
+                        <span className="sr-only">{t("Let me check.")}</span>
+                        <Dots />
+                      </>
+                    ) : !held ? step.ask : saving === "saving" ? t("One moment, writing that down.") : t("I couldn't save that just now.")}
+                  </h2>
+                  {saving === "failed" && held && (
+                    <div className="mt-4 flex flex-wrap gap-2.5">
+                      <button type="button" className="desk-tap" onClick={() => void save()}>
+                        {t("Try again")}
+                      </button>
+                      <a href={`tel:${business.phoneE164}`} className="desk-tap">
+                        {t("Call {phone}")}
+                      </a>
+                    </div>
+                  )}
+                  {holding && !held && !asking && <Dots className="mt-3" />}
+                  {!held && !asking && step.options && (
+                    <div className={cn("mt-4", holding && "invisible", step.look === "photos" ? "desk-photos" : step.look === "days" ? "grid grid-cols-4 gap-2.5" : "flex flex-wrap gap-2.5", start && "justify-center")}>
+                      {step.options.map((o) => (
+                        <button key={o.label + o.note} type="button" className={cn("desk-tap", o.photo && "desk-tap-photo", step.look === "days" && "desk-tap-day")} onClick={() => say(o.set, o.note ? `${o.label}, ${o.note}` : o.label)}>
+                          {o.photo && <Image src={photos[o.photo]} alt="" sizes="220px" className="desk-photo" />}
+                          <span>{o.label}</span>
+                          {o.note && <span className="text-[13px] font-medium text-white/75">{o.note}</span>}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {id === "done" && booked && !held && !asking && (
+                    <a href={business.googleMapsUrl} target="_blank" rel="noopener" className="btn btn-sun mt-5">
+                      {t("Get directions")}
+                    </a>
+                  )}
+                  {problem && (
+                    <p role="alert" className="mt-4 text-[16px] font-medium text-sun">
+                      {t(problem.text)}
+                    </p>
+                  )}
+                </div>
+              </div>
             </div>
 
-            {hasCard && (
-              <div className="mt-3 md:hidden">
-                <GuestStrip voice={voice} answers={answers} booked={booked} photo={portrait} />
-              </div>
-            )}
-
-            <div className="grid min-h-0 flex-1 md:grid-cols-[minmax(0,1fr)_minmax(0,400px)] md:gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,430px)] lg:gap-28">
-              <div className="flex min-h-0 min-w-0 flex-col">
-                <div ref={log} className="desk-log min-h-0 flex-1 overflow-y-auto overscroll-contain px-1">
-                  <div className={cn("flex min-h-full flex-col justify-end py-7", start && "md:justify-center")}>
-                    {lines.map((l, i) => (
-                      <p key={i} dir="auto" className={cn(l.who === "you" ? "desk-you" : replied && i === lines.length - 1 ? "desk-say desk-reply" : "desk-line", (asking || i < lines.length - 2) && "desk-past")}>
-                        <span className="sr-only">{l.who === "you" ? "You: " : "Kuldeep: "}</span>
-                        {replied && l.who === "kuldeep" && i === lines.length - 1 ? <Typing line={l} /> : l.text}
-                      </p>
-                    ))}
-                    {asking && (
-                      <p dir="auto" className="desk-you">
-                        <span className="sr-only">You: </span>
-                        {asking}
-                      </p>
-                    )}
-                    <div key={`${id}-${lines.length}-${held}-${!!asking}`} className="desk-turn">
-                      <h2 ref={question} tabIndex={-1} className={replied ? "sr-only" : cn("desk-say outline-none", start && "desk-hello")} aria-live="polite">
-                        {asking ? (
-                          <>
-                            <span className="sr-only">{t("Let me check.")}</span>
-                            <span aria-hidden className="desk-dots">
-                              <i />
-                              <i />
-                              <i />
-                            </span>
-                          </>
-                        ) : !held ? step.ask : saving === "saving" ? t("One moment, writing that down.") : t("I couldn't save that just now.")}
-                      </h2>
-                      {saving === "failed" && held && (
-                        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                          <button type="button" className="desk-tap" onClick={() => void save()}>
-                            {t("Try again")}
-                          </button>
-                          <a href={`tel:${business.phoneE164}`} className="desk-tap">
-                            {t("Call {phone}")}
-                          </a>
-                        </div>
-                      )}
-                      {holding && !held && !asking && (
-                        <span aria-hidden className="desk-dots mt-4">
-                          <i />
-                          <i />
-                          <i />
-                        </span>
-                      )}
-                      {!held && !asking && step.options && (
-                        <div className={cn(holding && "invisible", replied ? "flex flex-wrap gap-2.5" : "mt-6 grid gap-2.5", !replied && (step.look === "photos" ? "desk-photos" : step.look === "days" ? "grid-cols-4" : "grid-cols-2"))}>
-                          {step.options.map((o) => (
-                            <button key={o.label + o.note} type="button" className={cn("desk-tap", replied && "desk-tap-small", o.photo && "desk-tap-photo", step.look === "days" && "desk-tap-day")} onClick={() => say(o.set, o.note ? `${o.label}, ${o.note}` : o.label)}>
-                              {o.photo && <Image src={photos[o.photo]} alt="" sizes="220px" className="desk-photo" />}
-                              <span>{o.label}</span>
-                              {o.note && <span className="text-[13.5px] font-medium text-muted-ink">{o.note}</span>}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                      {!held && !asking && step.field && (
-                        <TypedAnswer voice={voice} field={step.field} alone={!step.options} onAnswer={say} onAsk={ask} startWith={problem?.question ?? ""} />
-                      )}
-                      {problem && (
-                        <p role="alert" className="mt-3 text-[16px] font-medium text-sun">
-                          {t(problem.text)}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex min-h-11 items-center gap-6 border-t border-white/20 pt-2 pb-[max(10px,env(safe-area-inset-bottom))] text-[15px] font-medium md:pb-7">
-                  {past.length > 0 && !held && !asking && (
-                    <button type="button" onClick={back} className="desk-foot">
-                      <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
-                      {t("Back")}
-                    </button>
-                  )}
-                  {!held && !asking && answers.intent && !answers.topic && id !== "done" && (
-                    <button type="button" onClick={() => say({ topic: "list" })} className="desk-foot">
-                      {t("Ask a question")}
-                    </button>
-                  )}
-                  {id === "phone" ? (
-                    <a href="/privacy" target="_blank" className="desk-foot">
-                      {t("Privacy")}
-                    </a>
-                  ) : (
-                    <a href={`tel:${business.phoneE164}`} className="desk-foot ms-auto">
-                      {t("Call us")}
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <aside className="hidden self-center pb-10 md:block" aria-label="What Kuldeep knows so far">
-                {hasCard && <GuestCard voice={voice} answers={answers} booked={booked} photo={portrait} />}
-                {booked && (
-                  <a href={business.googleMapsUrl} target="_blank" rel="noopener" className="btn btn-sun mt-6">
-                    {t("Get directions")}
-                  </a>
-                )}
-              </aside>
+            <div className="mx-auto w-full max-w-[760px] shrink-0 px-3 pb-[max(10px,env(safe-area-inset-bottom))] md:px-5 md:pb-5">
+              <Composer
+                key={`${id}-${lines.length}-${!!asking}-${!!problem}`}
+                voice={voice}
+                step={step}
+                still={held || !!asking}
+                startWith={problem?.question ?? ""}
+                onAnswer={say}
+                onAsk={ask}
+                onList={() => say({ topic: "list" })}
+              />
             </div>
           </div>
           {leaving && (
@@ -593,83 +568,133 @@ export function Kuldeep() {
   );
 }
 
-/** What can't be a button: a name, a breed, a number, a later date, or a question of their own. */
-function TypedAnswer({
+function Dots({ className }: { className?: string }) {
+  return (
+    <span aria-hidden className={cn("desk-dots", className)}>
+      <i />
+      <i />
+      <i />
+    </span>
+  );
+}
+
+/**
+ * The box at the bottom. It takes the answer to the question above (a name, a breed, a number, a
+ * date, or a button typed out), and anything else goes to Claude as a question.
+ */
+function Composer({
   voice,
-  field,
-  alone,
+  step,
+  still,
   startWith,
   onAnswer,
   onAsk,
+  onList,
 }: {
   voice: Voice;
-  field: Field;
-  alone: boolean;
+  step: Step;
+  /** Saving, or waiting for a reply: nothing to send yet. */
+  still: boolean;
   startWith: string;
   onAnswer: (set: Partial<Answers>, said: string) => void;
   onAsk: (question: string) => void;
+  onList: () => void;
 }) {
+  const t = voice.say;
+  const field: Field = step.field ?? { key: "question", label: t("Or type your own question"), type: "text" };
   const question = field.key === "question";
+  const alone = !step.options;
   const [text, setText] = useState(startWith);
   const [error, setError] = useState<Phrase | null>(null);
-  const t = voice.say;
+
+  const send = () => {
+    if (still) return;
+    const option = typedOption(step, text);
+    if (option) return onAnswer(option.set, option.note ? `${option.label}, ${option.note}` : option.label);
+    // "Do you have a pool?" is never somebody's name.
+    if (!question && field.type !== "date" && /[?？؟]\s*$/.test(text)) return onAsk(text.trim().replace(/\s+/g, " ").slice(0, MAX_CHARS));
+    const read = readField(field, text);
+    if ("error" in read) return setError(read.error);
+    if (question) return onAsk(read.value);
+    const said = field.type === "date" ? voice.date(read.value) : field.type === "tel" ? read.value.replace(/^(\d{5})/, "$1 ") : read.value;
+    onAnswer({ [field.key]: read.value }, said);
+  };
+  const box = {
+    id: "desk-field",
+    value: text,
+    disabled: still,
+    autoFocus: alone,
+    "data-alone": alone || undefined,
+    "aria-label": field.label,
+    "aria-invalid": !!error,
+    "aria-describedby": error ? "desk-error" : undefined,
+    placeholder: field.label,
+    className: "desk-input",
+    onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setText(e.target.value);
+      setError(null);
+    },
+  };
   return (
     <form
       noValidate
-      className={alone ? "mt-6" : "mt-5"}
       onSubmit={(e) => {
         e.preventDefault();
-        const read = readField(field, text);
-        if ("error" in read) return setError(read.error);
-        if (question) return onAsk(read.value);
-        const said = field.type === "date" ? voice.date(read.value) : field.type === "tel" ? read.value.replace(/^(\d{5})/, "$1 ") : read.value;
-        onAnswer({ [field.key]: read.value }, said);
+        send();
       }}
     >
-      {field.type === "date" && (
-        <label htmlFor="desk-field" className="mb-2 block text-[15px] text-white/80">
-          {field.label}
-        </label>
-      )}
-      <div className="desk-form">
-        <input
-          id="desk-field"
-          type={field.type}
-          value={text}
-          min={field.type === "date" ? istToday() : undefined}
-          maxLength={field.type === "date" ? undefined : question ? MAX_CHARS : 60}
-          onChange={(e) => {
-            setText(e.target.value);
-            setError(null);
-          }}
-          autoFocus={alone}
-          data-autofocus={alone || undefined}
-          aria-label={field.label}
-          aria-invalid={!!error}
-          aria-describedby={error ? "desk-error" : undefined}
-          placeholder={field.label}
-          autoComplete={field.type === "tel" ? "tel" : field.key === "parentName" ? "given-name" : "off"}
-          autoCapitalize={question ? "sentences" : "words"}
-          enterKeyHint={question ? "send" : "next"}
-          className="desk-input"
-        />
-        <button type="submit" className="btn btn-sun min-h-11 px-6">
-          {t(question ? "Ask" : "Next")}
-        </button>
-      </div>
-      {question && (
-        <p className="mt-2.5 text-[13.5px] text-white/65">
-          {t("Typed questions are answered by AI, which can make mistakes.")}{" "}
-          <a href="/privacy" target="_blank" className="underline underline-offset-2">
-            {t("Privacy")}
-          </a>
-        </p>
-      )}
       {error && (
-        <p id="desk-error" role="alert" className="mt-3 text-[15.5px] font-medium text-sun">
+        <p id="desk-error" role="alert" className="mb-2 px-4 text-[15px] font-medium text-sun">
           {t(error)}
         </p>
       )}
+      {field.type === "date" && (
+        <label htmlFor="desk-field" className="mb-1.5 block px-4 text-[14px] text-white/80">
+          {field.label}
+        </label>
+      )}
+      <div className="desk-composer">
+        {question ? (
+          <textarea
+            {...box}
+            rows={1}
+            dir="auto"
+            maxLength={MAX_CHARS}
+            enterKeyHint="send"
+            onKeyDown={(e) => {
+              // Enter also picks a word on Indian language keyboards, so that one doesn't send.
+              if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+              e.preventDefault();
+              send();
+            }}
+          />
+        ) : (
+          <input
+            {...box}
+            type={field.type}
+            min={field.type === "date" ? istToday() : undefined}
+            maxLength={field.type === "date" ? undefined : field.type === "tel" ? 60 : MAX_CHARS}
+            autoComplete={field.type === "tel" ? "tel" : field.key === "parentName" ? "given-name" : "off"}
+            autoCapitalize="words"
+            enterKeyHint="next"
+          />
+        )}
+        <button type="submit" disabled={still || !text.trim()} aria-label={t(question ? "Ask" : "Next")} title={t(question ? "Ask" : "Next")} className="desk-send">
+          <ArrowUp className="size-[21px]" strokeWidth={2.4} aria-hidden />
+        </button>
+      </div>
+      <p className="mt-2 flex min-h-5 flex-wrap items-center justify-center gap-x-2 text-center text-[12.5px] leading-5 text-white/70">
+        {question ? (
+          t("Typed questions are answered by AI, which can make mistakes.")
+        ) : (
+          <button type="button" onClick={onList} disabled={still} className="desk-link">
+            {t("Ask a question")}
+          </button>
+        )}
+        <a href="/privacy" target="_blank" className="desk-link">
+          {t("Privacy")}
+        </a>
+      </p>
     </form>
   );
 }

@@ -18,7 +18,6 @@ export type Answers = {
   asked?: string;
   petType?: "dog" | "cat";
   petName?: string;
-  /** An empty string means they will type it. */
   breed?: string;
   petWeight?: string;
   care?: "easy" | "anxious" | "medicine" | "dogs" | "new";
@@ -40,7 +39,7 @@ export const MAX_CHARS = 300;
 export const MAX_LINES = 12;
 
 export type StepId =
-  | "intent" | "topic" | "topicDone" | "petType" | "petName" | "breed" | "breedName" | "petWeight" | "care"
+  | "intent" | "topic" | "topicDone" | "petType" | "petName" | "breed" | "petWeight" | "care"
   | "vaccines" | "arrival" | "nights" | "parentName" | "phone" | "seeFirst" | "visitDate"
   | "visitPart" | "visitHour" | "done";
 
@@ -58,8 +57,7 @@ export function nextStep(a: Answers): StepId {
 
   if (a.intent !== "visit") {
     if (a.petType === "dog") {
-      if (a.breed === undefined) return "breed";
-      if (a.breed === "") return "breedName";
+      if (!a.breed) return "breed";
       if (!a.petWeight) return "petWeight";
     }
     if (!a.care) return "care";
@@ -86,6 +84,31 @@ function nextVisitStep(a: Answers): StepId | null {
   if (!a.visitPart) return "visitPart";
   if (a.visitHour === undefined) return "visitHour";
   return null;
+}
+
+/** Stand-ins for questions not reached yet, only to count how many are left. */
+const unasked: Partial<Record<StepId, Partial<Answers>>> = {
+  petType: { petType: "dog" }, petName: { petName: "-" }, breed: { breed: "-" }, petWeight: { petWeight: "-" },
+  care: { care: "easy" }, vaccines: { vaccines: "yes" }, arrival: { arrival: "-" }, nights: { nights: 0 }, visitDate: { visitDate: "-" },
+  visitPart: { visitPart: "morning" }, visitHour: { visitHour: 0 }, parentName: { parentName: "-" }, phone: { phone: "-" },
+};
+
+/** Which question this is and how many there are, up to the phone number. Null when it isn't one of them. */
+export function progress(a: Answers): { n: number; total: number } | null {
+  const now = nextStep(a);
+  if (!a.intent || a.topic || a.phone || !unasked[now]) return null;
+  const count = (from: Answers) => {
+    let at = from;
+    let steps = 0;
+    for (let id = nextStep(at); unasked[id]; id = nextStep(at)) {
+      at = { ...at, ...unasked[id] };
+      steps++;
+    }
+    return steps;
+  };
+  // A cat has fewer questions than a dog.
+  const total = count({ intent: a.intent, ...(a.petType === "cat" && { petType: "cat" as const }) }) + (a.petType === "cat" ? 1 : 0);
+  return { n: total - count(a) + 1, total };
 }
 
 /* ---------- How it is asked ---------- */
@@ -169,11 +192,9 @@ export function stepFor(id: StepId, a: Answers, v: Voice = english): Step {
           { label: say("Husky"), photo: "siberianHusky", set: { breed: "Husky" } },
           { label: say("Pomeranian"), photo: "pomeranian", set: { breed: "Pomeranian" } },
           { label: say("Rottweiler"), photo: "rottweiler", set: { breed: "Rottweiler" } },
-          { label: say("Another breed"), set: { breed: "" } },
         ],
+        field: { key: "breed", label: say("Breed, or mixed"), type: "text" },
       };
-    case "breedName":
-      return { ask: say("Which breed?"), field: { key: "breed", label: say("Breed, or mixed"), type: "text" } };
     case "petWeight":
       return {
         ask: say("Roughly how heavy is {pet}?"),
@@ -280,6 +301,8 @@ export function stepFor(id: StepId, a: Answers, v: Voice = english): Step {
 export function react(set: Partial<Answers>, a: Answers, v: Voice = english): string | null {
   const say = (phrase: Phrase) => v.say(phrase, { pet: a.petName ?? v.say("Your pet") });
   if (set.topic && set.topic !== "list" && set.topic !== "typed") return say(topics[set.topic][1]);
+  // The first word: what the questions are for.
+  if (set.intent) return say(set.intent === "visit" ? "Happy to. A few quick questions, then your visit is booked." : "Happy to help. Most of these are one tap, then our team sends you the exact price.");
   if (set.care === "anxious")
     return a.petType === "dog"
       ? say("We'll go at {pet}'s pace. Shy dogs are never pushed into groups, and our behaviourist helps with anxiety.")
@@ -329,6 +352,11 @@ export function toDetails(a: Answers) {
         .join("\n") || null,
   };
 }
+
+const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+
+/** The button they typed out instead of tapping, if it is one. */
+export const typedOption = (step: Step, text: string) => step.options?.find((o) => plain(o.label) === plain(text));
 
 /** Checks a typed answer: what to store, or what's wrong with it. */
 export function readField(field: Field, raw: string): { value: string } | { error: Phrase } {

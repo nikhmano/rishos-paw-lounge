@@ -1,4 +1,3 @@
-import Image, { type StaticImageData } from "next/image";
 import { stayText, type Answers } from "@/content/kuldeep-flow";
 import type { Voice } from "@/content/kuldeep-phrases";
 
@@ -14,8 +13,8 @@ function facts(a: Answers, v: Voice) {
 
 const visitWord = (booked: boolean, v: Voice) => v.say(booked ? "Visit booked" : "Visit");
 
-/** What Kuldeep knows so far, under a photo of their kind of pet. Only ever shows what has been said. */
-export function GuestCard({ answers: a, voice: v, booked, photo }: { answers: Answers; voice: Voice; booked: boolean; photo?: StaticImageData }) {
+/** What the team has written down, shown once it is saved. */
+export function GuestCard({ answers: a, voice: v, booked }: { answers: Answers; voice: Voice; booked: boolean }) {
   const f = facts(a, v);
   const lines = [
     [v.say(a.intent === "daycare" ? "Day care" : "Stay"), f.stay],
@@ -23,13 +22,12 @@ export function GuestCard({ answers: a, voice: v, booked, photo }: { answers: An
     [v.say("Pet parent"), a.parentName],
   ].filter((l): l is [string, string] => !!l[1]);
   return (
-    <div className="overflow-hidden rounded-[20px] bg-cream text-navy-deep shadow-[0_30px_60px_-24px_rgb(0_0_0/0.7)]">
-      {photo && <Image key={photo.src} src={photo} alt="" sizes="430px" className="desk-turn aspect-[16/10] w-full object-cover object-top" />}
-      <div className="p-6">
-        <p className="font-display text-[38px] leading-[1.05] font-medium break-words">{f.pet ?? v.say("Your pet")}</p>
+    <div className="desk-turn mb-5 max-w-[400px] rounded-[20px] bg-cream text-navy-deep">
+      <div className="p-5">
+        <p className="font-display text-[28px] leading-[1.05] font-medium break-words">{f.pet ?? v.say("Your pet")}</p>
         {f.kind && <p className="mt-1 text-[17px] text-muted-ink">{f.kind}</p>}
         {lines.length > 0 && (
-          <dl className="mt-5 space-y-3">
+          <dl className="mt-4 space-y-2.5">
             {lines.map(([label, value]) => (
               <div key={label}>
                 <dt className="text-[14px] text-muted-ink">{label}</dt>
@@ -38,21 +36,6 @@ export function GuestCard({ answers: a, voice: v, booked, photo }: { answers: An
             ))}
           </dl>
         )}
-      </div>
-    </div>
-  );
-}
-
-/** The same on a phone: one line above the conversation. */
-export function GuestStrip({ answers, voice: v, booked, photo }: { answers: Answers; voice: Voice; booked: boolean; photo?: StaticImageData }) {
-  const f = facts(answers, v);
-  const rest = f.visit ? `${visitWord(booked, v)} ${f.visit}` : (f.stay ?? f.kind);
-  return (
-    <div className="flex items-center gap-3 rounded-xl bg-cream p-1.5 pr-4 text-navy-deep">
-      {photo && <Image src={photo} alt="" sizes="48px" className="size-12 shrink-0 rounded-lg object-cover object-top" />}
-      <div className="min-w-0 py-0.5 pl-1">
-        <p className="truncate font-display text-[18px] leading-6 font-medium">{f.pet ?? v.say("Your pet")}</p>
-        {rest && <p className="truncate text-[14px] leading-5 font-medium text-muted-ink">{rest}</p>}
       </div>
     </div>
   );

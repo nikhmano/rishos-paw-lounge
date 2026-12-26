@@ -28,7 +28,9 @@ export const phrases = [
   "AI assistant at Risho's", "Your pet", "Dog", "Cat",
 
   "Hi, I'm Kuldeep. What do you need?", "A stay while I'm away", "Day care", "A free visit", "I have a question", "What would you like to know?",
-  "Dog or cat?", "What's your dog's name?", "What's your cat's name?", "Name", "What breed is {pet}?", "Another breed", "Which breed?", "Breed, or mixed",
+  "Happy to. A few quick questions, then your visit is booked.",
+  "Happy to help. Most of these are one tap, then our team sends you the exact price.", "Question {n} of {total}",
+  "Dog or cat?", "What's your dog's name?", "What's your cat's name?", "Name", "What breed is {pet}?", "Breed, or mixed",
   "Indie", "Labrador", "Golden", "Golden Retriever", "Shih Tzu", "Beagle", "German Shepherd", "Husky", "Pomeranian", "Rottweiler",
   "Roughly how heavy is {pet}?", "Under 10 kg", "10–25 kg", "25–40 kg", "Over 40 kg",
 
