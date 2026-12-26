@@ -91,8 +91,8 @@ export type Voice = {
 
 export function voiceIn(lang: string, words: Words): Voice {
   const word = (text: string) => words[text] ?? text;
-  // Languages typed in English letters read their dates in English. Digits stay 0-9 everywhere.
-  const locale = lang.endsWith("-Latn") ? "en-IN" : `${lang}-u-nu-latn-ca-gregory`;
+  // Indian English dates ("2 Jan"), also for languages typed in English letters. Digits stay 0-9 everywhere.
+  const locale = lang === "en" || lang.endsWith("-Latn") ? "en-IN" : `${lang}-u-nu-latn-ca-gregory`;
   const on = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...o }).format(new Date(`${iso}T00:00:00Z`));
   const english = locale.startsWith("en");
   const full = { weekday: "short", day: "numeric", month: "short" } as const;
