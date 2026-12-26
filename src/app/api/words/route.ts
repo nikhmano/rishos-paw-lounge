@@ -1,8 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-import { isLanguage, languageFrom, phrases, type Words } from "@/content/kuldeep-phrases";
-import { stored } from "@/content/kuldeep-words";
+import { isLanguage, languageFrom, phrases, type Words } from "@/content/kulu-phrases";
+import { stored } from "@/content/kulu-words";
 import { allow } from "@/lib/server/rate-limit";
 
 const DAY = 24 * 60 * 60_000;
@@ -46,7 +46,7 @@ function wordsIn(lang: string) {
   return words;
 }
 
-/** Kuldeep's fixed lines in another language: ours if we keep one, otherwise Claude's. */
+/** Kulu's fixed lines in another language: ours if we keep one, otherwise Claude's. */
 export async function GET(request: Request) {
   if ((request.headers.get("sec-fetch-site") ?? "same-origin") !== "same-origin") return fail("bad_request", 403);
   const lang = new URL(request.url).searchParams.get("lang") ?? "";
@@ -61,7 +61,7 @@ export async function GET(request: Request) {
     // Kept by the browser for an hour, and by Vercel's network until the next deployment.
     return Response.json(ours ?? (await wordsIn(lang)), { headers: { "Cache-Control": "public, max-age=3600, s-maxage=2592000" } });
   } catch (e) {
-    console.error("Kuldeep: no words in", lang, e instanceof Error ? e.message : e);
+    console.error("Kulu: no words in", lang, e instanceof Error ? e.message : e);
     return fail("unavailable", 503);
   }
 }

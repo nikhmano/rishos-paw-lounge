@@ -3,9 +3,9 @@ import { business } from "@/content/site";
 import { hourLabel, visitLabel } from "@/lib/slots";
 
 /**
- * Every line Kuldeep's desk can show, in English. A visitor who types in another language gets the
- * same lines in that language: from kuldeep-words/ if it is there, otherwise from Claude (api/words).
- * After changing a line here, change it in kuldeep-words/ too, or it shows in English there.
+ * Every line Kulu's desk can show, in English. A visitor who types in another language gets the
+ * same lines in that language: from kulu-words/ if it is there, otherwise from Claude (api/words).
+ * After changing a line here, change it in kulu-words/ too, or it shows in English there.
  */
 
 /** Common questions and their ready-made answers. Every claim rests on a fact in site.ts. */
@@ -27,7 +27,7 @@ export const phrases = [
   "Or type your own question", "Ask", "Typed questions are answered by AI, which can make mistakes.", "Privacy", "Back", "Call us", "Close",
   "AI assistant at Risho's", "Your pet", "Dog", "Cat",
 
-  "Hi, I'm Kuldeep. What do you need?", "A stay while I'm away", "Day care", "A free visit", "I have a question", "What would you like to know?",
+  "Hi, I'm Kulu. What do you need?", "A stay while I'm away", "Day care", "A free visit", "I have a question", "What would you like to know?",
   "Happy to. A few quick questions, then your visit is booked.",
   "Happy to help. Most of these are one tap, then our team sends you the exact price.", "Question {n} of {total}",
   "Dog or cat?", "What's your dog's name?", "What's your cat's name?", "Name", "What breed is {pet}?", "Breed, or mixed",
@@ -57,7 +57,7 @@ export const phrases = [
   "That time has just gone. Let's find another.", "That's a lot of questions at once. Give it a minute, or call us.",
   "I couldn't answer that just now. Try again, or call us.", "That should be a 10-digit Indian mobile number.", "Pick today or a later day.",
   "Type your question first.", "Type it here first.",
-  "Go back to the website?", "You haven't finished yet. Your answers will be here if you open Kuldeep again before leaving the page.", "Keep going", "Yes, go back",
+  "Go back to the website?", "You haven't finished yet. Your answers will be here if you open Kulu again before leaving the page.", "Keep going", "Yes, go back",
 
   ...Object.values(topics).flat(),
 ] as const;
@@ -76,7 +76,7 @@ const facts: Record<string, string> = {
   phone: holdNumbers(business.phoneDisplay),
 };
 
-/** How Kuldeep speaks: his lines, and dates, in one language. */
+/** How Kulu speaks: his lines, and dates, in one language. */
 export type Voice = {
   lang: string;
   say: (phrase: Phrase, fill?: Record<string, string>) => string;
@@ -111,7 +111,7 @@ export function voiceIn(lang: string, words: Words): Voice {
 
 export const english = voiceIn("en", {});
 
-/** A language code Kuldeep can be asked for: "kn", or "hi-Latn" for Hindi typed in English letters. */
+/** A language code Kulu can be asked for: "kn", or "hi-Latn" for Hindi typed in English letters. */
 export function isLanguage(code: string) {
   if (!/^[a-z]{2,3}(-Latn)?$/.test(code)) return false;
   const base = code.slice(0, code.includes("-") ? code.indexOf("-") : undefined);

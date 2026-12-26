@@ -14,7 +14,7 @@ const noSubscribe = () => () => {};
 
 /**
  * Pick a drop-off day and a pick-up day on an ordinary Monday-to-Sunday calendar.
- * Hands the dates to Kuldeep; nothing is booked here.
+ * Hands the dates to Kulu; nothing is booked here.
  */
 export function Nights() {
   // Null in the static page; the real day once it is in the browser.
@@ -50,7 +50,7 @@ export function Nights() {
             Which nights are you away?
           </h2>
           <p className="lede mt-5 max-w-md">
-            Choose a drop-off day and a pick-up day, then send them to Kuldeep. Our team will confirm whether we have space.
+            Choose a drop-off day and a pick-up day, then send them to Kulu. Our team will confirm whether we have space.
           </p>
           <a href="#book" className="link-draw mt-6 inline-block font-semibold text-navy-deep">
             Visit us first, it&apos;s free
@@ -131,12 +131,12 @@ export function Nights() {
                     Clear dates
                   </button>
                 ) : (
-                  <p className="min-h-8 text-[15px] text-muted-ink">Tell Kuldeep your dates.</p>
+                  <p className="min-h-8 text-[15px] text-muted-ink">Tell Kulu your dates.</p>
                 )}
               </div>
               <button type="button" onClick={send} className={`btn w-full sm:w-auto ${nights ? "btn-berry" : "btn-ghost text-navy-deep"}`}>
                 <MessageCircle className="size-[18px]" aria-hidden />
-                {nights ? "Send dates to Kuldeep" : "Ask Kuldeep"}
+                {nights ? "Send dates to Kulu" : "Ask Kulu"}
               </button>
             </div>
           </div>

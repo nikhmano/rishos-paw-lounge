@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type ChangeEvent } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { ArrowLeft, ArrowUp, Phone, X } from "lucide-react";
-import { saveChat } from "@/app/actions/kuldeep";
+import { saveChat } from "@/app/actions/kulu";
 import beagle from "@/assets/breeds/beagle.webp";
 import germanShepherd from "@/assets/breeds/german-shepherd.webp";
 import goldenRetriever from "@/assets/breeds/golden-retriever.webp";
@@ -15,10 +15,10 @@ import rottweiler from "@/assets/breeds/rottweiler.webp";
 import shihTzu from "@/assets/breeds/shih-tzu.webp";
 import siberianHusky from "@/assets/breeds/siberian-husky.webp";
 import { GuestCard } from "@/components/chat/guest-card";
-import { ASK_KULDEEP, OPEN_CHAT, openings, type Opening } from "@/components/chat/open-chat";
+import { ASK_KULU, OPEN_CHAT, openings, type Opening } from "@/components/chat/open-chat";
 import type { ChatAnswer } from "@/app/api/chat/route";
-import { MAX_CHARS, MAX_LINES, nextStep, progress, react, readField, stepFor, toDetails, typedOption, type Answers, type Field, type Step, type StepId } from "@/content/kuldeep-flow";
-import { english, holdNumbers, voiceIn, type Phrase, type Voice, type Words } from "@/content/kuldeep-phrases";
+import { MAX_CHARS, MAX_LINES, nextStep, progress, react, readField, stepFor, toDetails, typedOption, type Answers, type Field, type Step, type StepId } from "@/content/kulu-flow";
+import { english, holdNumbers, voiceIn, type Phrase, type Voice, type Words } from "@/content/kulu-phrases";
 import { business } from "@/content/site";
 import { istToday } from "@/lib/slots";
 import { captureAttribution, trackPixel } from "@/lib/track";
@@ -28,12 +28,12 @@ const photos: Record<string, StaticImageData> = {
   beagle, germanShepherd, goldenRetriever, indianPariah, indieCat, labradorRetriever, pomeranian, rottweiler, shihTzu, siberianHusky,
 };
 
-type Line = { who: "kuldeep" | "you"; text: string };
+type Line = { who: "kulu" | "you"; text: string };
 type Talk = { answers: Answers; lines: Line[] };
 type Saving = "idle" | "saving" | "failed";
 
 /** An unfinished chat, kept in this tab only, so a refresh carries on where they stopped. */
-const KEPT = "kuldeep-2";
+const KEPT = "kulu-1";
 type Kept = { day: string; lang: string; open: boolean; talk: Talk; past: Talk[]; saved?: ReturnType<typeof toDetails> };
 
 function readKept(): Kept | null {
@@ -63,16 +63,16 @@ function toQuestion(log: HTMLElement | null) {
   if (log && turn) log.scrollTop = Math.min(log.scrollHeight, turn.offsetTop - log.offsetTop - 36);
 }
 
-/** Adds an answer: the question it belongs to, what they said, and Kuldeep's word on it. */
+/** Adds an answer: the question it belongs to, what they said, and Kulu's word on it. */
 function answer(talk: Talk, set: Partial<Answers>, v: Voice, said?: string): Talk {
   const answers = { ...talk.answers, ...set };
   const lines = [...talk.lines];
   if (said) {
-    if (lines.length || talk.answers.intent) lines.push({ who: "kuldeep", text: stepFor(nextStep(talk.answers), talk.answers, v).ask });
+    if (lines.length || talk.answers.intent) lines.push({ who: "kulu", text: stepFor(nextStep(talk.answers), talk.answers, v).ask });
     lines.push({ who: "you", text: said });
   }
   const word = react(set, answers, v);
-  if (word) lines.push({ who: "kuldeep", text: word });
+  if (word) lines.push({ who: "kulu", text: word });
   return { answers, lines };
 }
 
@@ -113,11 +113,11 @@ function Typing({ line }: { line: Line }) {
 }
 
 /**
- * Kuldeep's chat, the landing page's only way in. One question at a time, most of them a tap, and
+ * Kulu's chat, the landing page's only way in. One question at a time, most of them a tap, and
  * a box at the bottom that takes an answer or a question at any point. Every link to #book opens it; a link's
- * data-ask picks where it starts (see `openings`). The questions live in kuldeep-flow.ts.
+ * data-ask picks where it starts (see `openings`). The questions live in kulu-flow.ts.
  */
-export function Kuldeep() {
+export function Kulu() {
   const [open, setOpen] = useState(false);
   const [talk, setTalk] = useState<Talk>({ answers: {}, lines: [] });
   const [past, setPast] = useState<Talk[]>([]);
@@ -196,7 +196,7 @@ export function Kuldeep() {
       setPast([]);
       go({
         answers: { ...answers, visitDate: undefined, visitPart: undefined, visitHour: undefined },
-        lines: [...lines, { who: "kuldeep", text: speaking.current.say("That time has just gone. Let's find another.") }],
+        lines: [...lines, { who: "kulu", text: speaking.current.say("That time has just gone. Let's find another.") }],
       });
     } else setSaving("failed");
   }, [go]);
@@ -242,7 +242,7 @@ export function Kuldeep() {
           // "I need boarding next week" is an answer, not a question: straight on to the next step.
           ...(wants && !a.intent ? { intent: wants, topic: undefined } : { topic: "typed" as const }),
         },
-        lines: [...before.lines, { who: "you", text: question }, { who: "kuldeep", text: holdNumbers(reply) }],
+        lines: [...before.lines, { who: "you", text: question }, { who: "kulu", text: holdNumbers(reply) }],
       });
     } catch (e) {
       setProblem({
@@ -264,8 +264,8 @@ export function Kuldeep() {
   });
   useEffect(() => {
     const onAsk = (e: Event) => onAsked((e as CustomEvent<string>).detail);
-    window.addEventListener(ASK_KULDEEP, onAsk);
-    return () => window.removeEventListener(ASK_KULDEEP, onAsk);
+    window.addEventListener(ASK_KULU, onAsk);
+    return () => window.removeEventListener(ASK_KULU, onAsk);
   }, []);
 
   const back = () => {
@@ -425,7 +425,7 @@ export function Kuldeep() {
   return (
     <dialog
       ref={desk}
-      aria-label="Kuldeep, AI assistant"
+      aria-label="Kulu, AI assistant"
       lang={voice.lang}
       dir={/^(ar|fa|he|ps|sd|ug|ur|yi)$/.test(voice.lang) ? "rtl" : "ltr"}
       onCancel={(e) => {
@@ -449,7 +449,7 @@ export function Kuldeep() {
                   </button>
                 )}
                 <p className="min-w-0 flex-1 px-2 leading-tight">
-                  <span className="block font-display text-[20px] font-medium">Kuldeep</span>
+                  <span className="block font-display text-[20px] font-medium">Kulu</span>
                   <span className="block truncate text-[13.5px] text-white/75">{t("AI assistant at Risho's")}</span>
                 </p>
                 <a href={`tel:${business.phoneE164}`} aria-label={t("Call us")} title={t("Call us")} className="desk-icon">
@@ -465,8 +465,8 @@ export function Kuldeep() {
               <div className={cn("mx-auto flex min-h-full w-full max-w-[720px] flex-col py-7", start && "justify-center")}>
                 {lines.map((l, i) => (
                   <p key={i} dir="auto" className={cn(l.who === "you" ? "desk-you" : "desk-line", replied && i === lines.length - 1 && "desk-reply")}>
-                    <span className="sr-only">{l.who === "you" ? "You: " : "Kuldeep: "}</span>
-                    {replied && l.who === "kuldeep" && i === lines.length - 1 ? <Typing line={l} /> : l.text}
+                    <span className="sr-only">{l.who === "you" ? "You: " : "Kulu: "}</span>
+                    {replied && l.who === "kulu" && i === lines.length - 1 ? <Typing line={l} /> : l.text}
                   </p>
                 ))}
                 {asking && (
@@ -549,7 +549,7 @@ export function Kuldeep() {
                   {t("Go back to the website?")}
                 </h2>
                 <p id="leave-text" className="mt-2.5 text-[16.5px] leading-relaxed text-muted-ink">
-                  {t("You haven't finished yet. Your answers will be here if you open Kuldeep again before leaving the page.")}
+                  {t("You haven't finished yet. Your answers will be here if you open Kulu again before leaving the page.")}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <button type="button" autoFocus onClick={() => setLeaving(false)} className="btn btn-sun min-h-12 flex-1 px-5 whitespace-nowrap">

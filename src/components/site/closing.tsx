@@ -9,9 +9,9 @@ import { LightString } from "@/components/festive/light-string";
 import { season } from "@/content/season";
 import { business, fullAddress } from "@/content/site";
 
-/* ---------- Ask Kuldeep ---------- */
+/* ---------- Ask Kulu ---------- */
 
-export function AskKuldeep() {
+export function AskKulu() {
   return (
     <section id="book" data-tone="dark" aria-labelledby="book-title" className="section on-photo on-navy text-white">
       <SectionPhoto src={pool} position="70% 60%" />
@@ -22,7 +22,7 @@ export function AskKuldeep() {
             Come and see it first. The visit is on us.
           </h2>
           <p className="mt-6 max-w-md text-[17px] leading-relaxed text-white/80">
-            Give Kuldeep a day and a time, or ask what&apos;s on your mind. Visits take about fifteen minutes, at any hour.
+            Give Kulu a day and a time, or ask what&apos;s on your mind. Visits take about fifteen minutes, at any hour.
           </p>
           <p className="mt-6 text-[15px] text-white/70">
             Rather talk to someone?{" "}
@@ -84,7 +84,7 @@ export function FindUs() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[12px] font-semibold tracking-[0.14em] text-navy/55 uppercase">Chat</span>
-                  <span className="block font-semibold text-navy-deep">Ask Kuldeep</span>
+                  <span className="block font-semibold text-navy-deep">Ask Kulu</span>
                 </span>
               </a>
             </div>
@@ -215,7 +215,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               <li><a className="link-draw hover:text-white tabular-nums" href={`tel:${business.phoneE164}`}>{business.phoneDisplay}</a></li>
               <li><a className="link-draw hover:text-white tabular-nums" href="tel:+918050569662">{business.phoneAltDisplay}</a></li>
-              <li><Link className="link-draw hover:text-white" href="/#book" data-ask="menu">Chat with Kuldeep</Link></li>
+              <li><Link className="link-draw hover:text-white" href="/#book" data-ask="menu">Chat with Kulu</Link></li>
               <li><a className="link-draw hover:text-white" href={business.instagram} target="_blank" rel="noopener">Instagram</a></li>
             </ul>
           </div>

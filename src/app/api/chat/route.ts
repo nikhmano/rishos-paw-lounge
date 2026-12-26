@@ -1,9 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
-import { systemPrompt } from "@/content/kuldeep";
-import { MAX_CHARS, MAX_LINES } from "@/content/kuldeep-flow";
-import { languageFrom } from "@/content/kuldeep-phrases";
+import { systemPrompt } from "@/content/kulu";
+import { MAX_CHARS, MAX_LINES } from "@/content/kulu-flow";
+import { languageFrom } from "@/content/kulu-phrases";
 import { allow } from "@/lib/server/rate-limit";
 
 const MINUTE = 60_000;
@@ -31,7 +31,7 @@ export type ChatAnswer = z.infer<typeof answerSchema>;
 
 const fail = (error: "bad_request" | "busy" | "unavailable", status: number) => Response.json({ error }, { status });
 
-/** Claude's answer to a question someone typed to Kuldeep. The key stays on the server; nothing is stored. */
+/** Claude's answer to a question someone typed to Kulu. The key stays on the server; nothing is stored. */
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (!origin || !URL.canParse(origin) || new URL(origin).host !== request.headers.get("host")) return fail("bad_request", 403);
@@ -53,7 +53,7 @@ export async function POST(request: Request) {
     });
     const answer = res.parsed_output;
     if (res.stop_reason !== "end_turn" || !answer?.reply.trim()) {
-      console.error("Kuldeep gave no usable answer", res.stop_reason);
+      console.error("Kulu gave no usable answer", res.stop_reason);
       return fail("unavailable", 502);
     }
     const short = (v: string | null) => v?.trim().slice(0, 60) || null;
@@ -66,10 +66,10 @@ export async function POST(request: Request) {
       reply: answer.reply.trim(),
     } satisfies ChatAnswer);
   } catch (e) {
-    if (e instanceof Anthropic.AuthenticationError) console.error("Kuldeep: the Claude API key is wrong or missing");
-    else if (e instanceof Anthropic.RateLimitError) console.error("Kuldeep: Claude API rate or spend limit reached");
-    else if (e instanceof Anthropic.APIError) console.error("Kuldeep: Claude API error", e.status, e.message);
-    else console.error("Kuldeep failed", e instanceof Error ? e.message : e);
+    if (e instanceof Anthropic.AuthenticationError) console.error("Kulu: the Claude API key is wrong or missing");
+    else if (e instanceof Anthropic.RateLimitError) console.error("Kulu: Claude API rate or spend limit reached");
+    else if (e instanceof Anthropic.APIError) console.error("Kulu: Claude API error", e.status, e.message);
+    else console.error("Kulu failed", e instanceof Error ? e.message : e);
     return fail("unavailable", 503);
   }
 }

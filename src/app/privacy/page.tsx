@@ -32,7 +32,7 @@ export default function Privacy() {
           name), and the visit time you choose.
         </p>
         <p>
-          When you answer Kuldeep&apos;s questions on the home page: your name and mobile number, your pet&apos;s name,
+          When you answer Kulu&apos;s questions on the home page: your name and mobile number, your pet&apos;s name,
           type, breed and weight, your dates, and anything we should know for the stay, such as medicines or vaccines
           due. If you type a question, it goes to Anthropic, whose Claude AI writes the answer. We keep your last
           question with your details so our team can follow up.

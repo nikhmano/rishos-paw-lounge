@@ -5,8 +5,8 @@ import { Safety } from "@/components/site/safety";
 import { Services } from "@/components/site/services";
 import { WhySwitch } from "@/components/site/why-switch";
 import { DayTimeline } from "@/components/site/day-timeline";
-import { AskKuldeep, FindUs, Footer } from "@/components/site/closing";
-import { Kuldeep } from "@/components/chat/kuldeep";
+import { AskKulu, FindUs, Footer } from "@/components/site/closing";
+import { Kulu } from "@/components/chat/kulu";
 import { MobileBar } from "@/components/site/mobile-bar";
 import { buildSchema } from "@/content/schema";
 import { Motion } from "@/components/motion/motion";
@@ -38,12 +38,12 @@ export default function Home() {
         {season.on && <NewYearsEve />}
         <Safety />
         <Reviews />
-        <AskKuldeep />
+        <AskKulu />
         <FindUs />
       </main>
       <Footer />
       <MobileBar />
-      <Kuldeep />
+      <Kulu />
       <Motion />
     </div>
   );

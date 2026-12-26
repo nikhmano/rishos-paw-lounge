@@ -41,7 +41,7 @@ export function MobileBar() {
       {pathname === "/" ? (
         <a href="#book" data-ask="menu" tabIndex={show ? 0 : -1} className="btn btn-sun w-full">
           <MessageCircle className="size-[18px]" aria-hidden />
-          Chat with Kuldeep
+          Chat with Kulu
         </a>
       ) : (
         <div className="flex gap-2">

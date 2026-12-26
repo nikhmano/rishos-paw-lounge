@@ -7,7 +7,9 @@ import { CALL_WITHIN, callBack, notify, visitBooked } from "./tasks";
 import { internal } from "./_generated/api";
 
 const DAY = 24 * 60 * 60 * 1000;
-const CHAT_NOTE = "Chat with Kuldeep: ";
+const CHAT_NOTE = "Chat with Kulu: ";
+/** The assistant's earlier name, still on older leads. */
+const OLD_CHAT_NOTE = "Chat with Kuldeep: ";
 
 export const saveDetails = mutation({
   args: {
@@ -56,7 +58,7 @@ export const saveDetails = mutation({
 });
 
 /**
- * A lead from Kuldeep, the website's guided chat. Called again when a visit is added or changed.
+ * A lead from Kulu, the website's guided chat. Called again when a visit is added or changed.
  * If the parent already has a lead from the form or the team, only the chat's note is added to it.
  */
 export const fromChat = mutation({
@@ -88,7 +90,12 @@ export const fromChat = mutation({
       // One chat line per lead, replaced as the chat goes on. What the team wrote stays.
       const theirs = (existing.notes ?? "")
         .split("\n")
-        .filter((line) => line && !line.startsWith(CHAT_NOTE));
+        .filter(
+          (line) =>
+            line &&
+            !line.startsWith(CHAT_NOTE) &&
+            !line.startsWith(OLD_CHAT_NOTE),
+        );
       const known = Object.fromEntries(
         Object.entries(said).filter(([, value]) => value !== undefined),
       );

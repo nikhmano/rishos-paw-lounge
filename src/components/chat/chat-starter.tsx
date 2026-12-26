@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { askKuldeep } from "@/components/chat/open-chat";
-import { MAX_CHARS, stepFor } from "@/content/kuldeep-flow";
+import { askKulu } from "@/components/chat/open-chat";
+import { MAX_CHARS, stepFor } from "@/content/kulu-flow";
 
 const { ask } = stepFor("intent", {});
 
-/** Kuldeep's chatbox, set into the page. What they type opens his desk with the answer on its way. */
+/** Kulu's chatbox, set into the page. What they type opens his desk with the answer on its way. */
 export function ChatStarter() {
   const [text, setText] = useState("");
   const box = useRef<HTMLTextAreaElement>(null);
@@ -15,7 +15,7 @@ export function ChatStarter() {
     const question = text.trim().replace(/\s+/g, " ");
     if (!question) return box.current?.focus();
     setText("");
-    askKuldeep(question);
+    askKulu(question);
   };
   return (
     <form
@@ -24,13 +24,13 @@ export function ChatStarter() {
         send();
       }}
     >
-      <label htmlFor="ask-kuldeep" className="desk-say block">
+      <label htmlFor="ask-kulu" className="desk-say block">
         {ask}
       </label>
       <div className="desk-form desk-box mt-6">
         <textarea
           ref={box}
-          id="ask-kuldeep"
+          id="ask-kulu"
           rows={3}
           dir="auto"
           value={text}

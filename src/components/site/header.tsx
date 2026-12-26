@@ -12,7 +12,7 @@ const links = [
   { href: "#safety", label: "Safety" },
   { href: "#reviews", label: "Reviews" },
   { href: "/know-your-pet", label: "Know your pet" },
-  { href: "#book", label: "Ask Kuldeep" },
+  { href: "#book", label: "Ask Kulu" },
 ];
 
 /** What the island says while you're inside each section. */

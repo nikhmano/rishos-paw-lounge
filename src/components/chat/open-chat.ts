@@ -1,8 +1,8 @@
-import type { Answers } from "@/content/kuldeep-flow";
+import type { Answers } from "@/content/kulu-flow";
 
-/** Any part of the page can open Kuldeep, with some answers already given and the words to show for them. */
+/** Any part of the page can open Kulu, with some answers already given and the words to show for them. */
 export type Opening = { set: Partial<Answers>; said?: string };
-export const OPEN_CHAT = "kuldeep:open";
+export const OPEN_CHAT = "kulu:open";
 
 export function openChat(opening: Opening = { set: {} }) {
   window.dispatchEvent(new CustomEvent<Opening>(OPEN_CHAT, { detail: opening }));
@@ -18,7 +18,7 @@ export const openings: Record<string, Opening> = {
   crackers: { set: { topic: "crackers" }, said: "What about firecrackers?" },
 };
 
-export const ASK_KULDEEP = "kuldeep:ask";
+export const ASK_KULU = "kulu:ask";
 
 /** Opens the chat with something they typed on the page. */
-export const askKuldeep = (question: string) => window.dispatchEvent(new CustomEvent<string>(ASK_KULDEEP, { detail: question }));
+export const askKulu = (question: string) => window.dispatchEvent(new CustomEvent<string>(ASK_KULU, { detail: question }));

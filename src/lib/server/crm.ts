@@ -16,7 +16,7 @@ export type CrmLead = {
   service?: "boarding" | "daycare";
   stayFrom?: string; // YYYY-MM-DD
   stayTo?: string; // YYYY-MM-DD
-  /** What Kuldeep heard, one thing a line. Goes in the lead's note. */
+  /** What Kulu heard, one thing a line. Goes in the lead's note. */
   about?: string;
   page?: string;
   utmSource?: string;

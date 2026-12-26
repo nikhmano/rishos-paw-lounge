@@ -11,7 +11,7 @@ import { requestContext } from "@/lib/server/request-context";
 import { sendToSheet } from "@/lib/server/sheet";
 import { isBookable, istToEpoch, visitLabel } from "@/lib/slots";
 
-/** What a parent tells Kuldeep. The browser works it out from their answers (see kuldeep-flow.ts). */
+/** What a parent tells Kulu. The browser works it out from their answers (see kulu-flow.ts). */
 export const detailsSchema = z.object({
   petName: z.string().nullable(),
   petType: z.enum(["dog", "cat", "other"]).nullable(),
@@ -128,7 +128,7 @@ export async function saveChatLead(
         stage: booked ? "Visit booked" : "Details left",
         ...lead,
         visit: label,
-        page: `Chat with Kuldeep. ${note}`,
+        page: `Chat with Kulu. ${note}`,
         source: [a.utm_source, a.utm_medium].filter(Boolean).join(" / ") || "Website",
         campaign: a.utm_campaign,
       }),
@@ -141,7 +141,7 @@ export async function saveChatLead(
         stayFrom: d.stayFrom ?? undefined,
         stayTo: d.stayTo ?? undefined,
         about: [lead.petWeight, d.stayFrom && !d.stayTo && "Nights not decided", d.notes].filter(Boolean).join("\n") || undefined,
-        page: "Chat with Kuldeep",
+        page: "Chat with Kulu",
         ...utm,
         ...(newVisit && { visitDate: newVisit.visitDate, visitTime: `${String(newVisit.visitHour).padStart(2, "0")}:00` }),
       }),
@@ -155,7 +155,7 @@ export async function saveChatLead(
               petType: booked.petType,
               petWeight: booked.petWeight,
               visitLabel: label,
-              source: "Chat with Kuldeep",
+              source: "Chat with Kulu",
             }),
           ]
         : []),

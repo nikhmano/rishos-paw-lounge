@@ -15,7 +15,7 @@ const inputSchema = z.object({
 
 export type SaveResult = { ok: true; events: SavedEvent[] } | { ok: false; reason: "slot" | "failed" };
 
-/** Saves what a parent told Kuldeep, and books the visit once a time is chosen. */
+/** Saves what a parent told Kulu, and books the visit once a time is chosen. */
 export async function saveChat(input: unknown): Promise<SaveResult> {
   const parsed = inputSchema.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "failed" };
@@ -32,7 +32,7 @@ export async function saveChat(input: unknown): Promise<SaveResult> {
     const { events } = await saveChatLead({ ...details, phone }, saved && mergeDetails(undefined, saved), { attribution, sourceUrl });
     return { ok: true, events };
   } catch (e) {
-    console.error("Kuldeep couldn't save the lead", e);
+    console.error("Kulu couldn't save the lead", e);
     return { ok: false, reason: "failed" };
   }
 }

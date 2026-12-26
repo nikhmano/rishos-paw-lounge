@@ -1,12 +1,12 @@
-import { english, topics, type Phrase, type Voice } from "@/content/kuldeep-phrases";
+import { english, topics, type Phrase, type Voice } from "@/content/kulu-phrases";
 import { dayNumber, isoDay } from "@/content/season";
 import { hourLabel, isBookable, istToday, nextDays, slotGroups } from "@/lib/slots";
 
 /**
- * Kuldeep's side of the conversation. The questions, buttons and common answers are fixed, so they
- * are instant; only a question someone types goes to Claude (kuldeep.ts, api/chat).
+ * Kulu's side of the conversation. The questions, buttons and common answers are fixed, so they
+ * are instant; only a question someone types goes to Claude (kulu.ts, api/chat).
  * nextStep() decides what to ask, stepFor() says how, and react() is his word on the last answer.
- * The words themselves are in kuldeep-phrases.ts; a Voice says them in the visitor's language.
+ * The words themselves are in kulu-phrases.ts; a Voice says them in the visitor's language.
  * What gets saved for the team is always in English.
  */
 
@@ -138,7 +138,7 @@ export function stepFor(id: StepId, a: Answers, v: Voice = english): Step {
   switch (id) {
     case "intent":
       return {
-        ask: say("Hi, I'm Kuldeep. What do you need?"),
+        ask: say("Hi, I'm Kulu. What do you need?"),
         options: [
           { label: say("A stay while I'm away"), set: { intent: "stay" } },
           { label: say("Day care"), set: { intent: "daycare" } },

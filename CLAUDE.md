@@ -40,6 +40,8 @@ Price list for the email: `src/content/pricing.ts` (empty until the client suppl
 - Convex functions require `LEADS_SERVER_SECRET`; the browser never talks to Convex directly.
 - UTM tags + fbclid are captured on landing (sessionStorage) and stored with the lead.
 
+The home page chat assistant is called **Kulu** (`src/components/chat/`, `src/content/kulu*`). Kuldeep is a real person on the team, not the bot.
+
 ### CRM + Lounge manager
 `/crm` is the front door: pick CRM (`/crm/leads`) or Pet management (`/crm/lounge` Today, `/crm/guests`, `/crm/bookings`).
 Pitch-black theme (Attio-like): colours are `--a-*` tokens on `.admin` in globals.css; never hard-code greys there. One sheet engine for every table:

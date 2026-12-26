@@ -1,5 +1,5 @@
-import { stayText, type Answers } from "@/content/kuldeep-flow";
-import type { Voice } from "@/content/kuldeep-phrases";
+import { stayText, type Answers } from "@/content/kulu-flow";
+import type { Voice } from "@/content/kulu-phrases";
 
 function facts(a: Answers, v: Voice) {
   const kind = a.breed ? v.word(a.breed) : a.petType ? v.say(a.petType === "dog" ? "Dog" : "Cat") : null;
